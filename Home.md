@@ -15,4 +15,4 @@ That said… have fun.
 
 # Documentation
 
-The complete documentation is available in the [F4HWN UV-K5 V1 firmware](https://github.com/armel/uv-k5-firmware-custom/wiki) repository.
+The complete documentation is available in the [F4HWN custom firmware](https://github.com/armel/uv-k5-firmware-custom/wiki) repository.
