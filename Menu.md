@@ -138,7 +138,7 @@ Hidden menu is activated by holding `PTT` + `SIDE BUTTON 1️⃣` while turning 
     * PMR 446
     * GMRS FRS MURS
     * DISABLE ALL - disables TX on all frequencies
-    * UNLOCK ALL - enables TX on all bands (it has additional lock, read a wiki on [how to turn that on](https://github.com/armel/uv-k5-firmware-custom/wiki/Radio-operation#tx-on-all-bands))
+    * UNLOCK ALL - enables TX on all bands (it has additional lock, read a wiki on [how to turn that on](https://github.com/armel/uv-k1-k5v3-firmware-custom/wiki/Radio-operation#tx-on-all-bands))
 1. `350 En` - enables RX on 350MHz
 1. `BatCal` - battery calibration, measure the voltage on the back of the radio, and adjust the value in the menu accordingly
 1. `BatTyp` - battery type, 1600mAh, 2200mAh and 3500mAh battery has very different discharge curve, this is used to calculate battery level percentage
