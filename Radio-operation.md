@@ -113,7 +113,7 @@ Note that, during scan, you can change scan list by toggle key 0 (List 0), 1 (Li
 
 Finally, you can exclude a memory channel during the scan with a long press on `M` button.
 
-## Scan resume (⛔️ **disable in Basic edition**)
+## Scan resume
 
 If you're using the Bandscope, Broadcast or RescueOps edition and you switch off your transceiver while it's scanning, the scan will automatically resume the next time you restart it. This feature is not implemented in the Basic edition (not enough memory space). 
 
@@ -147,7 +147,7 @@ Wait for 120 packets to be sent from the source to the target. You may see a few
 
 ![Air Copy](https://github.com/user-attachments/assets/3b7c697e-8ecf-4653-a1c9-cdb347cb4fc7)
 
-# RescueOps Edition
+# RescueOps
 
 ## Disclaimer
 
@@ -180,7 +180,7 @@ These 2 actions were added at the request of rescue professionals and correspond
 
 Once in RescueOps mode, each normal startup will keep the transceiver in this mode. To return to the default mode, with access to menus and hidden menus, simply repeat the startup operation while pressing both the PTT AND the key configured in SetKey menu.
 
-# Game Edition
+# Game
 
 The Game edition lets you play a small breakout game.
 
@@ -211,7 +211,7 @@ That’s it. Nothing to install. Nothing to configure. Just plug and view 🤭
 
 https://github.com/user-attachments/assets/62f67980-6f86-4b6f-b900-c293655a919c
 
-# Resume Mode (⛔️ **disable in Basic edition**)
+# Resume Mode
 
 If you're using the Bandscope, Broadcast, or RescueOps edition, your transceiver will restart in the same state it was in before being turned off. So, if it was in Bandscope mode, listening to FM Broadcast, or scanning, it will automatically resume that state upon the next startup. This feature is not implemented in the Basic edition (not enough memory space).
 
