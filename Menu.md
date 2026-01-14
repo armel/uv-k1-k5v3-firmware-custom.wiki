@@ -77,7 +77,7 @@ The number in front of the menu-item-description is a **_menu item number_** tha
 1. `D ST` - DTMF side tone switch, lets you hear transmitted tones in the radio speaker
 1. `D Prel` - DTMF pre-load time
 1. `D Live` - displays DTMF codes received by radio in the middle of the screen
-1. `VOX` - voice TX activation sensitivity level VOX Setting (⛔️ **not functional with the Basic edition**)
+1. `VOX` - voice TX activation sensitivity level VOX Setting
 1. `SysInf` - battery voltage and percentage
 1. `RxMode` - sets how the upper and lower frequency is used
    * MAIN ONLY - always transmits and listens on the main frequency (`MO`)
@@ -106,7 +106,7 @@ The number in front of the menu-item-description is a **_menu item number_** tha
    * SOUND
    * VISUAL
    * ALL (_VISUAL + SOUND_)
-1. `SetCtr` - sets LCD contrast (⛔️ **not functional with the Basic edition**)
+1. `SetCtr` - sets LCD contrast
 1. `SetInv` - sets LCD inverted (best for night vision)
 1. `SetLck` - sets keyboard lock usage
    * KEYS
@@ -120,13 +120,8 @@ The number in front of the menu-item-description is a **_menu item number_** tha
 1. `SetTmr` - sets if RX and TX timers are displayed or not
 1. `SetOff` - sets the delay before the transceiver goes into deep sleep (OFF or 1 minute to 2 hours)
 1. `SetNFM` - sets Narrow FM to Narrow or Narrower
-
-# Additional menu on RescueOps edition
-
-There are 2 additional menu options with the RescueOps edition
-
-69. `SetKey` - sets key to activate RescueOps mode upon startup of the transceiver
-1. `SetNWR` - sets NOAA Weather Radio (for USA only)
+1. `SetVol`
+1. `SetKey` - sets key to activate RescueOps mode upon startup of the transceiver
 
 # Hidden menu
 
