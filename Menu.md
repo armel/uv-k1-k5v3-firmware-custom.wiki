@@ -30,9 +30,6 @@ The number in front of the menu-item-description is a **_menu item number_** tha
 1. `Compnd` - compander (compressor / expander), allows signals with a large dynamic range to be transmitted over facilities that have a smaller dynamic range capability, improves audio quality, both radios should use this option
 1. `Mode` - demodulation mode, default is FM, AM / USB can be used for listening only
 1. `TXLock` - enable or disable the channel's transmit mode (if it is not covered by the FLock plan) 
-1. `ScAdd1` - add channel to scan list 1
-1. `ScAdd2` - add channel to scan list 2
-1. `ScAdd3` - add channel to scan list 3
 1. `ChSave` - save current setting to a memory channel
 1. `ChDele` - delete memory channel
 1. `ChName` - modify memory channel name
