@@ -30,6 +30,7 @@ The number in front of the menu-item-description is a **_menu item number_** tha
 1. `Compnd` - compander (compressor / expander), allows signals with a large dynamic range to be transmitted over facilities that have a smaller dynamic range capability, improves audio quality, both radios should use this option
 1. `Mode` - demodulation mode, default is FM, AM / USB can be used for listening only
 1. `TXLock` - enable or disable the channel's transmit mode (if it is not covered by the FLock plan) 
+1. `ChList` - select memory channel scan list
 1. `ChSave` - save current setting to a memory channel
 1. `ChDele` - delete memory channel
 1. `ChName` - modify memory channel name
@@ -40,10 +41,10 @@ The number in front of the menu-item-description is a **_menu item number_** tha
    * Repeat above two steps till you reach the end
    * When "Sure?" pops up, press `M` button to save, or Exit to cancel
    * Press Exit at any time to cancel the edit and return to main menu.
-1. `SList` - selects which channel is used by memory channel scanner
-1. `SList1` - channels assigned to scan list 1
-1. `SList2` - channels assigned to scan list 2
-1. `SList3` - channels assigned to scan list 3
+1. `ScList` - select current channel scan list
+1. `ScPri` - channels assigned to scan list 1
+1. `PriCh1` - channels assigned to scan list 2
+1. `PriCh2` - channels assigned to scan list 3
 1. `ScnRev` - scan resume mode
    * CARRIER - after signal disappears, pause for [250 milliseconds to 20 seconds] before resuming scanning
    * STOP - after receiving a signal, stop the scan
