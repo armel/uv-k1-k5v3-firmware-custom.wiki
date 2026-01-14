@@ -15,7 +15,6 @@ That said… have fun.
 
 # Chapters
 
-* [About this firmware](./About)
 * [Radio operation](./Radio-operation)
 * [Menu](./Menu)
 * [Button functions](./Button-functions)
