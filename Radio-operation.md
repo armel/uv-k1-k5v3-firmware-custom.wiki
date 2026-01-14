@@ -87,7 +87,7 @@ As an example, I tested the sleep mode on two K5(8) radios with calibrated and f
 
 ## Frequency scanning
 
-To start a frequency scan switch a VFO in frequency mode. Set a start frequency. Set a frequency step (menu `Step`). Start scanning with [custom button scan function](https://github.com/armel/uv-k5-firmware-custom/wiki/Button-functions#custom-button-functions) or by long pressing the `* Scan` button.
+To start a frequency scan switch a VFO in frequency mode. Set a start frequency. Set a frequency step (menu `Step`). Start scanning with [custom button scan function](https://github.com/armel/uv-k1-k5v3-firmware-custom/wiki/Button-functions#custom-button-functions) or by long pressing the `* Scan` button.
 
 ### Scan frequency range function
 * switch to frequency mode
@@ -107,7 +107,7 @@ To scan channels saved in the radio memory switch the VFO to Memory mode.
 
 The radio has 3 scanning lists. Each memory-channel can belong to 0, 1, 2 or 3 lists. To add / delete a channel to / from a list switch current VFO to desired channel and go to a menu `ScAdd1`, `ScAdd2` or `ScAdd3`, alternatively you can long press `5 NOAA` button, you will see icons `1`,  `2`,  `12`, `3`, `13`, `23`, `123`, `0` toggling on and off on the right side of the channel label.
 
-If you set up the scanning lists you can start scanning by using [custom button scan function](https://github.com/armel/uv-k5-firmware-custom/wiki/Button-functions#custom-button-functions) or by long pressing `* Scan` button. If you press the function button or long press `* Scan` while scanning, the scanning list will be switched, you will see corresponding icon on the top left of the screen: `0`, `1`, `2`, `3`, `123` or `ALL`. Active scanning list can also be changed with menu `SList`. You can view scan lists and its channels by going to menu: `SList1`, `SList2` and `SList3`.
+If you set up the scanning lists you can start scanning by using [custom button scan function](https://github.com/armel/uv-k1-k5v3-firmware-custom/wiki/Button-functions#custom-button-functions) or by long pressing `* Scan` button. If you press the function button or long press `* Scan` while scanning, the scanning list will be switched, you will see corresponding icon on the top left of the screen: `0`, `1`, `2`, `3`, `123` or `ALL`. Active scanning list can also be changed with menu `SList`. You can view scan lists and its channels by going to menu: `SList1`, `SList2` and `SList3`.
 
 Note that, during scan, you can change scan list by toggle key 0 (List 0), 1 (List 1), 2 (List 2), 3 (List 3), 4 (List 123), 5 (ALL).
 
@@ -133,7 +133,7 @@ There is another option of DCS / CTCSS code scanning. Choose desired frequency o
 
 # 1750 Hz toneburst for repeater access
 
-When the `PTT` is pressed, the 1750 Hz can be activated by pressing [`Side button 2️⃣`](https://github.com/armel/uv-k5-firmware-custom/wiki/Button-functions#side-button-2%EF%B8%8F%E2%83%A3).
+When the `PTT` is pressed, the 1750 Hz can be activated by pressing [`Side button 2️⃣`](https://github.com/armel/uv-k1-k5v3-firmware-custom/wiki/Button-functions#side-button-2%EF%B8%8F%E2%83%A3).
 
 # Air Copy
 
@@ -241,7 +241,7 @@ CREDITS: https://github.com/Tunas1337/UV-K5-Modded-Firmwares#even-bigger-warning
 
 ## How to unlock TX on all bands
 
-1. Go to [hidden menu](https://github.com/armel/uv-k5-firmware-custom/wiki/Menu#hidden-menu)
+1. Go to [hidden menu](https://github.com/armel/uv-k1-k5v3-firmware-custom/wiki/Menu#hidden-menu)
 1. Enter menu `F-Lock`
 1. Choose option `UNLOCK ALL`
 1. Repeat steps 2-3 **3 times**. Do it carefully, if you confirm any other option in the process counter will get zeroed and you will have to repeat that **3 times** more.
