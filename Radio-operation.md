@@ -105,11 +105,26 @@ To start a frequency scan switch a VFO in frequency mode. Set a start frequency.
 
 To scan channels saved in the radio memory switch the VFO to Memory mode.
 
-The radio has 3 scanning lists. Each memory-channel can belong to 0, 1, 2 or 3 lists. To add / delete a channel to / from a list switch current VFO to desired channel and go to a menu `ScAdd1`, `ScAdd2` or `ScAdd3`, alternatively you can long press `5 NOAA` button, you will see icons `1`,  `2`,  `12`, `3`, `13`, `23`, `123`, `0` toggling on and off on the right side of the channel label.
+The radio provides 9 scan lists. Each memory channel can belong to:
 
-If you set up the scanning lists you can start scanning by using [custom button scan function](https://github.com/armel/uv-k1-k5v3-firmware-custom/wiki/Button-functions#custom-button-functions) or by long pressing `* Scan` button. If you press the function button or long press `* Scan` while scanning, the scanning list will be switched, you will see corresponding icon on the top left of the screen: `0`, `1`, `2`, `3`, `123` or `ALL`. Active scanning list can also be changed with menu `SList`. You can view scan lists and its channels by going to menu: `SList1`, `SList2` and `SList3`.
+- no list (OFF)
+- one list from 1 to 9
+- all lists (ALL)
 
-Note that, during scan, you can change scan list by toggle key 0 (List 0), 1 (List 1), 2 (List 2), 3 (List 3), 4 (List 123), 5 (ALL).
+To add or remove a channel from a list, switch the VFO to the desired channel and open the ScList menu.
+
+Faster method: long-press 5 NOAA. The indicators OFF, 1…9, ALL will appear (and toggle) to the right of the channel name.
+
+Once lists are configured, you can start scanning using a custom button function or by long-pressing * Scan.
+
+While scanning, press F + * Scan (or long-press * Scan) to switch the active scan list. The selected icon is shown at the top-left of the screen: 1 to 9 or ALL.
+
+The active scan list can also be selected using the ScList menu.
+
+Note: while scanning, you can switch lists directly using the keypad:
+
+- 1 to 9: select the corresponding list
+- 0: ALL
 
 Finally, you can exclude a memory channel during the scan with a long press on `M` button.
 
