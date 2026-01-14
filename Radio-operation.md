@@ -115,7 +115,7 @@ Finally, you can exclude a memory channel during the scan with a long press on `
 
 ## Scan resume
 
-If you're using the Bandscope, Broadcast or RescueOps edition and you switch off your transceiver while it's scanning, the scan will automatically resume the next time you restart it. This feature is not implemented in the Basic edition (not enough memory space). 
+If you switch off your transceiver while it's scanning, the scan will automatically resume the next time you restart it. 
 
 ## Common frequency / channel scanning features
 
@@ -151,16 +151,16 @@ Wait for 120 packets to be sent from the source to the target. You may see a few
 
 ## Disclaimer
 
-I would like to clarify that I am not an expert in emergency services; however, this special edition has been developed with the intent to meet the communication needs of first responders as effectively as possible. I am open to improvement suggestions from professionals, within the limits of my abilities, the time available to me and the technical capabilities of the transceiver.
+I would like to clarify that I am not an expert in emergency services; however, this special feature has been developed with the intent to meet the communication needs of first responders as effectively as possible. I am open to improvement suggestions from professionals, within the limits of my abilities, the time available to me and the technical capabilities of the transceiver.
 
 ## Overview
 
-The RescueOps edition has been specifically developed to integrate into a communication system designed for first responders (firefighters, etc.). It does not include the bandscope or FM broadcast reception, which are likely unnecessary in this context. However, it includes support for Aircopy (potentially useful in the field, away from a PC), NOAA weather broadcasts (for North America), and enhanced Flashlight functionality, which can be set to fixed, blinking, or SOS modes. Additionally, a new menu has been added: SetKey. This menu allows users to select a key to activate RescueOps mode upon startup of the transceiver. Take a look to menu 70 (default Key is `MENU`, but it's possible too choose between `MENU`, `UP`, `DOWN`, `EXIT` and `* SCAN`).
+The RescueOps feature has been specifically developed to integrate into a communication system designed for first responders (firefighters, etc.). It does not include the bandscope or FM broadcast reception, which are likely unnecessary in this context. However, it includes support for Aircopy (potentially useful in the field, away from a PC), NOAA weather broadcasts (for North America), and enhanced Flashlight functionality, which can be set to fixed, blinking, or SOS modes. Additionally, a new menu has been added: SetKey. This menu allows users to select a key to activate RescueOps mode upon startup of the transceiver. Take a look to menu 68 (default Key is `MENU`, but it's possible too choose between `MENU`, `UP`, `DOWN`, `EXIT` and `* SCAN`).
 
 ## Usage
 
 > [!NOTE]
-> [Emanuele](https://github.com/emanuelegissi), a member of the “[Corpo nazionale dei Vigili del fuoco](https://en.wikipedia.org/wiki/Vigili_del_Fuoco)”, has written a [documentation](https://github.com/emanuelegissi/uv-k5-firmware-custom/wiki) specifically dedicated to the use of the RescueOps edition. Many thanks to him.
+> [Emanuele](https://github.com/emanuelegissi), a member of the “[Corpo nazionale dei Vigili del fuoco](https://en.wikipedia.org/wiki/Vigili_del_Fuoco)”, has written a [documentation](https://github.com/emanuelegissi/uv-k5-firmware-custom/wiki) specifically dedicated to the use of the RescueOps feature. Many thanks to him.
 
 By default, the transceiver functions like any other firmware version, allowing access to menus (and hidden menus), long presses or F key combinations to activate various functions directly from the keyboard (e.g., to start a scan or adjust transmission power), as well as shortcuts.
 
@@ -173,7 +173,7 @@ However, if the transceiver is turned on while pressing both the PTT AND the key
 
 Short and long presses on F1 and F2, as well as long presses on M, remain available for shortcuts. This configuration is the responsibility of the person in charge of setting up the transceiver. If shortcuts are not desired, they can simply be set to the action NONE.
 
-Note that the RescueOps edition offers 2 new actions: 
+Note that the RescueOps feature offers 2 new actions: 
 - POWER HIGH, which lets you quickly switch to the maximum power of 5 Watts, if required,
 - REMOVE OFFSET, to remove the offset of a memory channel, if present. 
 These 2 actions were added at the request of rescue professionals and correspond to needs in the field. 
@@ -182,7 +182,7 @@ Once in RescueOps mode, each normal startup will keep the transceiver in this mo
 
 # Game
 
-The Game edition lets you play a small breakout game.
+This firmware include a small breakout game.
 
 * To start the game, press `F+7`.
 * To exit, press `EXIT`.
@@ -193,17 +193,17 @@ This game has no ambition beyond fun — the idea was simply to explore what’s
 
 ![Game](https://github.com/user-attachments/assets/9b6c8ca1-2f98-45a9-a904-c37ac64dbbc6)
 
-# K5 Viewer (⛔️ **disable in Basic & Game editions **)
+# K5 Viewer
 
-K5Viewer is a lightweight viewer that displays the live screen output of the Quansheng K5 transceiver (running F4HWN firmware), transmitted via UART to your computer through a Baofeng/Kenwood-style USB-to-Serial cable.
+K5Viewer is a lightweight viewer that displays the live screen output of the Quansheng K1 and K5 transceiver (running F4HWN firmware), transmitted via UART to your computer through a Baofeng/Kenwood-style USB-to-Serial cable.
 
 > [!WARNING]
 > K5Viewer IS NOT A REMOTE CONTROL TOOL.
 
 Here is a quick tutorial for dummies:
 
-1. Flash your Quansheng K5 with F4HWN firmware v4.2 (Bandscope, Broadcast, or RescueOps edition only)
-2. Keep the K5 connected to your PC via the USB cable
+1. Flash your Quansheng K1 or K5 with F4HWN firmware
+2. Keep the transceiver connected to your PC via the USB cable
 3. Go to [https://armel.github.io/k5viewer/](https://armel.github.io/k5viewer/)
 4. Click Connect (and select the serial port)
 
@@ -213,7 +213,7 @@ https://github.com/user-attachments/assets/62f67980-6f86-4b6f-b900-c293655a919c
 
 # Resume Mode
 
-If you're using the Bandscope, Broadcast, or RescueOps edition, your transceiver will restart in the same state it was in before being turned off. So, if it was in Bandscope mode, listening to FM Broadcast, or scanning, it will automatically resume that state upon the next startup. This feature is not implemented in the Basic edition (not enough memory space).
+Your transceiver will restart in the same state it was in before being turned off. So, if it was in Bandscope mode, listening to FM Broadcast, or scanning, it will automatically resume that state upon the next startup. 
 
 # TX on all bands
 
