@@ -41,10 +41,10 @@ The number in front of the menu-item-description is a **_menu item number_** tha
    * Repeat above two steps till you reach the end
    * When "Sure?" pops up, press `M` button to save, or Exit to cancel
    * Press Exit at any time to cancel the edit and return to main menu.
-1. `ScList` - select current channel scan list
-1. `ScPri` - channels assigned to scan list 1
-1. `PriCh1` - channels assigned to scan list 2
-1. `PriCh2` - channels assigned to scan list 3
+1. ScList - selects the scan list used for channel scanning.
+1. ScPri - enables/disables priority-channel support during scanning.
+1. PriCh1 - sets priority channel 1️⃣
+1. PriCh2 - sets priority channel 2️⃣
 1. `ScnRev` - scan resume mode
    * CARRIER - after signal disappears, pause for [250 milliseconds to 20 seconds] before resuming scanning
    * STOP - after receiving a signal, stop the scan
@@ -120,7 +120,7 @@ The number in front of the menu-item-description is a **_menu item number_** tha
 1. `SetTmr` - sets if RX and TX timers are displayed or not
 1. `SetOff` - sets the delay before the transceiver goes into deep sleep (OFF or 1 minute to 2 hours)
 1. `SetNFM` - sets Narrow FM to Narrow or Narrower
-1. `SetVol`
+1. `SetVol` - sets the audio volume gain to fine-tune speaker output
 1. `SetKey` - sets key to activate RescueOps mode upon startup of the transceiver
 
 # Hidden menu
