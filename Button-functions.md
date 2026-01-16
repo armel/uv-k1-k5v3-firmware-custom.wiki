@@ -56,7 +56,7 @@ Buttons have functions assigned to them, these functions can be activated by eit
 * When pressed while channel scan is in progress toggles scan lists 1/2/ALL
 ## `F # 🗝`
 * short press - toggles function option
-* long press - turns on/off key lock all the keys of the Front keypad
+* long press - turns the key lock on or off for all front keypad keys and, depending on the SetLck menu setting, optionally the PTT as well
 
 # Side buttons
 
