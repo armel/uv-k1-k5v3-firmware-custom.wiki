@@ -105,26 +105,26 @@ To start a frequency scan switch a VFO in frequency mode. Set a start frequency.
 
 To scan channels saved in the radio memory switch the VFO to Memory mode.
 
-The radio provides 9 scan lists. Each memory channel can belong to:
+The radio provides 24 scan lists. Each memory channel can belong to:
 
 - no list (OFF)
-- one list from 1 to 9
+- one list from 1 to 24
 - all lists (ALL)
 
 To add or remove a channel from a list, switch the VFO to the desired channel and open the ScList menu.
 
-Faster method: long-press 5 NOAA. The indicators OFF, 1…9, ALL will appear (and toggle) to the right of the channel name.
+Faster method: long-press 5 NOAA. The indicators OFF, 1…24, ALL will appear (and toggle) to the right of the channel name.
 
 Once lists are configured, you can start scanning using a custom button function or by long-pressing * Scan.
 
-While scanning, press F + * Scan (or long-press * Scan) to switch the active scan list. The selected icon is shown at the top-left of the screen: 1 to 9 or ALL.
+While scanning, press F + * Scan (or long-press * Scan) to switch the active scan list. The selected icon is shown at the top-left of the screen: 1 to 24 or ALL.
 
 The active scan list can also be selected using the ScList menu.
 
-Note: while scanning, you can switch lists directly using the keypad:
+Note, while scanning, you can switch lists directly using the keypad to enter 2 digits:
 
-- 1 to 9: select the corresponding list
-- 0: ALL
+- 01 to 24: select the corresponding list
+- 00: ALL
 
 Finally, you can exclude a memory channel during the scan with a long press on `M` button.
 
