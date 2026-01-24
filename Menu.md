@@ -117,6 +117,12 @@ The number in front of the menu-item-description is a **_menu item number_** tha
 1. `SetGUI` - sets GUI design
    * CLASSIC (big font, less informations)
    * TINY (small font, more informations)
+1. `SetRxA` – sets RX FM audio profile
+   * FLAT: Lowest output gain (BK4829-safe). Most neutral, best for quiet environments.
+   * CLEAN: Default balanced profile. Comfortable audio with moderate gain.
+   * MID: Higher gain than CLEAN without the aggressiveness of BOOST.
+   * BOOST: Voice-forward profile for weak signals / noisy environments. Higher gain, more “present” audio.
+   * MAX: Maximum output gain (may distort on strong signals or small speakers). Best suited for external speaker.
 1. `SetTmr` - sets if RX and TX timers are displayed or not
 1. `SetOff` - sets the delay before the transceiver goes into deep sleep (OFF or 1 minute to 2 hours)
 1. `SetNFM` - sets Narrow FM to Narrow or Narrower
