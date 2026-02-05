@@ -148,6 +148,7 @@ Hidden menu is activated by holding `PTT` + `SIDE BUTTON 1️⃣` while turning 
 1. `350 En` - enables RX on 350MHz
 1. `BatCal` - battery calibration, measure the voltage on the back of the radio, and adjust the value in the menu accordingly
 1. `BatTyp` - battery type, 1600mAh, 2200mAh and 3500mAh battery has very different discharge curve, this is used to calculate battery level percentage
+1. `SetNav` - configures the navigation type (UP/DOWN for UV-K5, LEFT/RIGHT for UV-K1)
 1. `Reset` - resets radio configuration settings
    * VFO - removes only channel settings
    * ALL - resets all radio settings
