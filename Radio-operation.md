@@ -97,7 +97,7 @@ To start a frequency scan switch a VFO in frequency mode. Set a start frequency.
 * it will scan between given boundaries
 * long-press `5 NOAA` or `EXIT`, or switch VFOs to exit `ScnRng` mode
 
-![Scran Range](https://github.com/user-attachments/assets/53850b06-ea28-453e-8543-6280d90a7f2a)
+![Scran Range](https://github.com/user-attachments/assets/0f6edd44-3086-4f49-8340-8480486e70a5)
 
 `ScnRng` function is also supported by spectrum analyzer. If you activated the function just start [spectrum analyzer](./Spectrum-analyzer).
 
@@ -160,7 +160,7 @@ On the target radio, press `EXIT` key to start reception. On the source radio, p
 
 Wait for 120 packets to be sent from the source to the target. You may see a few packets lost, but this is not really important. Even if you lose 3 packets, that's a 2.5% loss. Out of 200 memory channels, this means that 195 will have been replicated correctly. It's often enough to repeat the operation a second time to have 100% of the channels replicated. 
 
-![Air Copy](https://github.com/user-attachments/assets/3b7c697e-8ecf-4653-a1c9-cdb347cb4fc7)
+![Air Copy](https://github.com/user-attachments/assets/93307d28-c2e2-4fe3-8bae-fad7f6e817ad)
 
 # RescueOps
 
@@ -206,7 +206,7 @@ This firmware include a small breakout game.
 
 This game has no ambition beyond fun — the idea was simply to explore what’s possible on the Quansheng K5, alongside its radio features. Think of it as a playful nod to the Nokia 3310 era.
 
-![Game](https://github.com/user-attachments/assets/9b6c8ca1-2f98-45a9-a904-c37ac64dbbc6)
+![Game](https://github.com/user-attachments/assets/45e20b92-3955-4313-84d7-6c831be1e176)
 
 # K5 Viewer
 
