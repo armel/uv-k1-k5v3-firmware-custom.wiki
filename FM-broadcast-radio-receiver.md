@@ -4,7 +4,7 @@ The radio is capable of receiving broadcast FM from 76 to 108 MHz. For this it u
 
 _During broadcast reception the active VFO still has priority. This means that any reception on the active VFO will temporarily disable broadcast reception and the radio switches to VFO reception. At the end of VFO reception the radio switches back to broadcast._
 
-![FM](https://github.com/user-attachments/assets/765b6d5b-153e-45f7-aa77-336e2ff13b94)
+![FM](https://github.com/user-attachments/assets/5737c8e4-802d-44e1-a540-da28707eabaa)
 
 # Basic operations
 
