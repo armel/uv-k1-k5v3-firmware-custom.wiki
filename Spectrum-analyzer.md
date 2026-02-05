@@ -2,7 +2,7 @@
 Press `F` + `5 NOAA` to turn on the **Spectrum analyzer**.<br>
 The current VFO/Memory frequency will be the **_center frequency_** of the spectrum sweep
 
-![Spectrum Analyzer](https://github.com/user-attachments/assets/89020660-e3aa-472f-a1c8-43d0ef4fe7be)
+![Spectrum Analyzer](https://github.com/user-attachments/assets/0598ee7f-bcf4-468b-a33d-f2b8efc6910b)
 
 Spectrum analyzer can also be used with [**ScnRng** mode](./Radio-operation#scan-frequency-range-function)<br>
 NOTE: in this mode blacklist is limited to 15 frequecies
@@ -22,7 +22,8 @@ NOTE: in this mode blacklist is limited to 15 frequecies
 * `PTT` - switches screen to _**detail monitoring**_ of last received frequency (_see below_)
 
 # Detail Monitor screen
-![LNA](https://github.com/user-attachments/assets/2488cf36-5ec7-47ce-84a5-d1240c017d1f)
+![LNA](https://github.com/user-attachments/assets/d3720e23-f0c3-48fa-911d-8e796d83e88e)
+
 
 ##  Button functions
 * `M` - Scrolls through the parameters displayed at the bottom of the screen which can be adjusted with `UP` and `DOWN` buttons
