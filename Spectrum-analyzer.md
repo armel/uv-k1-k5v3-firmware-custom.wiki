@@ -22,8 +22,7 @@ NOTE: in this mode blacklist is limited to 15 frequecies
 * `PTT` - switches screen to _**detail monitoring**_ of last received frequency (_see below_)
 
 # Detail Monitor screen
-![LNA](https://github.com/user-attachments/assets/d3720e23-f0c3-48fa-911d-8e796d83e88e)
-
+![LNA](https://github.com/user-attachments/assets/635b7049-4f80-42ba-99e8-ea5295708fab)
 
 ##  Button functions
 * `M` - Scrolls through the parameters displayed at the bottom of the screen which can be adjusted with `UP` and `DOWN` buttons
