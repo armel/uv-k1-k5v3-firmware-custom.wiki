@@ -3,7 +3,7 @@ Radio display is split into upper VFO and lower VFO. You can change upper/lower 
 
 Each VFO can operate independently of each other function in either frequency or channel mode. To switch modes select the desired VFO and press `F` + `3 VFO/MR` (or long press `3 VFO/MR`).
 
-![DW](https://github.com/user-attachments/assets/61fa03f0-937d-49cb-9e26-619652f71a6f)
+![DW](https://github.com/user-attachments/assets/16c40aa2-e6a1-49e1-887c-b3a7b73e78e7)
 
 In the `frequency mode` you manually type in the frequency with the keypad. You can also switch different options for that VFO in the menu (first 13 menu entries). If you setup the VFO, the settings can be saved to a memory channel by going into the menu `ChSave` and choosing the memory channel the VFO should be saved into.
 
