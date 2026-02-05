@@ -10,7 +10,7 @@ Once the desired menu item is highlighted, pressing the `M` button will enter in
 
 Once the menu item is selected, pressing the `UP` and `DOWN` arrow buttons will adjust the setting for that menu item. To confirm the selection, press the `M` button. To cancel the selection, press the `EXIT` key.
 
-![Menu](https://github.com/user-attachments/assets/4ec1eb26-c6b7-4310-a824-4b9a0bf95fc6)
+![Menu](https://github.com/user-attachments/assets/e12cd5c2-c1ad-441d-819f-b90c047c2f7a)
 
 # Main menu
 
