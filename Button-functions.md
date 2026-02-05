@@ -113,6 +113,7 @@ Available functions:
 * PTT - switch PTT mode CLASSIC / ONEPUSH
 * WIDE NARROW - switch between WIDE and NARROW
 * MUTE - mutes speaker volume
+* RxA - switch FM RX audio profile between [FLAT, CLEAN, MID, BOOST, MAX]
 * POWER HIGH - switch to the maximum power of 5 Watts
 * REMOVE OFFSET - remove the offset of a memory channel, if present
 
