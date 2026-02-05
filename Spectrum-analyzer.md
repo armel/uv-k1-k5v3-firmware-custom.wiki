@@ -29,18 +29,6 @@ NOTE: in this mode blacklist is limited to 15 frequecies
 * `M` - Scrolls through the parameters displayed at the bottom of the screen which can be adjusted with `UP` and `DOWN` buttons
    * LNAs - Short Low Noise Amplifier
    * LNA - Low Noise Amplifier
-   * VGA - Variable Gain Amplifier (_PGA - Programmable Gain Amplifier on old versions < 4.1_)
-   * BPF - Band Pass Filter (_IF - Intermediate Frequency on old versions < 4.1_)
+   * PGA - Programmable Gain Amplifier
 
 * `EXIT` - exits to the previous screen of the spectrum analyzer
-
-> [!IMPORTANT]
-> So starting from version 4.1, VGA (Variable Gain Amplifier) replaces the previously used PGA (Programmable Gain Amplifier), and BPF (Band Pass Filter) replaces IF (Intermediate Frequency).
-> In particular, the term IF was incorrect — it is indeed a band-pass filter, not an intermediate frequency.
-
-# Documentation
-* 🇺🇸 Spectrum Analyzer Guide
-[QuanSheng.UV.K5.Spectrum.analyzer.guide.EN.pdf](https://github.com/egzumer/uv-k5-firmware-custom/files/13242741/QuanSheng.UV.K5.Spectrum.analyzer.guide.EN.pdf), thank you José 🙏🏻 
-* 🇫🇷 Guide de l'Analyseur de Spectre
-[QuanSheng.UV_K5.Bandscope_F4HWN_v4.0.guide.FR.pdf](https://github.com/user-attachments/files/19721932/QuanSheng.UV_K5.Bandscope_F4HWN_v4.0.guide.FR.pdf), merci Stéphane 🙏🏻
-
