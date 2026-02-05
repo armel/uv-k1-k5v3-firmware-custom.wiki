@@ -98,7 +98,7 @@ Buttons have functions assigned to them, these functions can be activated by eit
 Available functions:
 * NONE - no action
 * FLASH LIGHT - switch to the next flashlight function: ON / OFF
-* POWER - switch radio output power: L (Low) / M (Medium) / H (High)
+* POWER - switch radio output power between [L1 / L2 / L3 / L4 / L5 / M / H]
 * MONITOR - switch monitor mode ON / OFF
 * SCAN - start channels/frequency scanning
 * VOX - turn voice activation function ON / OFF
@@ -107,13 +107,13 @@ Available functions:
 * LOCK KEYPAD - lock / unlock the keypad
 * VFO A VFO B - change main VFO to upper/lower
 * VFO MEM - change current VFO mode, frequency mode or memory channel mode
-* MODE - switch to the next demodulation mode FM / AM / USB
-* RX MODE - switch display mode DW / DWR / XB / MO
+* MODE - switch to the next demodulation mode between [FM / AM / USB]
+* RX MODE - switch display mode between [DW / DWR / XB / MO]
 * MAIN ONLY - switch display mode between [DW / DWR / XB] and MO
 * PTT - switch PTT mode CLASSIC / ONEPUSH
 * WIDE NARROW - switch between WIDE and NARROW
 * MUTE - mutes speaker volume
-* RxA - switch FM RX audio profile between [FLAT, CLEAN, MID, BOOST, MAX]
+* RxA - switch FM RX audio profile between [FLAT / CLEAN / MID / BOOST / MAX]
 * POWER HIGH - switch to the maximum power of 5 Watts
 * REMOVE OFFSET - remove the offset of a memory channel, if present
 
