@@ -151,4 +151,4 @@ Hidden menu is activated by holding `PTT` + `SIDE BUTTON 1️⃣` while turning 
 1. `SetNav` - configures the navigation type (UP/DOWN for UV-K5, LEFT/RIGHT for UV-K1)
 1. `Reset` - resets radio configuration settings
    * VFO - removes only channel settings
-   * ALL - resets all radio settings
+   * ALL - resets all (channel and radio settings)
