@@ -1,3 +1,6 @@
+> 🌐 **Translate**  
+> Automatic translation is available via Google Translate: [Open translated version](https://translate.google.com/translate?sl=auto&u=https://github.com/armel/uv-k1-k5v3-firmware-custom/wiki/Menu/)
+
 # Menu operation
 
 The menu can be accessed with the `M` button _(short press)_.
