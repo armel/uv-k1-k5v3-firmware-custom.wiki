@@ -1,8 +1,6 @@
 > 🌐 **Translate**  
 > Automatic translation is available via Google Translate: [Open translated version](https://translate.google.com/translate?sl=auto&u=https://github.com/armel/uv-k1-k5v3-firmware-custom/wiki/)
 
-Welcome to the uv-k1-k5v3-firmware-custom wiki!
-
 # About this firmware
 
 This firmware is a fork of the [F4HWN custom firmware](https://github.com/armel/uv-k5-firmware-custom). It extends the work originally done for the UV-K5 V1 (DP32G030 MCU) and adapts it to the newer UV-K1 and UV-K5 V3, which are based on the PY32F071 MCU. It is the result of joint work by [@muzkr](https://github.com/muzkr) and [@armel](https://github.com/armel). Many thanks to [@Tunas1337](https://github.com/Tunas1337) for his valuable help.
