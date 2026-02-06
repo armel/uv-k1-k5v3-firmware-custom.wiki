@@ -1,3 +1,6 @@
+> 🌐 **Translate**  
+> Automatic translation is available via Google Translate: [Open translated version](https://translate.google.com/translate?sl=auto&u=https://github.com/armel/uv-k1-k5v3-firmware-custom/wiki/Spectrum-analyzer/).
+
 # Spectrum Sweep screen
 Press `F` + `5 NOAA` to turn on the **Spectrum analyzer**.<br>
 The current VFO/Memory frequency will be the **_center frequency_** of the spectrum sweep
