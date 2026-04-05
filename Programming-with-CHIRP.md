@@ -34,26 +34,25 @@ Because `Fusion` uses a different memory layout, another driver can read or writ
 * be ready to save a backup of the radio image before editing anything
 
 > [!NOTE]
-> `CHIRP` may show this driver as experimental. That is expected. Read the radio first and save the downloaded image before changing anything.
+> `CHIRP` may show this driver as experimental. That is expected.
 
 ## Load the dedicated driver in CHIRP
 
 1. Open `CHIRP`.
 1. If `File > Load Module...` is not available, enable CHIRP developer features first, then restart `CHIRP`.
 1. Use `File > Load Module...` and select the `f4hwn.fusion.chirp...py` file included with the firmware release.
-1. Once the module is loaded, `CHIRP` should offer the `Fusion` model entry.
+1. Once the module is loaded, `CHIRP` should offer the `UV-K1 & UV-K5 V3 (F4HWN Fusion)` model entry.
 
 ## Download from the radio
 
 1. Turn the radio on.
-1. Connect a compatible programming cable to the `mic/spkr` connector.
+1. Connect the radio with either a compatible `USB-C` cable or a compatible double-jack programming cable on the `mic/spkr` connector.
 1. Make sure the connector is firmly inserted.
 1. In `CHIRP`, choose `Radio > Download From Radio...`
 1. Select the correct serial port.
 1. Select `Vendor`: `Quansheng`.
 1. Select `Model`: `UV-K1 & UV-K5 V3 (F4HWN Fusion)`.
 1. Start the download and wait until the radio image has been fully read.
-1. Save that image as your backup before making changes.
 
 > [!TIP]
 > If communication fails, disconnect the cable, turn the radio on first, then reconnect the cable. The dedicated driver warns that some setups may fail if the radio was powered on with the cable already attached.
