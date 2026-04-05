@@ -77,6 +77,20 @@ During broadcast FM reception, the active VFO still has priority. If activity is
 
 See also: [FM broadcast radio receiver](./FM-broadcast-radio-receiver).
 
+## AM reception sounds too harsh, distorted, or too muffled
+
+Try changing the `SetRxA` profile while the radio is in `AM` mode.
+
+In `AM`, `SetRxA` and the `RxA` key action cycle between:
+
+* `SHARP`: narrower and more selective, with better adjacent-channel rejection
+* `STOCK`: closest to the stock firmware behavior
+* `OPEN`: wider and more open, often nicer on weak signals
+
+If one AM reception sounds too harsh in `SHARP`, try `STOCK` or `OPEN`. If it sounds too soft or too wide in `OPEN`, try `SHARP`.
+
+See also: [Menu](./Menu#main-menu) and [Button functions](./Button-functions#custom-button-functions).
+
 ## The external microphone PTT behaves differently
 
 This is a known behavior on some hardware revisions.
