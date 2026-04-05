@@ -29,6 +29,16 @@ Use the `CHIRP` driver provided with each firmware release, or another compatibl
 
 See also: [Getting started](./Getting-started) and [Radio operation](./Radio-operation#basic-operation--configuration).
 
+## I changed a memory channel setting, but it did not stay saved
+
+Some channel-specific changes only affect the current temporary copy of that memory channel.
+
+If you change a per-channel setting such as `Step`, `Power`, or another channel parameter and want to keep it permanently, save the channel again with `ChSave` to write the updated settings back to that memory slot.
+
+Otherwise, the change is only temporary and may disappear when you switch channel, switch mode, or restart the radio.
+
+See also: [Radio operation](./Radio-operation#basic-operation--configuration) and [Menu](./Menu#main-menu).
+
 ## Memory scan does not find anything
 
 Check these points:
@@ -41,6 +51,23 @@ Check these points:
 The firmware supports `24` scan lists plus `ALL`. If the requested list is empty or invalid, the radio jumps to the next valid non-empty list.
 
 See also: [Scanning](./Scanning#memory-channels-scanning) and [Button functions](./Button-functions#front-keypad).
+
+## I cannot tune the FM broadcast station I want
+
+You may simply be using the wrong FM broadcast range.
+
+While FM broadcast reception is active, long-press `1 BAND` to cycle through the available FM ranges:
+
+* `87.5` to `108 MHz`
+* `76` to `108 MHz`
+* `76` to `90 MHz`
+* `64` to `76 MHz`
+
+The currently selected range is shown at the bottom-left of the FM screen, for example `87.5-108M`.
+
+Direct tuning, manual scan, auto scan, and FM memories only work inside the currently selected range.
+
+See also: [FM broadcast radio receiver](./FM-broadcast-radio-receiver#change-the-fm-broadcast-range).
 
 ## FM broadcast radio keeps stopping
 

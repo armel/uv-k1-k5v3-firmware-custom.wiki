@@ -22,6 +22,22 @@ _During broadcast reception the active VFO still has priority. This means that a
 ### Set a frequency in FM-VFO mode
 
 Simply typing a frequency tunes the receiver. The resolution is `100 kHz`, so entering `929` tunes to `92.9 MHz`. Use the arrow keys to change in `100 kHz` steps.
+
+### Change the FM broadcast range
+
+If you cannot tune the station you expect, you may simply be in the wrong FM broadcast range.
+
+While FM broadcast reception is active, long-press `1 BAND` to cycle through the available FM ranges:
+
+* `87.5` to `108 MHz`
+* `76` to `108 MHz`
+* `76` to `90 MHz`
+* `64` to `76 MHz`
+
+The currently selected range is shown at the bottom-left of the FM screen, for example `87.5-108M`.
+
+Direct tuning, manual scan, auto scan, and FM memories only work inside the currently selected range. If a station or saved FM memory is outside that range, switch to another FM band first.
+
 ### Store in memory from FM-VFO mode
 
 Pressing `M` in VFO mode allows you to store the current frequency in a memory channel. Use the arrow keys to select the memory, then confirm with `M`. There are `48` memories available.
@@ -47,7 +63,7 @@ A short press on `* Scan` starts manual scan. The radio scans upward from the cu
 
 ## Button functions
 
-* `1 BAND` - long press, switch bands (frequency ranges)
+* `1 BAND` - long press, switch FM broadcast ranges
 * `3 VFO/MR` - switch frequency/memory mode
 * `* SCAN`
    * short press - start single scan

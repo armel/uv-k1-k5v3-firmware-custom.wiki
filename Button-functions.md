@@ -33,7 +33,9 @@ In many cases, the long press duplicates the `F+` action, but some buttons have 
 * `F+`
   * in **frequency mode** - switches frequency bands `1` to `7`; there is also band `7+` for frequencies above `1 GHz`
   * in **channel mode** - channel settings are copied to frequency mode
-* long press - same
+* long press
+  * in **normal radio mode** - same
+  * in **FM broadcast mode** - cycles the FM broadcast frequency ranges; see [FM broadcast radio receiver](./FM-broadcast-radio-receiver#change-the-fm-broadcast-range)
 ### `2 A/B`
 * `F+` - switches main VFO upper/lower (marked by `►`)
 * long press - same
