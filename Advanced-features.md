@@ -21,11 +21,41 @@ For day-to-day radio usage, see [Radio operation](./Radio-operation). For scan-r
 
 Air Copy is activated by holding `PTT` + `SIDE BUTTON 2️⃣` while turning on the radio, then releasing all keys.
 
-This feature allows you to reproduce memory channels from one radio (source) to another (target) using FSK modulation. By default, transmission takes place on the LPD band (`434.000 MHz`) at very low power (a few milliwatts).
+This feature allows you to copy part of the radio memory, or the radio settings, from one radio (source) to another (target) using FSK modulation. By default, transmission takes place on the LPD band (`434.000 MHz`) at very low power (a few milliwatts).
 
-On the target radio, press the `EXIT` key to start reception. On the source radio, press the `M` key to start transmission.
+Air Copy no longer transfers the whole memory in one pass. You must first choose what you want to transfer.
 
-Wait for 120 packets to be sent from the source to the target. You may see a few packets lost, but this is not really important. Even if you lose 3 packets, that is a 2.5% loss. Out of 200 memory channels, this means that 195 will have been replicated correctly. It is often enough to repeat the operation a second time to reach 100% replication.
+Use `UP` / `DOWN` to select one section:
+
+* `MEM 001 - 128`
+* `MEM 129 - 256`
+* `MEM 257 - 384`
+* `MEM 385 - 512`
+* `MEM 513 - 640`
+* `MEM 641 - 768`
+* `MEM 769 - 896`
+* `MEM 897 - 1024`
+* `Settings`
+
+Then:
+
+1. Decide which section you want to transfer, then select that same section on both radios.
+1. On the target radio, press `EXIT` to start receiving first.
+1. Only after that, on the source radio, press `M` to start sending.
+
+The receiving radio must be placed in reception before the sending radio starts transmitting.
+
+Each memory section transfers one bank of `128` memory channels, including the related channel data, names, and attributes. The `Settings` entry transfers the radio settings only.
+
+The Air Copy screen now shows a progress gauge:
+
+* `SND` while sending
+* `RCV` while receiving
+* `E` for the number of receive errors
+
+For a memory bank, the transfer is done in `68` Air Copy blocks of `64` bytes. For `Settings`, it uses `6` blocks.
+
+If a few blocks are lost, it is often enough to repeat the transfer for that same section.
 
 ![Air Copy](https://github.com/user-attachments/assets/93307d28-c2e2-4fe3-8bae-fad7f6e817ad)
 
@@ -79,17 +109,30 @@ This game has no ambition beyond fun. The idea was simply to explore what is pos
 
 ## K5 Viewer
 
-K5Viewer is a lightweight viewer that displays the live screen output of the Quansheng K1 and K5 transceiver (running F4HWN firmware), transmitted via UART to your computer through a Baofeng/Kenwood-style USB-to-Serial cable.
+K5Viewer is a browser-based tool that displays the live screen output of the Quansheng K1 and K5 transceiver while also allowing non-TX key control from your computer.
 
-> [!WARNING]
-> K5Viewer IS NOT A REMOTE CONTROL TOOL.
+It can be used with:
+
+* the radio `USB-C` connection
+* a Baofeng/Kenwood-style `double-jack` USB-to-Serial cable
+
+K5Viewer can now send supported key presses back to the radio:
+
+* from the `PC keyboard`
+* from the built-in `virtual keyboard`
+* with both short and long presses for supported keys
+
+> [!IMPORTANT]
+> K5Viewer is not a full remote-control or TX tool.
+> You cannot start transmission from K5Viewer, and pressing `PTT` in the interface has no effect.
 
 Here is a quick tutorial:
 
-1. Flash your Quansheng K1 or K5 with F4HWN firmware
-1. Keep the transceiver connected to your PC via the USB cable
-1. Go to [https://armel.github.io/k5viewer/](https://armel.github.io/k5viewer/)
-1. Click Connect (and select the serial port)
+1. Flash your Quansheng K1 or K5 with this firmware.
+1. Connect the transceiver to your computer with either a `USB-C` cable or a compatible Baofeng/Kenwood-style `double-jack` USB-to-Serial cable.
+1. Open [https://armel.github.io/k5viewer/](https://armel.github.io/k5viewer/) in a browser with `Web Serial` support such as Chrome or Edge.
+1. Click `Connect` and select the serial port.
+1. Use the `PC keyboard` or the on-screen `Keypad` if you want remote key control.
 
 That is it. Nothing to install. Nothing to configure. Just plug in and view.
 
