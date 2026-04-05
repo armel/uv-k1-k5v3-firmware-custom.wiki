@@ -3,9 +3,9 @@
 
 # About this firmware
 
-This firmware is a fork of the [F4HWN custom firmware](https://github.com/armel/uv-k5-firmware-custom). It extends the work originally done for the UV-K5 V1 (DP32G030 MCU) and adapts it to the newer UV-K1 and UV-K5 V3, which are based on the PY32F071 MCU. It is the result of joint work by [@muzkr](https://github.com/muzkr) and [@armel](https://github.com/armel). Many thanks to [@Tunas1337](https://github.com/Tunas1337) for his valuable help.
+This firmware is a fork of the [F4HWN custom firmware](https://github.com/armel/uv-k5-firmware-custom). It extends the work originally done for the UV-K5 V1 (DP32G030 MCU) and adapts it to the newer UV-K1 and UV-K5 V3, which are based on the PY32F071 MCU. It is the result of joint work by [@muzkr](https://github.com/muzkr) and [@armel](https://github.com/armel). Many thanks to [@mrkusypl](https://github.com/mrkusypl) and [@Tunas1337](https://github.com/Tunas1337) for their valuable help.
 
-The Fusion edition brings together, in a single firmware, all the different editions that were previously released separately for the UV-K5 V1. In other words, instead of choosing between multiple specialized firmwares, Fusion integrates all features into one unified build.
+The Fusion edition brings together, in a single firmware, all the different editions that were previously released separately for the UV-K5 V1. In other words, instead of choosing between multiple specialized firmwares, Fusion integrates all features into one unified build, and more. 
 
 If you are new to the firmware, a good reading order is: [Getting started](./Getting-started), [Radio operation](./Radio-operation), [Scanning](./Scanning), [Menu](./Menu), then [Button functions](./Button-functions).
 
