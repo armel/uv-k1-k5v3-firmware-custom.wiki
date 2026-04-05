@@ -106,40 +106,153 @@ To start a frequency scan switch a VFO in frequency mode. Set a start frequency.
 
 ## Memory channels scanning
 
-To scan channels saved in the radio memory switch the VFO to Memory mode.
+Memory scan lets the radio scan saved memory channels instead of stepping through frequencies.
 
-The radio provides 24 scan lists. Each memory channel can belong to:
+To use it, switch the VFO to **Memory mode**, then start scan with a programmed scan key or by long-pressing `* Scan`.
 
-- no list (OFF)
-- one list from 1 to 24
-- all lists (ALL)
+### Scan Lists
 
-To add or remove a channel from a list, switch the VFO to the desired channel and open the ScList menu.
+The radio provides **24 scan lists**. Each memory channel can be assigned to:
 
-Faster method: long-press 5 NOAA. The indicators OFF, 1…24, ALL will appear (and toggle) to the right of the channel name.
+- `OFF`: the channel is excluded from scan lists
+- `1` to `24`: the channel belongs to one specific scan list
+- `ALL`: the channel is included in all scan lists
 
-Once lists are configured, you can start scanning using a custom button function or by long-pressing * Scan.
+A memory channel can belong to only one of these states at a time.
 
-While scanning, press F + * Scan (or long-press * Scan) to switch the active scan list. The selected icon is shown at the top-left of the screen: 1 to 24 or ALL.
+### Assigning a Channel to a Scan List
 
-The active scan list can also be selected using the ScList menu.
+To change the scan-list assignment of the current memory channel:
 
-Note, while scanning, you can switch lists directly using the keypad to enter 2 digits:
+- open the **ScList** menu, or
+- long-press `5 NOAA` for the quick assignment shortcut
 
-- 01 to 24: select the corresponding list
-- 00: ALL
+The quick shortcut cycles the channel through:
 
-Finally, you can exclude a memory channel during the scan with a long press on `M` button.
+- `OFF`
+- `1` to `24`
+- `ALL`
+
+The current assignment is shown to the right of the channel name.
+
+### Named Scan Lists
+
+Scan lists can have short names.
+
+When a list has a name, the radio shows that **3-character name** instead of the numeric list number where possible:
+
+- in scan-related status indicators
+- in list selection menus
+- in the channel list-assignment display
+
+If a list has no name, the radio shows the list number instead.
+
+### Active Scan List
+
+Memory scan always uses one **active scan list**.
+
+The currently active list is shown at the top-left of the screen while scanning:
+
+- `01` to `24` for a numbered list
+- `ALL` for all listed channels
+
+If the selected list has a name, that short name is displayed instead of the number.
+
+If the selected list is empty or invalid, the radio automatically switches to the next valid, non-empty list.
+
+### Starting Memory Scan
+
+Once channels have been assigned to lists, start memory scan by:
+
+- using a key assigned to the scan function, or
+- long-pressing `* Scan`
+
+The radio then scans the memory channels that belong to the currently active scan list.
+
+### Changing the Scan List During Scan
+
+The active scan list can be changed without stopping the scan.
+
+- `F + * Scan`, or long-press `* Scan`: switch to the next valid non-empty scan list
+- `F + navigation key`: browse through scan lists while scanning (`UP` / `DOWN` on UV-K5, `LEFT` / `RIGHT` on UV-K1)
+- keypad direct entry:
+  - `01` to `24`: select that scan list directly
+  - `00`: select `ALL`
+
+If the requested list is empty, the radio beeps and jumps to the next valid, non-empty list.
+
+### Changing Scan Direction
+
+While scanning, press a navigation key:
+
+- `UP` / `DOWN` on UV-K5
+- `LEFT` / `RIGHT` on UV-K1
+
+This reverses the direction used to step through memory channels in the current scan list.
+
+### Priority Scan
+
+The radio supports two priority channels:
+
+- `PriCh1`
+- `PriCh2`
+
+These are configured in the menu and controlled by the **ScPri** setting.
+
+#### How it works
+
+When priority scan is enabled, the radio does not simply scan channels in list order. Instead, it repeatedly inserts the priority channels into the scan cycle.
+
+The scan sequence becomes:
+
+1. `PriCh1`
+2. `PriCh2`
+3. next regular channel from the active scan list
+
+This cycle then repeats continuously.
+
+This allows the radio to check the two priority channels more often than regular channels, so activity on them is detected faster.
+
+#### Important behavior
+
+When priority scan is enabled:
+
+- priority channels are handled separately from normal list scanning
+- if a priority channel also belongs to the active scan list, it is removed from the regular scan path to avoid being scanned twice
+- priority channels can still be checked even if they are outside the normal list progression
+
+### Scan Stop and Resume Behavior
+
+When the scanner finds activity on a channel, what happens next depends on the **ScRev** setting.
+
+Depending on this setting, the radio may:
+
+- resume scanning automatically after a delay
+- remain stopped on the active channel until scan is restarted manually
+
+Pause and resume behavior are therefore controlled by the scan resume mode, not by the scan list itself.
+
+### Excluding a Channel During Scan
+
+While memory scan is stopped on a received memory channel, long-press `MENU` to exclude that channel from future memory scans.
+
+#### Important note
+
+This exclusion is temporary.
+
+The channel remains excluded until the next restart of the transceiver.
 
 ## Scan resume
 
-If you switch off your transceiver while it's scanning, the scan will automatically resume the next time you restart it. 
+If you switch off the transceiver while it is scanning, the scan will automatically resume the next time you restart it.
 
 ## Common frequency / channel scanning features
 
-You can change the scan direction while scanning with `UP` and `DOWN` buttons.
+The following controls apply to both frequency scan and memory scan:
 
-The scan can be stopped with the `EXIT` button, the search result will be ignored and frequency / channel will return to the one that was set before scan begun. Alternatively you can stop the scan with `PTT` or `MENU` button in which case the frequency / channel will be set to the last channel where transmission was found.
+- press a navigation key while scanning to reverse the scan direction (`UP` / `DOWN` on UV-K5, `LEFT` / `RIGHT` on UV-K1)
+- press `EXIT` to stop scan and return to the frequency or channel that was selected before scan began
+- press `PTT` or `MENU` to stop scan and keep the last frequency or channel where activity was found
 
 # Single frequency scanning (frequency copy), DCS / CTCSS scanning
 
