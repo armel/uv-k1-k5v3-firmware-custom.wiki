@@ -7,7 +7,7 @@ This firmware is a fork of the [F4HWN custom firmware](https://github.com/armel/
 
 The Fusion edition brings together, in a single firmware, all the different editions that were previously released separately for the UV-K5 V1. In other words, instead of choosing between multiple specialized firmwares, Fusion integrates all features into one unified build, and more. 
 
-If you are new to the firmware, a good reading order is: [Getting started](./Getting-started), [Radio operation](./Radio-operation), [Scanning](./Scanning), [Menu](./Menu), then [Button functions](./Button-functions).
+If you are new to the firmware, a good reading order is: [Getting started](./Getting-started), [Programming with CHIRP](./Programming-with-CHIRP) if you manage the radio from a computer, [Radio operation](./Radio-operation), [Scanning](./Scanning), [Menu](./Menu), then [Button functions](./Button-functions).
 
 > [!WARNING]
 > THIS FIRMWARE HAS NO REAL BRAIN. PLEASE USE YOUR OWN.
@@ -19,6 +19,7 @@ If you are new to the firmware, a good reading order is: [Getting started](./Get
 ## Start here
 
 * New to the firmware: [Getting started](./Getting-started)
+* Want to program the radio from a computer: [Programming with CHIRP](./Programming-with-CHIRP)
 * Want to understand scanning: [Scanning](./Scanning#memory-channels-scanning)
 * Want to understand the status bar: [Radio operation](./Radio-operation#status-bar)
 * Want to explore specialized features: [Advanced features](./Advanced-features)
@@ -28,6 +29,7 @@ If you are new to the firmware, a good reading order is: [Getting started](./Get
 ## Chapters
 
 * [Getting started](./Getting-started)
+* [Programming with CHIRP](./Programming-with-CHIRP)
 * [Troubleshooting](./Troubleshooting)
 * [Radio operation](./Radio-operation)
 * [Scanning](./Scanning)

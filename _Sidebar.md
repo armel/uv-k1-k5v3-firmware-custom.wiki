@@ -4,6 +4,7 @@
 
 * [Home](./Home)
 * [Getting started](./Getting-started)
+* [Programming with CHIRP](./Programming-with-CHIRP)
 * [Troubleshooting](./Troubleshooting)
 
 ## Daily use

@@ -38,7 +38,7 @@ Each VFO can operate independently in either frequency mode or channel mode. To 
 
 In `frequency mode`, you manually enter the frequency with the keypad. You can also change different options for that VFO in the menu (the first 13 menu entries). Once the VFO is set up, the settings can be saved to a memory channel by going into the `ChSave` menu and choosing the target memory channel.
 
-In `channel mode`, you can switch between saved memory channels. Memory channels can be added manually as mentioned above or programmed from a computer with the `CHIRP` driver provided with each firmware release, or another compatible tool.
+In `channel mode`, you can switch between saved memory channels. Memory channels can be added manually as mentioned above or programmed from a computer with the `CHIRP` driver provided with each firmware release. See [Programming with CHIRP](./Programming-with-CHIRP) for the dedicated `Fusion` workflow.
 
 For frequency scan, memory scan, `ScnRng`, and DCS / CTCSS scanning, see [Scanning](./Scanning).
 
@@ -121,6 +121,7 @@ When `PTT` is pressed, the 1750 Hz tone can be activated by pressing [`Side butt
 ## Related pages
 
 * [Getting started](./Getting-started)
+* [Programming with CHIRP](./Programming-with-CHIRP)
 * [Scanning](./Scanning)
 * [Menu](./Menu)
 * [Button functions](./Button-functions)

@@ -16,7 +16,7 @@ If you only want to program a frequency, test the radio, and save it:
 1. Save the setup with `ChSave` if you want to keep it as a memory channel.
 1. Switch back to `channel mode` with `F` + `3 VFO/MR` when you want to browse saved channels.
 
-If you prefer programming from a computer, use the `CHIRP` driver provided with each firmware release, or another compatible programming tool for this firmware.
+If you prefer programming from a computer, use the `CHIRP` driver provided with each firmware release. See [Programming with CHIRP](./Programming-with-CHIRP) for the dedicated `Fusion` workflow.
 
 > [!WARNING]
 > Do not use Quansheng CPS. It overwrites custom settings.
@@ -94,6 +94,7 @@ These terms appear throughout the wiki:
 ## Where to go next
 
 * [Radio operation](./Radio-operation) for VFO/channel usage, status bar, `F Lock`, `TXLock`, and sleep behavior
+* [Programming with CHIRP](./Programming-with-CHIRP) for computer programming with the dedicated driver included in each release
 * [Scanning](./Scanning) for frequency scan, memory scan, `ScnRng`, and DCS / CTCSS scanning
 * [Menu](./Menu) for every menu item and the hidden menu
 * [Button functions](./Button-functions) for shortcuts, long presses, and programmable keys

@@ -27,7 +27,7 @@ Do not use Quansheng CPS. It overwrites custom settings.
 
 Use the `CHIRP` driver provided with each firmware release, or another compatible programming tool instead.
 
-See also: [Getting started](./Getting-started) and [Radio operation](./Radio-operation#basic-operation--configuration).
+See also: [Programming with CHIRP](./Programming-with-CHIRP), [Getting started](./Getting-started), and [Radio operation](./Radio-operation#basic-operation--configuration).
 
 ## I changed a memory channel setting, but it did not stay saved
 
@@ -129,6 +129,7 @@ See also: [Button functions](./Button-functions) and [Advanced features](./Advan
 ## Where to go next
 
 * [Getting started](./Getting-started)
+* [Programming with CHIRP](./Programming-with-CHIRP)
 * [Radio operation](./Radio-operation)
 * [Scanning](./Scanning)
 * [Advanced features](./Advanced-features)
