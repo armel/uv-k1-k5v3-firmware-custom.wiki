@@ -1,0 +1,202 @@
+> 🌐 **Translate**  
+> Automatic translation is available via Google Translate: [Open translated version](https://translate.google.com/translate?sl=auto&u=https://github.com/armel/uv-k1-k5v3-firmware-custom/wiki/Scanning/).
+
+# Scanning
+
+This page groups all scan-related features: frequency scan, memory scan, scan lists, `ScnRng`, frequency copy, and DCS / CTCSS scanning.
+
+For day-to-day VFO/channel operation, see [Radio operation](./Radio-operation). For spectrum sweep usage, see [Spectrum analyzer](./Spectrum-analyzer).
+
+## On this page
+
+* [Frequency scanning](#frequency-scanning)
+* [Memory channels scanning](#memory-channels-scanning)
+* [Frequency copy and DCS / CTCSS scanning](#frequency-copy-and-dcs--ctcss-scanning)
+* [Related pages](#related-pages)
+
+> [!TIP]
+> If memory scan seems broken, the most common cause is an empty active scan list. See [Troubleshooting](./Troubleshooting) for the quick checks.
+
+## Frequency scanning
+
+To start a frequency scan, switch a VFO to frequency mode. Set a start frequency. Set a frequency step (menu `Step`). Start scanning with a [custom scan button function](./Button-functions#custom-button-functions) or by long-pressing the `* Scan` button.
+
+### Scan frequency range function
+
+* switch to frequency mode
+* set the upper and lower VFO frequencies to the scan range boundaries
+* long-press `5 NOAA`; the `ScnRng` label should appear
+* start the scan by long-pressing `* Scan`
+* the radio will scan between the selected boundaries
+* long-press `5 NOAA` or `EXIT`, or switch VFOs, to exit `ScnRng` mode
+
+![Scan Range](https://github.com/user-attachments/assets/0f6edd44-3086-4f49-8340-8480486e70a5)
+
+The `ScnRng` function is also supported by the spectrum analyzer. If you have already enabled `ScnRng`, just start the [spectrum analyzer](./Spectrum-analyzer).
+
+## Memory channels scanning
+
+Memory scan lets the radio scan saved memory channels instead of stepping through frequencies.
+
+To use it, switch the VFO to **Memory mode**, then start scan with a programmed scan key or by long-pressing `* Scan`.
+
+### Scan Lists
+
+The radio provides **24 scan lists**. Each memory channel can be assigned to:
+
+* `OFF`: the channel is excluded from scan lists
+* `1` to `24`: the channel belongs to one specific scan list
+* `ALL`: the channel is included in all scan lists
+
+A memory channel can belong to only one of these states at a time.
+
+### Assigning a Channel to a Scan List
+
+To change the scan-list assignment of the current memory channel:
+
+* open the `ScList` menu
+* or long-press `5 NOAA` for the quick assignment shortcut
+
+The quick shortcut cycles the channel through:
+
+* `OFF`
+* `1` to `24`
+* `ALL`
+
+The current assignment is shown to the right of the channel name.
+
+### Named Scan Lists
+
+Scan lists can have short names.
+
+When a list has a name, the radio shows that **3-character name** instead of the numeric list number where possible:
+
+* in scan-related status indicators
+* in list selection menus
+* in the channel list-assignment display
+
+If a list has no name, the radio shows the list number instead.
+
+### Active Scan List
+
+Memory scan always uses one **active scan list**.
+
+The currently active list is shown at the top-left of the screen while scanning:
+
+* `01` to `24` for a numbered list
+* `ALL` for all listed channels
+
+If the selected list has a name, that short name is displayed instead of the number.
+
+If the selected list is empty or invalid, the radio automatically switches to the next valid, non-empty list.
+
+### Starting Memory Scan
+
+Once channels have been assigned to lists, start memory scan by:
+
+* using a key assigned to the scan function
+* or long-pressing `* Scan`
+
+The radio then scans the memory channels that belong to the currently active scan list.
+
+### Changing the Scan List During Scan
+
+The active scan list can be changed without stopping the scan.
+
+* `F + * Scan`, or long-press `* Scan`: switch to the next valid non-empty scan list
+* `F + navigation key`: browse through scan lists while scanning (`UP` / `DOWN` on UV-K5, `LEFT` / `RIGHT` on UV-K1)
+* keypad direct entry:
+  * `01` to `24`: select that scan list directly
+  * `00`: select `ALL`
+
+If the requested list is empty, the radio beeps and jumps to the next valid, non-empty list.
+
+### Changing Scan Direction
+
+While scanning, press a navigation key:
+
+* `UP` / `DOWN` on UV-K5
+* `LEFT` / `RIGHT` on UV-K1
+
+This reverses the direction used to step through memory channels in the current scan list.
+
+### Priority Scan
+
+The radio supports two priority channels:
+
+* `PriCh1`
+* `PriCh2`
+
+These are configured in the menu and controlled by the `ScPri` setting.
+
+#### How it works
+
+When priority scan is enabled, the radio does not simply scan channels in list order. Instead, it repeatedly inserts the priority channels into the scan cycle.
+
+The scan sequence becomes:
+
+1. `PriCh1`
+1. `PriCh2`
+1. next regular channel from the active scan list
+
+This cycle then repeats continuously.
+
+This allows the radio to check the two priority channels more often than regular channels, so activity on them is detected faster.
+
+#### Important behavior
+
+When priority scan is enabled:
+
+* priority channels are handled separately from normal list scanning
+* if a priority channel also belongs to the active scan list, it is removed from the regular scan path to avoid being scanned twice
+* priority channels can still be checked even if they are outside the normal list progression
+
+### Scan Stop and Resume Behavior
+
+When the scanner finds activity on a channel, what happens next depends on the `ScnRev` setting.
+
+Depending on this setting, the radio may:
+
+* resume scanning automatically after a delay
+* remain stopped on the active channel until scan is restarted manually
+
+Pause and resume behavior are therefore controlled by the scan resume mode, not by the scan list itself.
+
+### Excluding a Channel During Scan
+
+While memory scan is stopped on a received memory channel, long-press `MENU` to exclude that channel from future memory scans.
+
+#### Important note
+
+This exclusion is temporary.
+
+The channel remains excluded until the next restart of the transceiver.
+
+### Scan resume
+
+If you switch off the transceiver while it is scanning, the scan will automatically resume the next time you restart it.
+
+### Common frequency / channel scanning features
+
+The following controls apply to both frequency scan and memory scan:
+
+* press a navigation key while scanning to reverse the scan direction (`UP` / `DOWN` on UV-K5, `LEFT` / `RIGHT` on UV-K1)
+* press `EXIT` to stop scan and return to the frequency or channel that was selected before scan began
+* press `PTT` or `MENU` to stop scan and keep the last frequency or channel where activity was found
+
+## Frequency copy and DCS / CTCSS scanning
+
+This function lets you detect and copy frequency and coding settings. The frequency search works only for strong signals, so the transmitting radio has to be close. To start frequency copy (`FC`), use the `4 FC` function button. The scanner screen will open. Push and hold the PTT button on the other radio. Wait a couple of seconds until the frequency and code (if used) appear on the screen. The settings can be saved with the `MENU` button. They will be saved either to a channel or to the main VFO, depending on which mode you started the scan in.
+
+You can also search only for the DCS / CTCSS code for a frequency set on the main VFO. Choose the desired frequency or channel and press `F` + `* SCAN`. The same screen will appear, but the frequency search will be omitted; the frequency of the main VFO will be used instead. Wait for a signal to appear or press the PTT on the other radio. It takes 1 to 2 seconds for the code to be found. The save procedure is the same as above.
+
+There is another way to scan for a DCS / CTCSS code. Choose the desired frequency or channel. Go to the `RxDCS` or `RxCTCS` menu. Enter the menu option and press the `* SCAN` button. A `SCAN` label will appear. Wait for a radio signal or press the PTT button on the other radio. When the code is found, the `SCAN` label will disappear. To save it, confirm the option with the `MENU` button. It does not matter which of the two menu items you start from: both DCS and CTCSS can be found, and the menu entry will be changed to the correct one.
+
+## Related pages
+
+* [Getting started](./Getting-started)
+* [Radio operation](./Radio-operation)
+* [Button functions](./Button-functions)
+* [Spectrum analyzer](./Spectrum-analyzer)
+* [Advanced features](./Advanced-features)
+* [Troubleshooting](./Troubleshooting)

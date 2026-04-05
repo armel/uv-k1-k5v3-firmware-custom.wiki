@@ -5,34 +5,41 @@
 
 The menu can be accessed with the `M` button _(short press)_.
 
-Once in the main menu, the menu items will be displayed on the left-hand side of the screen. The currently selected menu item will be highlighted and current value for that menu item will be shown on the right. Also, at the bottom left side a number of the menu item will be shown, ranging from 01 to the highest number. 
+Once in the main menu, the items are displayed on the left-hand side of the screen. The currently selected item is highlighted, and its current value is shown on the right. The menu item number is shown at the bottom-left corner, ranging from `01` up to the highest number.
 
-To find the menu item to access, the `UP` and `DOWN` arrow buttons may be used, or the **_menu item number_** (see lists below) may be entered on the numeric keypad. For instance, to access the `SysInf` settings, a number 52 can be entered on the keypad.
+To find a menu item, use the `UP` and `DOWN` arrow buttons, or enter the **_menu item number_** (see the lists below) on the numeric keypad. For instance, to access `SysInf`, enter `52` on the keypad.
 
-Once the desired menu item is highlighted, pressing the `M` button will enter into that menu item.
+Once the desired menu item is highlighted, pressing the `M` button enters that menu item.
 
-Once the menu item is selected, pressing the `UP` and `DOWN` arrow buttons will adjust the setting for that menu item. To confirm the selection, press the `M` button. To cancel the selection, press the `EXIT` key.
+Once the menu item is selected, pressing the `UP` and `DOWN` arrow buttons adjusts the setting for that item. To confirm the selection, press the `M` button. To cancel the selection, press the `EXIT` key.
 
 ![Menu](https://github.com/user-attachments/assets/e12cd5c2-c1ad-441d-819f-b90c047c2f7a)
 
-# Main menu
+## Quick tips
 
-The number in front of the menu-item-description is a **_menu item number_** that can be used for quick selection
+* the first 13 items are the main live VFO/channel settings
+* `ScList`, `ScPri`, `PriCh1`, `PriCh2`, and `ScnRev` are the key scan-related items
+* `F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, and `M Long` control customizable shortcuts
+* the hidden menu is only available at startup with `PTT` + `SIDE BUTTON 1️⃣`
+
+## Main menu
+
+The number in front of each menu item description is the **_menu item number_** that can be used for quick selection.
 1. `Step` - step of the frequency (in kHz), `UP` and `DOWN` buttons change frequency by this value, also you can only set a frequency that is multiple of half of this value.
-1. `Power` - radio output power (LOW 1 / LOW 2 / LOW 3 / LOW 4 / LOW 5 / MID / HIGH / USER). Note that USER power can be tune via the SetPwr menu (57/66). 
-1. `RxDCS` - receiver Digital-Coded Squelch, if you enable this, squelch will only unlock if this code is being received. You can start a DCS/CTCSS scan while you are in this menu option by pressing `* SCAN` button
-1. `RxCTCS` - receiver Continuous Tone-Coded Squelch System, squelch will only unlock if this code is being received. You can start a DCS/CTCSS scan while you are in this menu option by pressing `* SCAN` button
+1. `Power` - radio output power (LOW 1 / LOW 2 / LOW 3 / LOW 4 / LOW 5 / MID / HIGH / USER). Note that USER power can be tuned via the `SetPower` menu.
+1. `RxDCS` - receiver Digital-Coded Squelch. If you enable this, squelch will only unlock if this code is being received. You can start a DCS/CTCSS scan while you are in this menu option by pressing the `* SCAN` button.
+1. `RxCTCS` - receiver Continuous Tone-Coded Squelch System. Squelch will only unlock if this code is being received. You can start a DCS/CTCSS scan while you are in this menu option by pressing the `* SCAN` button.
 1. `TxDCS` - transmitter Digital-Coded Squelch, radio will send given code while transmitting
 1. `TxCTCS` - transmitter Continuous Tone-Coded Squelch System, radio will send given code while transmitting
 1. `TxODir` - transmitter frequency offset direction
 1. `TxOffs` - transmitter frequency offset value
 1. `W/N` - bandwidth used by transceiver
-   * WIDE - 25kHz
-   * NARROW - 12.5kHz
+   * WIDE - `25 kHz`
+   * NARROW - `12.5 kHz`
 1. `BusyCL` - busy channel lockout, blocks radio from transmitting when signal is being received
 1. `Compnd` - compander (compressor / expander), allows signals with a large dynamic range to be transmitted over facilities that have a smaller dynamic range capability, improves audio quality, both radios should use this option
 1. `Mode` - demodulation mode, default is FM, AM / USB can be used for listening only
-1. `TXLock` - enable or disable the channel's transmit mode (if it is not covered by the FLock plan) 
+1. `TXLock` - enable or disable the channel's transmit mode (if it is not covered by the `F Lock` plan)
 1. `ChList` - select memory channel scan list
 1. `ChSave` - save current setting to a memory channel
 1. `ChDele` - delete memory channel
@@ -44,10 +51,10 @@ The number in front of the menu-item-description is a **_menu item number_** tha
    * Repeat above two steps till you reach the end
    * When "Sure?" pops up, press `M` button to save, or Exit to cancel
    * Press Exit at any time to cancel the edit and return to main menu.
-1. ScList - selects the scan list used for channel scanning.
-1. ScPri - enables/disables priority-channel support during scanning.
-1. PriCh1 - sets priority channel 1️⃣
-1. PriCh2 - sets priority channel 2️⃣
+1. `ScList` - selects the scan list used for channel scanning.
+1. `ScPri` - enables/disables priority-channel support during scanning.
+1. `PriCh1` - sets priority channel 1️⃣
+1. `PriCh2` - sets priority channel 2️⃣
 1. `ScnRev` - scan resume mode
    * CARRIER - after signal disappears, pause for [250 milliseconds to 20 seconds] before resuming scanning
    * STOP - after receiving a signal, stop the scan
@@ -62,25 +69,25 @@ The number in front of the menu-item-description is a **_menu item number_** tha
 1. `BatSav` - battery save option, a rate between active time and sleep time (OFF, 1:1 to 1:5)
 1. `BatTxt` - additional battery value on the status bar in % or volts
 1. `Mic` - microphone sensitivity
-1. `MicBar` - microphone bar that appears while transmitting (⛔️ **not functional with the Basic edition**)
+1. `MicBar` - microphone bar that appears while transmitting 
 1. `ChDisp` - channel display style
 1. `POnMsg` - power on message
 1. `BLTime` - backlight duration
 1. `BLMin` - minimal backlight brightness, when the screen backlight turns OFF it will go dim to this value
-2. `BLMax` - maximal backlight brightness, when the screen backlight turns ON it will turn bright to this value
+1. `BLMax` - maximal backlight brightness, when the screen backlight turns ON it will turn bright to this value
 1. `BLTxRx` - backlight activation on TX or RX
 1. `Beep` - keypad press beep sound
 1. `Roger` - roger beep at the end of transmission
 1. `STE` - squelch tail eliminator, eliminates noise at the end of a transmission
 1. `RP STE` - repeater squelch tail eliminator
-1. `1 Call` - one key call channel, lets you quickly switch to the channel with `9 Call` button
+1. `1 Call` - one-key call channel; lets you quickly switch to that channel with the `9 Call` button
 1. `UPCode` - DTMF code that is sent at the beginning of transmission
 1. `DWCode` - DTMF code that is sent at the end of a transmission
 1. `PTT ID` - sets if `UPCode` and/or `DWCode` should be transmitted
-1. `D ST` - DTMF side tone switch, lets you hear transmitted tones in the radio speaker
+1. `D ST` - DTMF side-tone switch; lets you hear transmitted tones through the radio speaker
 1. `D Prel` - DTMF pre-load time
 1. `D Live` - displays DTMF codes received by radio in the middle of the screen
-1. `VOX` - voice TX activation sensitivity level VOX Setting
+1. `VOX` - voice-activated TX sensitivity level
 1. `SysInf` - battery voltage and percentage
 1. `RxMode` - sets how the upper and lower frequency is used
    * MAIN ONLY - always transmits and listens on the main frequency (`MO`)
@@ -89,13 +96,13 @@ The number in front of the menu-item-description is a **_menu item number_** tha
    * MAIN TX DUAL RX - always transmits on the primary, listens to both (`DW`)
 1. `Sql` - squelch sensitivity level
 1. `SetPower` - sets USER Power
-   * LOW 1 (< ~20mW)
+   * LOW 1 (< ~20 mW)
    * LOW 2 (~125 mW)
    * LOW 3 (~250 mW)
    * LOW 4 (~500 mW, upper limit under PMR band...)
-   * LOW 5 (~1W)
-   * MID (~2W)
-   * HIGH (~5W)
+   * LOW 5 (~1 W)
+   * MID (~2 W)
+   * HIGH (~5 W)
 1. `SetPTT` - sets PTT usage
    * CLASSIC
    * ONEPUSH
@@ -116,25 +123,25 @@ The number in front of the menu-item-description is a **_menu item number_** tha
    * KEYS + PTT (to prevent accidental transmission)
 1. `SetMet` - sets S-Meter design
    * CLASSIC
-   * TINY (as on the Yeasu FT4 or FT-65, for example)
+   * TINY (as on the Yaesu FT4 or FT-65, for example)
 1. `SetGUI` - sets GUI design
-   * CLASSIC (big font, less informations)
-   * TINY (small font, more informations)
+   * CLASSIC (larger font, less information shown)
+   * TINY (smaller font, more information shown)
 1. `SetRxA` – sets RX FM audio profile
    * FLAT: Lowest output gain (BK4829-safe). Most neutral, best for quiet environments.
    * CLEAN: Default balanced profile. Comfortable audio with moderate gain.
    * MID: Higher gain than CLEAN without the aggressiveness of BOOST.
    * BOOST: Voice-forward profile for weak signals / noisy environments. Higher gain, more “present” audio.
    * MAX: Maximum output gain (may distort on strong signals or small speakers). Best suited for external speaker.
-1. `SetTmr` - sets if RX and TX timers are displayed or not
+1. `SetTmr` - sets whether RX and TX timers are displayed
 1. `SetOff` - sets the delay before the transceiver goes into deep sleep (OFF or 1 minute to 2 hours)
 1. `SetNFM` - sets Narrow FM to Narrow or Narrower
 1. `SetVol` - sets the audio volume gain to fine-tune speaker output
 1. `SetKey` - sets key to activate RescueOps mode upon startup of the transceiver
 
-# Hidden menu
+## Hidden menu
 
-Hidden menu is activated by holding `PTT` + `SIDE BUTTON 1️⃣` while turning on the radio and than Release All Keys.
+The hidden menu is activated by holding `PTT` + `SIDE BUTTON 1️⃣` while turning on the radio, then releasing all keys.
 
 70. `F Lock` - sets the TX frequency band plan. 
     * DEFAULT+ (137-174, 400-470) - allows TX on default bands, plus options `Tx 200`, `Tx 350`, `Tx 500`
@@ -147,11 +154,20 @@ Hidden menu is activated by holding `PTT` + `SIDE BUTTON 1️⃣` while turning 
     * PMR 446
     * GMRS FRS MURS
     * DISABLE ALL - disables TX on all frequencies
-    * UNLOCK ALL - enables TX on all bands (it has additional lock, read a wiki on [how to turn that on](https://github.com/armel/uv-k1-k5v3-firmware-custom/wiki/Radio-operation#tx-on-all-bands))
-1. `350 En` - enables RX on 350MHz
+    * UNLOCK ALL - enables TX on all bands. It has an additional lock; see [how to turn that on](./Advanced-features#tx-on-all-bands).
+1. `350 En` - enables RX on `350 MHz`
 1. `BatCal` - battery calibration, measure the voltage on the back of the radio, and adjust the value in the menu accordingly
-1. `BatTyp` - battery type, 1600mAh, 2200mAh and 3500mAh battery has very different discharge curve, this is used to calculate battery level percentage
+1. `BatTyp` - battery type. `1600 mAh`, `2200 mAh`, and `3500 mAh` batteries have very different discharge curves; this setting is used to calculate battery level percentage
 1. `SetNav` - configures the navigation type (UP/DOWN for UV-K5, LEFT/RIGHT for UV-K1)
 1. `Reset` - resets radio configuration settings
    * VFO - removes only channel settings
    * ALL - resets all (channel and radio settings)
+
+## Related pages
+
+* [Getting started](./Getting-started)
+* [Radio operation](./Radio-operation)
+* [Scanning](./Scanning)
+* [Button functions](./Button-functions)
+* [Advanced features](./Advanced-features)
+* [Troubleshooting](./Troubleshooting)

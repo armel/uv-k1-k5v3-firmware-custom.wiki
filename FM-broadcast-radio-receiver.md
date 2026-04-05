@@ -1,46 +1,51 @@
 > 🌐 **Translate**  
 > Automatic translation is available via Google Translate: [Open translated version](https://translate.google.com/translate?sl=auto&u=https://github.com/armel/uv-k1-k5v3-firmware-custom/wiki/FM-broadcast-radio-receiver/).
 
-# Broadcast FM
+# FM broadcast receiver
 
-The radio is capable of receiving broadcast FM from 76 to 108 MHz. For this it uses a separate chip (BK1080). RDS is not supported.
+The radio can receive broadcast FM from `76` to `108 MHz`. It uses a separate chip (`BK1080`) for this. RDS is not supported.
 
 _During broadcast reception the active VFO still has priority. This means that any reception on the active VFO will temporarily disable broadcast reception and the radio switches to VFO reception. At the end of VFO reception the radio switches back to broadcast._
 
+> [!NOTE]
+> - the active VFO always has priority over broadcast FM
+> - auto scan overwrites all `48` FM memories
+
 ![FM](https://github.com/user-attachments/assets/5737c8e4-802d-44e1-a540-da28707eabaa)
 
-# Basic operations
+## Basic operations
 
-* `F` + `0 FM` or long press `0 FM` or [custom button function](https://github.com/armel/uv-k1-k5v3-firmware-custom/wiki/Button-functions#custom-button-functions) starts broadcast reception
-* `Exit` or using above start command, when radio is in FM radio mode, ends broadcast reception
-* `F` + `VFO/MR` or long press `VFO/MR` changes between VFO or memory channels (VFO-/MR-mode)
+* `F` + `0 FM`, long-pressing `0 FM`, or a [custom button function](./Button-functions#custom-button-functions) starts broadcast reception
+* `EXIT`, or using the same start command again while the radio is in FM mode, ends broadcast reception
+* `F` + `3 VFO/MR`, or long-pressing `3 VFO/MR`, changes between VFO mode and memory mode
 
-## Set a frequency in FM-VFO mode
+### Set a frequency in FM-VFO mode
 
-Simply typing a frequency sets it to receive. Resolution is 100 kHz so entering 929 would tune to 92.9 MHz. Use arrow keys to change in 100 kHz steps.
-## Store in memory from FM-VFO mode
+Simply typing a frequency tunes the receiver. The resolution is `100 kHz`, so entering `929` tunes to `92.9 MHz`. Use the arrow keys to change in `100 kHz` steps.
+### Store in memory from FM-VFO mode
 
-Pressing `M` in VFO mode allows to store the current  frequency in a memory channel. Use arrow keys to select memory, confirm with `M`. There are 48 memories available.
+Pressing `M` in VFO mode allows you to store the current frequency in a memory channel. Use the arrow keys to select the memory, then confirm with `M`. There are `48` memories available.
 
-## Select a memory
+### Select a memory
 
-In MR-mode entering `01`.. `48` selects a memory channel. Use `UP/DOWN` to step a memory channel up or down.
+In MR mode, entering `01` to `48` selects a memory channel. Use `UP` / `DOWN` to step through memory channels.
 
-## Delete a stored memory
+### Delete a stored memory
 
-In MR-mode pressing `M` allows to delete that memory channel.
+In MR mode, pressing `M` allows you to delete that memory channel.
 
-# Scanning for stations from FM-VFO
+## Scanning for stations from FM-VFO
 
-## Auto scan 
+### Auto scan
 
-Start with `F` + `* Scan` or long press `* Scan`
-The radio scans for stations and stores the first 48 stations in memory. Scanning starts at the low side of the band. Initiating auto-scan will delete previously stored channels. `Exit` ends autoscan.
-## Manual scan 
+Start with `F` + `* Scan` or by long-pressing `* Scan`.
+The radio scans for stations and stores the first `48` stations in memory. Scanning starts at the low side of the band. Starting auto scan deletes previously stored channels. `EXIT` ends auto scan.
 
-Short press `* Scan` starts manual scan. The radio scans from the current frequency up until a station is received. You can continue scanning in any direction using arrow keys. `Exit` stops scanmode.
+### Manual scan
 
-# Button functions
+A short press on `* Scan` starts manual scan. The radio scans upward from the current frequency until a station is received. You can continue scanning in either direction using the arrow keys. `EXIT` stops scan mode.
+
+## Button functions
 
 * `1 BAND` - long press, switch bands (frequency ranges)
 * `3 VFO/MR` - switch frequency/memory mode
@@ -48,3 +53,9 @@ Short press `* Scan` starts manual scan. The radio scans from the current freque
    * short press - start single scan
    * long press - start auto scan (all memory channels will be deleted and replaced with scan result)
 
+## Related pages
+
+* [Getting started](./Getting-started)
+* [Button functions](./Button-functions)
+* [Radio operation](./Radio-operation)
+* [Troubleshooting](./Troubleshooting)

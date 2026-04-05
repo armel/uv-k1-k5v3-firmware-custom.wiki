@@ -1,0 +1,95 @@
+> 🌐 **Translate**  
+> Automatic translation is available via Google Translate: [Open translated version](https://translate.google.com/translate?sl=auto&u=https://github.com/armel/uv-k1-k5v3-firmware-custom/wiki/Troubleshooting/).
+
+# Troubleshooting
+
+This page gathers the most common “something is wrong” situations already covered elsewhere in the wiki, so you can find the right check quickly.
+
+## I can receive, but I cannot transmit
+
+Check these points first:
+
+1. Make sure `Mode` is set to `FM`.
+1. Check the selected `F Lock` plan.
+1. If the frequency is outside that plan, check whether `TXLock` is set to `OFF`.
+1. Look for a small padlock next to the channel or VFO name.
+
+Important reminders:
+
+* `AM` and `USB` are for listening only
+* `UNLOCK ALL` still has an additional unlock procedure
+
+See also: [Radio operation](./Radio-operation#about-the-f-lock-and-txlock-menus) and [Advanced features](./Advanced-features#tx-on-all-bands).
+
+## My custom settings disappeared or changed unexpectedly
+
+Do not use Quansheng CPS. It overwrites custom settings.
+
+Use the `CHIRP` driver provided with each firmware release, or another compatible programming tool instead.
+
+See also: [Getting started](./Getting-started) and [Radio operation](./Radio-operation#basic-operation--configuration).
+
+## Memory scan does not find anything
+
+Check these points:
+
+1. Make sure you are in `channel mode`, not `frequency mode`.
+1. Make sure the channel is assigned to a scan list with `ScList` or by long-pressing `5 NOAA`.
+1. Make sure the currently active scan list is not empty.
+1. If needed, switch to another valid scan list while scanning.
+
+The firmware supports `24` scan lists plus `ALL`. If the requested list is empty or invalid, the radio jumps to the next valid non-empty list.
+
+See also: [Scanning](./Scanning#memory-channels-scanning) and [Button functions](./Button-functions#front-keypad).
+
+## FM broadcast radio keeps stopping
+
+This is usually expected behavior.
+
+During broadcast FM reception, the active VFO still has priority. If activity is received on the active VFO, the radio temporarily switches back to VFO reception, then returns to broadcast FM when that reception ends.
+
+See also: [FM broadcast radio receiver](./FM-broadcast-radio-receiver).
+
+## The external microphone PTT behaves differently
+
+This is a known behavior on some hardware revisions.
+
+Documented differences include:
+
+* TX may wait until RX is clear before transmitting
+* DTMF tones or the 1750 Hz tone may be cut off quickly
+
+The internal side `PTT` does not show those issues in the documented cases.
+
+See also: [Button functions](./Button-functions#external-microphone).
+
+## The radio goes to sleep unexpectedly
+
+Check these menus:
+
+* `SetOff`: deep sleep after a period of inactivity
+* `BatSav`: active/sleep ratio during normal operation
+
+If `SetOff` is not `OFF`, the radio can enter sleep mode after inactivity even while scanning, as long as no reception occurs.
+
+See also: [Radio operation](./Radio-operation#about-the-setoff-menu).
+
+## Buttons do not do what I expect
+
+Check these possibilities:
+
+1. keypad lock may be enabled
+1. `SetLck` may also lock the `PTT`
+1. RescueOps mode disables most long presses and `F` key combinations
+1. some actions differ between `F+` and long press
+
+See also: [Button functions](./Button-functions) and [Advanced features](./Advanced-features#rescueops).
+
+## Where to go next
+
+* [Getting started](./Getting-started)
+* [Radio operation](./Radio-operation)
+* [Scanning](./Scanning)
+* [Advanced features](./Advanced-features)
+* [Menu](./Menu)
+* [Button functions](./Button-functions)

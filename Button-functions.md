@@ -1,97 +1,113 @@
 > 🌐 **Translate**  
 > Automatic translation is available via Google Translate: [Open translated version](https://translate.google.com/translate?sl=auto&u=https://github.com/armel/uv-k1-k5v3-firmware-custom/wiki/Button-functions/).
 
-Buttons have functions assigned to them, these functions can be activated by either pressing `F #` button first, then the function button (I will call it `F+` call). The other method is by long pressing the function button alone without `F #`. Most buttons replicate the `F+` with long press, but some buttons might have assigned different functions for `F+` and long press.
+# Button functions
 
-# Front keypad
+Buttons can trigger functions in two ways:
 
-## `M` 
+1. press the `F #` button first, then the target button (written below as `F+`)
+2. long-press the target button directly
+
+In many cases, the long press duplicates the `F+` action, but some buttons have a different long-press behavior.
+
+## Quick reminders
+
+* `F+` means: press `F #`, then press the target button
+* navigation labels may be `UP` / `DOWN` or `LEFT` / `RIGHT`, depending on the model and `SetNav`
+* the programmable shortcuts are listed in [Custom button functions](#custom-button-functions)
+
+## Front keypad
+
+### `M`
 * short press - enter menu
 * short press while channel/frequency scanning - last found channel is preserved on the screen
-* long press while channel scanning - temporarily exclude a memory channel (not working with * SCAN ALL)
+* long press while channel scanning - temporarily exclude a memory channel (not working with `* SCAN ALL`)
 * long press - user programmable in the menu: `M Long`
-## `EXIT`
+### `EXIT`
 * short press - exits current menu/function, deletes one digit in an input box
 * long press - deletes all input, exits DTMF input box, exits monitor mode, exits `ScnRng`
-## `UP` and `DOWN`
-* Move Upward/Downward in Menu, Frequency, Settings, etc.
+### `UP` and `DOWN`
+* move up and down in menus, frequency, settings, and other lists
 * `F+` - increases or decreases the Squelch value.
-## `1 BAND`
+### `1 BAND`
 * `F+`
-  * in **frequency mode** - switches frequency bands 1-7, there is also band 7+ for >1GHz frequencies
+  * in **frequency mode** - switches frequency bands `1` to `7`; there is also band `7+` for frequencies above `1 GHz`
   * in **channel mode** - channel settings are copied to frequency mode
 * long press - same
-## `2 A/B`
+### `2 A/B`
 * `F+` - switches main VFO upper/lower (marked by `►`)
 * long press - same
-## `3 VFO/MR`
-* `F+` - switch between frequency and channel mode
+### `3 VFO/MR`
+* `F+` - switches between frequency mode and channel mode
 * long press - same
-## `4 FC`
-* `F+` - turns on frequency and CTCSS copy mode, turn the scan on and start transmitting with the other radio, the frequency and CTCSS code will be detected, you can save those setting with `M` button
+### `4 FC`
+* `F+` - turns on frequency and CTCSS copy mode. Start transmitting with the other radio and the frequency and CTCSS code will be detected. You can save those settings with the `M` button
 * long press - same
-## `5 NOAA`
+### `5 NOAA`
 * `F+` - turns on spectrum analyzer
 * long press
-   * in **channel mode** - toggles scan lists that the selected channel is assigned to. You will see `I` and `II` symbols changing on the right side of the channel label
-   * in **frequency mode** - activates [scan range function](https://github.com/armel/uv-k1-k5v3-firmware-custom/wiki/Radio-operation#scan-frequency-range-function)
-## `6 H/M/L`
+   * in **channel mode** - cycles the selected memory channel through its scan-list assignment: `OFF`, `1` to `24`, then `ALL`
+   * in **frequency mode** - activates the [scan range function](./Scanning#scan-frequency-range-function)
+### `6 H/M/L`
 * `F+` - toggles power levels for current channel
 * long press - same
-## `7 VOX`
+### `7 VOX`
 * `F+` - turns on/off VOX mode
 * long press - same
-## `8 R`
-* `F+` - enables the manual backlight management and switches the backlight on or off 
-* long press - turns on reverse mode for channel that have frequency offset set. It will replace TX frequency with RX frequency.
-## `9 Call`
-* `F+` - disables the manual backlight management 
+### `8 R`
+* `F+` - enables manual backlight management and switches the backlight on or off
+* long press - turns on reverse mode for channels that have a frequency offset set. It replaces the TX frequency with the RX frequency
+### `9 Call`
+* `F+` - disables manual backlight management
 * long press - switches current channel to the `1-Call` channel set in the radio.
-## `0 FM`
+### `0 FM`
 * `F+` - turns on FM radio
 * long press - same
-## `* SCAN`
+### `* SCAN`
 * short press - enters DTMF input mode
-* `F+` - turns on CTCSS scanner for current frequency
+* `F+` - turns on the DCS / CTCSS scanner for the current frequency
 * long press
    * in **channel mode** - turns on channel scanner
-   * in **frequency mode** - turns on frequency scanner (can use [scan range feature](https://github.com/armel/uv-k1-k5v3-firmware-custom/wiki/Radio-operation#scan-frequency-range-function)). 
-* When pressed while channel scan is in progress toggles scan lists 1/2/ALL
-## `F # 🗝`
-* short press - toggles function option
+   * in **frequency mode** - turns on frequency scanner (can use the [scan range feature](./Scanning#scan-frequency-range-function))
+* while memory scan is in progress, `F+` or long-press `* SCAN` switches to the next valid non-empty scan list
+### `F # 🗝`
+* short press - toggles the `F+` function modifier
 * long press - turns the key lock on or off for all front keypad keys and, depending on the SetLck menu setting, optionally the PTT as well
 
-# Side buttons
+## Side buttons
 
-## `PTT` 
-* Push To Talk button. Note that, there are 2 modes : CLASSIC and ONEPUSH (take a look at menu SetPtt 56/63)
+### `PTT`
+* Push-To-Talk button. There are 2 modes: CLASSIC and ONEPUSH (see menu `SetPTT`)
   * CLASSIC - PTT works as usual. Press the PTT to start transmitting and release it to stop.
-  * ONEPUSH - PTT works like a switch. Press the PTT to start transmitting, and release it whenever you like. The transmission is still active ! Press the PTT again, when you want and release it to stop transmitting. It works like on OpenGD77 (if you know it). No more cramps.
+  * ONEPUSH - PTT works like a switch. Press the PTT to start transmitting, and release it whenever you like. The transmission is still active. Press the PTT again when you want, then release it to stop transmitting. It works like on OpenGD77 (if you know it).
 
-* when this button is used to stop channel/frequency scanning, last found channel is preserved on the screen
-* held together with `Function button II` transmits tone 1750Hz
+* when this button is used to stop channel/frequency scanning, the last found channel is preserved on the screen
+* held together with `Side button 2️⃣`, transmits the `1750 Hz` tone
 * held together with any of the front keypad buttons transmits DTMF codes
 
-## `Side button 1️⃣` 
+### `Side button 1️⃣`
 * short press - user programmable in the menu: `F1Shrt`
 * long press - user programmable in the menu: `F1Long`
 * `F+` - increases the Step value in VFO mode
 
-## `Side button 2️⃣` 
+### `Side button 2️⃣`
 * short press - user programmable in the menu: `F2Shrt`
 * long press - user programmable in the menu: `F2Long`
-* this button can also be used to send tone 1750Hz by holding it together with `PTT` button
+* this button can also be used to send the `1750 Hz` tone by holding it together with the `PTT` button
 * `F+` - decreases the Step value in VFO mode
 
-# External key/microphone
-## `PTT` 
-* Push To Talk button.
-* The `PTT on the external microphone` works differently than the `internal PTT` (side) button.
-> * - When pressing the PTT, the TX waits until no RX signal is received (_observed with Radio-PCB revision V1.4 and OK with V1.6_). Works well when pressing the _internal PTT_.
-> * - A DTMF-tone (`key-press`) or 1750Hz-tone (`function button`) is cut off within a second. Works well when pressing the _internal PTT_.
+## External microphone
+### `PTT`
+* Push-To-Talk button.
+* The `PTT on the external microphone` works differently than the internal side `PTT` button.
 
-# Custom button functions
-3 buttons can have its function changed. To change the function go to menu:
+> [!NOTE]
+> On some hardware revisions, the external microphone `PTT` behaves differently:
+> - when pressing the PTT, TX waits until no RX signal is received (_observed with radio PCB revision V1.4 and OK with V1.6_). This works well with the internal `PTT`
+> - a DTMF tone (`key press`) or 1750 Hz tone (`function button`) can be cut off within a second. This works well with the internal `PTT`
+
+## Custom button functions
+Five shortcut actions can be customized in the menu:
 * `F1Shrt` - side button 1️⃣, short press
 * `F1Long` - side button 1️⃣, long press
 * `F2Shrt` - side button 2️⃣, short press
@@ -106,7 +122,7 @@ Available functions:
 * SCAN - start channels/frequency scanning
 * VOX - turn voice activation function ON / OFF
 * FM RADIO - turn FM radio ON / OFF
-* 1750Hz - send 1750Hz toneburst
+* `1750 Hz` - send the `1750 Hz` tone burst
 * LOCK KEYPAD - lock / unlock the keypad
 * VFO A VFO B - change main VFO to upper/lower
 * VFO MEM - change current VFO mode, frequency mode or memory channel mode
@@ -117,6 +133,14 @@ Available functions:
 * WIDE NARROW - switch between WIDE and NARROW
 * MUTE - mutes speaker volume
 * RxA - switch FM RX audio profile between [FLAT / CLEAN / MID / BOOST / MAX]
-* POWER HIGH - switch to the maximum power of 5 Watts
+* POWER HIGH - switch to the maximum power of `5 W`
 * REMOVE OFFSET - remove the offset of a memory channel, if present
 
+## Related pages
+
+* [Getting started](./Getting-started)
+* [Menu](./Menu)
+* [Radio operation](./Radio-operation)
+* [Scanning](./Scanning)
+* [Advanced features](./Advanced-features)
+* [Troubleshooting](./Troubleshooting)

@@ -7,17 +7,32 @@ This firmware is a fork of the [F4HWN custom firmware](https://github.com/armel/
 
 The Fusion edition brings together, in a single firmware, all the different editions that were previously released separately for the UV-K5 V1. In other words, instead of choosing between multiple specialized firmwares, Fusion integrates all features into one unified build.
 
+If you are new to the firmware, a good reading order is: [Getting started](./Getting-started), [Radio operation](./Radio-operation), [Scanning](./Scanning), [Menu](./Menu), then [Button functions](./Button-functions).
+
 > [!WARNING]
-> THIS FIRMWARE HAS NO REAL BRAIN. PLEASE USE YOUR OWN. Use this firmware at your own risk (entirely). There is absolutely no guarantee that it will work in any way shape or form on your radio(s), it may even brick your radio(s), in which case, you'd need to buy another radio.
-Anyway, have fun.
+> THIS FIRMWARE HAS NO REAL BRAIN. PLEASE USE YOUR OWN.
+> Use this firmware entirely at your own risk. There is absolutely no guarantee that it will work in any way, shape, or form on your radio(s). It may even brick your radio(s), in which case you would need to buy another radio.
+>
+> You have been warned.
+> That said, have fun.
 
-You have been warned.
-That said… have fun.
+## Start here
 
-# Chapters
+* New to the firmware: [Getting started](./Getting-started)
+* Want to understand scanning: [Scanning](./Scanning#memory-channels-scanning)
+* Want to understand the status bar: [Radio operation](./Radio-operation#status-bar)
+* Want to explore specialized features: [Advanced features](./Advanced-features)
+* Looking for hidden settings: [Menu](./Menu#hidden-menu)
+* Running into a problem: [Troubleshooting](./Troubleshooting)
 
+## Chapters
+
+* [Getting started](./Getting-started)
+* [Troubleshooting](./Troubleshooting)
 * [Radio operation](./Radio-operation)
+* [Scanning](./Scanning)
 * [Menu](./Menu)
 * [Button functions](./Button-functions)
+* [Advanced features](./Advanced-features)
 * [Spectrum analyzer](./Spectrum-analyzer)
 * [FM broadcast radio receiver](./FM-broadcast-radio-receiver)
