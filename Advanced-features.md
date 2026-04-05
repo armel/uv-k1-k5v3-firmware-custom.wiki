@@ -57,8 +57,8 @@ Short and long presses on `F1` and `F2`, as well as long presses on `M`, remain 
 
 Note that the RescueOps feature offers 2 new actions:
 
-* `POWER HIGH`, which lets you quickly switch to the maximum power of `5 W` if required
-* `REMOVE OFFSET`, to remove the offset of a memory channel if present
+* `POWER HIGH`, which lets you quickly switch temporarily to the maximum power of `5 W` if required
+* `REMOVE OFFSET`, to temporarily remove the offset of a memory channel if present
 
 These 2 actions were added at the request of rescue professionals and correspond to needs in the field.
 

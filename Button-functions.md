@@ -135,8 +135,8 @@ Available functions:
 * WIDE NARROW - switch between WIDE and NARROW
 * MUTE - mutes speaker volume
 * RxA - switch the RX audio profile for the current modulation: in `FM`, `FLAT` / `CLEAN` / `MID` / `BOOST` / `MAX`; in `AM`, `SHARP` / `STOCK` / `OPEN`
-* POWER HIGH - switch to the maximum power of `5 W`
-* REMOVE OFFSET - remove the offset of a memory channel, if present
+* POWER HIGH - temporarily switch to the maximum power of `5 W`
+* REMOVE OFFSET - temporarily remove the offset of a memory channel, if present
 
 ## Related pages
 
