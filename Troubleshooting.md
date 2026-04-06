@@ -91,6 +91,23 @@ If one AM reception sounds too harsh in `SHARP`, try `STOCK` or `OPEN`. If it so
 
 See also: [Menu](./Menu#main-menu) and [Button functions](./Button-functions#custom-button-functions).
 
+## Battery percentage or voltage looks wrong
+
+Check these points:
+
+1. make sure the radio is not charging through `USB-C` while you check it
+1. use `BatTxt = VOLTAGE` or open `SysInf`
+1. make sure `BatTyp` matches the battery pack you are using
+1. compare the displayed voltage with a multimeter
+1. if needed, readjust `BatCal`
+
+Important reminder:
+
+* `BatCal` affects the voltage reading
+* `BatTyp` affects the battery percentage estimate
+
+See also: [Radio operation](./Radio-operation#battery-display-type-and-calibration) and [Menu](./Menu#hidden-menu).
+
 ## The external microphone PTT behaves differently
 
 This is a known behavior on some hardware revisions.

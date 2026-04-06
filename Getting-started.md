@@ -62,7 +62,7 @@ The two main menus to know are:
 * `BatSav` for the active/sleep ratio during normal operation
 * `SetOff` for deep sleep after a period of inactivity
 
-See [Radio operation](./Radio-operation) for the detailed behavior of sleep mode.
+See [Radio operation](./Radio-operation#battery-display-type-and-calibration) for battery display, battery type, and calibration, and [Radio operation](./Radio-operation#about-the-setoff-menu) for the detailed behavior of sleep mode.
 
 ## Model differences
 

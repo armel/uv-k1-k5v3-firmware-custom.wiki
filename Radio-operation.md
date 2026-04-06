@@ -14,6 +14,7 @@ For scan-related features, see [Scanning](./Scanning). For Air Copy, RescueOps, 
 
 * [Basic operation & configuration](#basic-operation--configuration)
 * [Status bar](#status-bar)
+* [Battery display, type, and calibration](#battery-display-type-and-calibration)
 * [About the `F Lock` and `TXLock` menus](#about-the-f-lock-and-txlock-menus)
 * [About the SetOff menu](#about-the-setoff-menu)
 * [1750 Hz tone burst for repeater access](#1750-hz-tone-burst-for-repeater-access)
@@ -58,6 +59,51 @@ At the top of the screen, on the first line, is the status bar. It displays a lo
 
 > [!NOTE]
 > About `RxMode`, `MO` means MAIN ONLY, `DW` means MAIN TX / DUAL RX, `DWR` means DUAL RX RESPOND, and `XB` means CROSS BAND.
+
+## Battery display, type, and calibration
+
+The firmware separates three different battery-related things:
+
+* the measured battery voltage
+* the estimated battery percentage
+* the sleep / power-saving behavior
+
+For battery information on screen:
+
+* `BatTxt` adds `VOLTAGE` or `PERCENT` to the status bar, or hides it with `NONE`
+* `SysInf` shows the corrected battery voltage, the estimated battery percentage, and the firmware version
+
+For battery percentage to make sense, two hidden-menu items matter:
+
+* `BatCal` calibrates the displayed battery voltage
+* `BatTyp` selects the discharge curve used for battery percentage estimation
+
+Important difference:
+
+* `BatCal` changes the voltage reading
+* `BatTyp` changes the `%` calculation, not the measured voltage itself
+
+Current `BatTyp` choices are:
+
+* `1600mAh K5`
+* `2200mAh K5`
+* `3500mAh K5`
+* `1400mAh K1`
+* `2500mAh K1`
+
+As with any voltage-based estimate, the battery percentage is only approximate. It depends on the selected battery profile, the battery condition, and the current load.
+
+### Calibrate the battery voltage with a multimeter
+
+1. Make sure the radio is not charging through `USB-C`.
+1. Let the radio stay idle for a moment. Do not calibrate while transmitting.
+1. Measure the battery voltage with a multimeter on the battery contacts at the back of the radio / battery pack.
+1. Open the hidden menu and go to `BatCal`.
+1. Adjust `BatCal` until the voltage shown by the radio matches the multimeter as closely as possible.
+1. Confirm with `M`.
+
+> [!TIP]
+> If the voltage is correct but the percentage still feels wrong, `BatCal` is probably fine and `BatTyp` is the setting to review.
 
 ## About the `F Lock` and `TXLock` menus
 

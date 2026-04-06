@@ -67,7 +67,7 @@ The number in front of each menu item description is the **_menu item number_** 
 1. `KeyLck` - auto keypad lock option (OFF or 15 seconds to 10 minutes before automatic keypad locking)
 1. `TxTOut` - max transmission time limit
 1. `BatSav` - battery save option, a rate between active time and sleep time (OFF, 1:1 to 1:5)
-1. `BatTxt` - additional battery value on the status bar in % or volts
+1. `BatTxt` - additional battery value on the status bar (`NONE`, `VOLTAGE`, or `PERCENT`)
 1. `Mic` - microphone sensitivity
 1. `MicBar` - microphone bar that appears while transmitting 
 1. `ChDisp` - channel display style
@@ -88,7 +88,7 @@ The number in front of each menu item description is the **_menu item number_** 
 1. `D Prel` - DTMF pre-load time
 1. `D Live` - displays DTMF codes received by radio in the middle of the screen
 1. `VOX` - voice-activated TX sensitivity level
-1. `SysInf` - battery voltage and percentage
+1. `SysInf` - battery voltage, battery percentage, and firmware version
 1. `RxMode` - sets how the upper and lower frequency is used
    * MAIN ONLY - always transmits and listens on the main frequency (`MO`)
    * DUAL RX RESPOND - listens to both frequencies, if signal is received on the secondary frequency it locks to it for a couple of seconds so you can respond to the call (`DWR`)
@@ -165,8 +165,8 @@ The hidden menu is activated by holding `PTT` + `SIDE BUTTON 1️⃣` while turn
     * DISABLE ALL - disables TX on all frequencies
     * UNLOCK ALL - enables TX on all bands. It has an additional lock; see [how to turn that on](./Advanced-features#tx-on-all-bands).
 1. `350 En` - enables RX on `350 MHz`
-1. `BatCal` - battery calibration, measure the voltage on the back of the radio, and adjust the value in the menu accordingly
-1. `BatTyp` - battery type. `1600 mAh`, `2200 mAh`, and `3500 mAh` batteries have very different discharge curves; this setting is used to calculate battery level percentage
+1. `BatCal` - battery voltage calibration. Compare the displayed voltage with a multimeter and adjust it until they match as closely as possible
+1. `BatTyp` - battery type / discharge curve used for the battery percentage calculation. It affects `%`, not the measured voltage itself
 1. `SetNav` - configures the navigation type (UP/DOWN for UV-K5, LEFT/RIGHT for UV-K1)
 1. `Reset` - resets radio configuration settings
    * VFO - removes only channel settings
