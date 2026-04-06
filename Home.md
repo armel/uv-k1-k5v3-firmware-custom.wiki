@@ -7,7 +7,7 @@ This firmware is a fork of the [F4HWN custom firmware](https://github.com/armel/
 
 The Fusion edition brings together, in a single firmware, all the different editions that were previously released separately for the UV-K5 V1. In other words, instead of choosing between multiple specialized firmwares, Fusion integrates all features into one unified build, and more. 
 
-If you are new to the firmware, a good reading order is: [Getting started](./Getting-started), [Programming with CHIRP](./Programming-with-CHIRP) if you manage the radio from a computer, [Radio operation](./Radio-operation), [Scanning](./Scanning), [Menu](./Menu), then [Button functions](./Button-functions).
+If you are new to the firmware, a good reading order is: [Getting started](./Getting-started), [Programming with CHIRP](./Programming-with-CHIRP) if you manage the radio from a computer, [Radio operation](./Radio-operation), [Scanning](./Scanning), [Menu](./Menu), then [Button functions](./Button-functions). If you prefer visual walkthroughs, see [Videos and tutorials](./Videos-and-tutorials).
 
 > [!WARNING]
 > THIS FIRMWARE HAS NO REAL BRAIN. PLEASE USE YOUR OWN.
@@ -19,6 +19,7 @@ If you are new to the firmware, a good reading order is: [Getting started](./Get
 ## Start here
 
 * New to the firmware: [Getting started](./Getting-started)
+* Prefer video walkthroughs: [Videos and tutorials](./Videos-and-tutorials)
 * Want to program the radio from a computer: [Programming with CHIRP](./Programming-with-CHIRP)
 * Want to understand scanning: [Scanning](./Scanning#memory-channels-scanning)
 * Want to understand the status bar: [Radio operation](./Radio-operation#status-bar)
@@ -26,9 +27,16 @@ If you are new to the firmware, a good reading order is: [Getting started](./Get
 * Looking for hidden settings: [Menu](./Menu#hidden-menu)
 * Running into a problem: [Troubleshooting](./Troubleshooting)
 
+## Videos
+
+You can also use the [F4HWN YouTube channel](https://www.youtube.com/@f4hwn) as a companion to this wiki.
+
+Many videos are in French, but subtitles can often be enabled, and some videos may also offer English dubbing. For a short explanation of how to use the channel together with the written documentation, see [Videos and tutorials](./Videos-and-tutorials).
+
 ## Chapters
 
 * [Getting started](./Getting-started)
+* [Videos and tutorials](./Videos-and-tutorials)
 * [Programming with CHIRP](./Programming-with-CHIRP)
 * [Troubleshooting](./Troubleshooting)
 * [Radio operation](./Radio-operation)

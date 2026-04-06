@@ -4,6 +4,7 @@
 
 * [Home](./Home)
 * [Getting started](./Getting-started)
+* [Videos and tutorials](./Videos-and-tutorials)
 * [Programming with CHIRP](./Programming-with-CHIRP)
 * [Troubleshooting](./Troubleshooting)
 
