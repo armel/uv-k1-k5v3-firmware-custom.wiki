@@ -39,12 +39,12 @@ Because `Fusion` uses a different memory layout, another driver can read or writ
 ## Load the dedicated driver in CHIRP
 
 1. Open `CHIRP`.
-1. If `File > Load Module...` is not available, enable CHIRP developer features first, then restart `CHIRP`.
+2. If `File > Load Module...` is not available, enable CHIRP developer features first, then restart `CHIRP`.
 
 <img width="406" height="307" alt="Capture d’écran 2026-04-06 à 18 41 46" src="https://github.com/user-attachments/assets/7a82cd02-5368-4b08-ac15-3f0ee210bc75" />
 
-1. Use `File > Load Module...` and select the `f4hwn.fusion.chirp...py` file included with the firmware release.
-1. Once the module is loaded, `CHIRP` should offer the `UV-K1 & UV-K5 V3 (F4HWN Fusion)` model entry.
+3. Use `File > Load Module...` and select the `f4hwn.fusion.chirp...py` file included with the firmware release.
+4. Once the module is loaded, `CHIRP` should offer the `UV-K1 & UV-K5 V3 (F4HWN Fusion)` model entry.
 
 ## Download from the radio
 
