@@ -39,7 +39,7 @@ Because `Fusion` uses a different memory layout, another driver can read or writ
 ## Load the dedicated driver in CHIRP
 
 1. Open `CHIRP`.
-2. If `File > Load Module...` is not available, enable CHIRP developer features first, then restart `CHIRP`.
+2. If `File > Load Module...` is not available, enable CHIRP `Developer Mode` features first (Help menu), then restart `CHIRP`.
 
 <img width="406" height="307" alt="Capture d’écran 2026-04-06 à 18 41 46" src="https://github.com/user-attachments/assets/7a82cd02-5368-4b08-ac15-3f0ee210bc75" />
 
@@ -64,7 +64,7 @@ Because `Fusion` uses a different memory layout, another driver can read or writ
 
 ## Show the extra fields
 
-After the download, enable `View > Show Extra Fields` in `CHIRP`.
+After the download, enable `View > Show Extra Fields` in `CHIRP` (View menu).
 
 <img width="258" height="224" alt="Capture d’écran 2026-04-06 à 18 42 06" src="https://github.com/user-attachments/assets/ff30ffd3-2119-42ed-84f3-e69b14903315" />
 
