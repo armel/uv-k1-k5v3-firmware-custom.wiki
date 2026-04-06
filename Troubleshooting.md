@@ -132,6 +132,21 @@ If `SetOff` is not `OFF`, the radio can enter sleep mode after inactivity even w
 
 See also: [Radio operation](./Radio-operation#about-the-setoff-menu).
 
+## Navigation seems to move in the wrong direction
+
+If menu navigation or some controls seem to move in the wrong direction, check the hidden-menu item `SetNav` first.
+
+This firmware cannot reliably detect by itself whether it is running on a `UV-K1` or a `UV-K5`. Because of that, the navigation style had to be exposed as a menu setting.
+
+`SetNav` lets you choose between:
+
+* `LEFT / RIGHT / UV-K1`
+* `UP / DOWN / UV-K5(8)`
+
+This does not change the feature itself. It only changes the navigation style used by the firmware, and therefore how the controls should be read on your radio.
+
+See also: [Getting started](./Getting-started#model-differences) and [Menu](./Menu#hidden-menu).
+
 ## Buttons do not do what I expect
 
 Check these possibilities:
