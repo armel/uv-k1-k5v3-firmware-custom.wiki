@@ -91,6 +91,48 @@ If one AM reception sounds too harsh in `SHARP`, try `STOCK` or `OPEN`. If it so
 
 See also: [Menu](./Menu#main-menu) and [Button functions](./Button-functions#custom-button-functions).
 
+## I only hear some aeronautical VHF channels when I open monitor in `AM 8.33 kHz`
+
+This is often not a sensitivity problem. It is usually a confusion between the `channel designator` (sometimes called `channel number` or `published channel`) and the operating frequency.
+
+Some aeronautical documents, websites, or apps publish the `channel designator`, which looks like a normal frequency but is not always the operating frequency. Dedicated 8.33-capable aeronautical VHF radios translate that published channel designator automatically. This firmware also performs that correction when you type the value directly on the radio, but `CHIRP` stores the value you entered as an operating frequency.
+
+### Case 1: Paris-Orly
+
+For **Paris-Orly (LFPO)**, the **SIA documentation** does indeed publish **ATIS ORLY 126.505 (FR)**, with **131.355 (EN)** for the English-language service.
+
+The **ICAO correspondence table** shows that the published 8.33 channel designator **126.505** corresponds to the operating frequency **126.5000 MHz**. In other words:
+
+* **Service:** ATIS ORLY (FR)
+* **Channel designator:** 126.505
+* **Operating frequency:** 126.5000 MHz
+
+Important difference:
+
+* if you enter `126.5050` directly on the radio, the firmware corrects it to the matching operating frequency, here `126.5000 MHz`
+* if you enter `126.5050` in `CHIRP`, that exact value is stored and used as-is, so the tuning error remains
+
+### Case 2: Brussels
+
+For **Brussels-National (EBBR)**, the published 8.33 channel designator for **Brussels Ground (South)** is **121.880** in the consulted listings.
+
+The **ICAO correspondence table** shows that the published 8.33 channel designator **121.880** corresponds to the operating frequency **121.8750 MHz**. In other words:
+
+* **Service:** Brussels Ground (South)
+* **Channel designator:** 121.880
+* **Operating frequency:** 121.8750 MHz
+
+Important difference:
+
+* if you enter `121.8800` directly on the radio, the firmware corrects it to the matching operating frequency, here `121.8750 MHz`
+* if you enter `121.8800` in `CHIRP`, that exact value is stored and used as-is, so the tuning error remains
+
+In short, if the frequency entered in `CHIRP` is the **channel designator** rather than the operating frequency, forcing monitor open in `AM 8.33 kHz` may appear to restore reception, but the real problem is that the published channel designator was interpreted as the operating frequency.
+
+If a service programmed from a channel designator only becomes audible when you open monitor in `AM 8.33 kHz`, try the corresponding operating frequency first, especially when the published value ends with `...005`, `...010`, `...255`, `...505`, `...755`, or similar 8.33-style channel designators.
+
+See also: [Ofcom: understanding 8.33 kHz frequencies and channel numbers](https://www.ofcom.org.uk/siteassets/resources/documents/manage-your-licence/aeronautical/guidance/understanding-8.33khz-frequencies-and-their-specific-channel-number.pdf?v=323879).
+
 ## Battery percentage or voltage looks wrong
 
 Check these points:
