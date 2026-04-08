@@ -131,7 +131,12 @@ In short, if the frequency entered in `CHIRP` is the **channel designator** rath
 
 If a service programmed from a channel designator only becomes audible when you open monitor in `AM 8.33 kHz`, try the corresponding operating frequency first, especially when the published value ends with `...005`, `...010`, `...255`, `...505`, `...755`, or similar 8.33-style channel designators.
 
-See also: [Ofcom: understanding 8.33 kHz frequencies and channel numbers](https://www.ofcom.org.uk/siteassets/resources/documents/manage-your-licence/aeronautical/guidance/understanding-8.33khz-frequencies-and-their-specific-channel-number.pdf?v=323879).
+See also: 
+
+[Ofcom: understanding 8.33 kHz frequencies and channel numbers](https://www.ofcom.org.uk/siteassets/resources/documents/manage-your-licence/aeronautical/guidance/understanding-8.33khz-frequencies-and-their-specific-channel-number.pdf?v=323879).
+
+Stop blaming your radio or firmware. Watch this video on my Youtube channel:
+[Aviation Frequencies and MONITOR ✈️: Channel ≠ Frequency (the mistake that changes everything)!](https://www.youtube.com/watch?v=Dpf3QzkDdaQ).
 
 ## Battery percentage or voltage looks wrong
 
