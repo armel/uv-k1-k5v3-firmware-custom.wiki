@@ -205,6 +205,16 @@ Check these possibilities:
 
 See also: [Button functions](./Button-functions) and [Advanced features](./Advanced-features#rescueops).
 
+## Understanding Power and SetPwr: Per-Channel vs Global TX Power
+
+The Power menu determines the transmit power used by the current channel or VFO. Available values are LOW1 to LOW5, MID, HIGH, or USER. This setting is therefore stored locally, on a per-channel basis.
+
+The SetPwr menu does not directly select the power for a specific channel. It only defines which actual power level is assigned to the USER mode, choosing from LOW1 to LOW5, MID, or HIGH. This setting is global for the entire radio.
+
+As a result, all channels whose Power setting is set to USER will automatically use the value currently defined in SetPwr.
+
+This mechanism makes it possible to change the effective power of multiple channels set to USER in one go, without having to edit each channel individually.
+
 ## Where to go next
 
 * [Getting started](./Getting-started)

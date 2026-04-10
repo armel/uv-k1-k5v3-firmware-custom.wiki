@@ -95,7 +95,7 @@ The number in front of each menu item description is the **_menu item number_** 
    * CROSS BAND - always transmits on the primary and listens on the secondary frequency (`XB`)
    * MAIN TX DUAL RX - always transmits on the primary, listens to both (`DW`)
 1. `Sql` - squelch sensitivity level
-1. `SetPower` - sets USER Power
+1. `SetPwr` - sets USER Power
    * LOW 1 (< ~20 mW)
    * LOW 2 (~125 mW)
    * LOW 3 (~250 mW)
