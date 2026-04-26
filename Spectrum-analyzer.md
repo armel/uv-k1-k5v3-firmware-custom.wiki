@@ -16,19 +16,47 @@ The spectrum analyzer can also be used with [**ScnRng** mode](./Scanning#scan-fr
 > - `PTT` opens detail monitoring for the last received frequency
 > - with `ScnRng`, the blacklist is limited to 15 frequencies
 
+### Trigger modes: AUTO vs MANUAL
+
+Short-press `M` to toggle between **AUTO** and **MANUAL** trigger modes. The top-left indicator shows the active mode:
+
+- **`A:NORM`** / **`A:WEAK`** / **`A:STRG`** — AUTO mode. The squelch trigger level tracks the measured noise floor using a sensitivity profile:
+  - `WEAK` — +12 dB above noise floor (least sensitive, fewer false openings)
+  - `NORM` — +8 dB (default)
+  - `STRG` — +5 dB (most sensitive)
+  
+  A direction arrow is appended to the label to show the current sweep direction:
+  - `>` — sweep going left → right
+  - `<` — sweep going right → left
+  
+  Example: `A:NORM>` means AUTO / Normal sensitivity, sweeping to the right.
+
+- **`M <rssi>/<trig>`** — MANUAL mode. You set the squelch trigger level yourself with `*` / `F`, and the vertical scale (`dbMax`) with `3` / `9`.
+
+Long-press `M` to **reset the spectrum analyzer to its default settings**.
+
 ### Button functions
-* `1` / `7` - increases/decreases frequency step between consecutive bars
-* `4` - toggles the number of bars (channels) in the graph
-* `2` / `8` - increases/decreases the frequency step size used when the graph is scrolled with the `UP` / `DOWN` buttons
-* `5` - shows a frequency input box for lower sweep frequency (value in **MHz**, `*` - decimal point)
-* `3` / `9` - increases/decreases maximum dB value (vertical scale)
-* `6` - toggles receiver bandwidth
-* `*` / `F` - increases/decreases squelch level
-* `0` - toggles modulation type (FM / AM / USB)
-* `Side button 1️⃣` - excludes current frequency from the spectrum scan
-* `Side button 2️⃣` - toggles backlight
-* `EXIT` - exits to a previous screen/function
-* `PTT` - switches screen to _**detail monitoring**_ of last received frequency (_see below_)
+
+| Key | Function |
+| --- | --- |
+| `1` / `7` | Increase / decrease frequency step between bars |
+| `2` / `8` | Increase / decrease the frequency step used when scrolling with `UP` / `DOWN` |
+| `3` / `9` | In MANUAL: adjust `dbMax` (vertical scale) · In AUTO: cycle sensitivity profile (`WEAK` ↔ `NORM` ↔ `STRG`) |
+| `4` | Toggle the number of bars (channels) in the graph |
+| `5` | Frequency input for the lower sweep frequency (value in **MHz**, `*` = decimal point) |
+| `6` | Toggle receiver bandwidth |
+| `0` | Toggle modulation type (FM / AM / USB) |
+| `*` / `F` | Increase / decrease squelch trigger level (MANUAL mode) |
+| `M` short | Toggle AUTO / MANUAL trigger mode |
+| `M` long | Reset spectrum analyzer to defaults |
+| `UP` / `DOWN` | Shift the sweep window up / down in frequency · **During RX**: stop reception and resume the sweep in the chosen direction |
+| `Side button 1️⃣` | Exclude the current frequency from the spectrum scan |
+| `Side button 2️⃣` | Toggle backlight |
+| `PTT` | Switch to **detail monitoring** of the last received frequency |
+| `EXIT` | Return to the previous screen / function |
+
+> [!TIP]
+> The sweep alternates direction on each full cycle to reduce directional bias. The `<` / `>` indicator next to `A:xxxx` lets you see at a glance which half of the sweep is currently active.
 
 ## Detail Monitor screen
 ![LNA](https://github.com/user-attachments/assets/635b7049-4f80-42ba-99e8-ea5295708fab)

@@ -46,11 +46,19 @@ The number in front of each menu item description is the **_menu item number_** 
 1. `ChName` - modify memory channel name
    * Use `UP` and `DOWN` buttons to select a channel to edit
    * Press the `M` button again to enter edit name mode
-   * Use `UP` and `DOWN` buttons or digits (0 ~ 9) to cycle the letters etc.
+   * Use the number keys in multi-tap mode to edit the current character, like on older mobile phones
+     * press the same key again to cycle through the letters and number assigned to it (`2` = `a`, `b`, `c`, `2`, etc.)
+     * long-press a number key to enter the corresponding number directly
+     * short-press `F` to switch between lowercase and uppercase (`abc` / `ABC`)
+     * long-press `F` to enter `#`
+     * short-press `* SCAN` to enter `-`, or long-press it to enter `*`
+     * short-press `0` to enter a space, then press it again to enter `0`
+   * You can still use the `UP` and `DOWN` buttons to cycle through the available characters manually
    * Press the `M` button to move to the next character position
    * Repeat above two steps till you reach the end
    * When "Sure?" pops up, press `M` button to save, or Exit to cancel
-   * Press Exit at any time to cancel the edit and return to main menu.
+   * Short-press `EXIT` to move back one character; from the first character position, it exits name editing
+   * Long-press `EXIT` to cancel the edit and return to the main menu.
 1. `ScList` - selects the scan list used for channel scanning.
 1. `ScPri` - enables/disables priority-channel support during scanning.
 1. `PriCh1` - sets priority channel 1️⃣
