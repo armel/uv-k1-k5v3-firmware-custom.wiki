@@ -8,7 +8,9 @@
 Press `F` + `5 NOAA` to turn on the **Spectrum analyzer**.
 The current VFO or memory frequency will be the **_center frequency_** of the spectrum sweep.
 
-![Spectrum Analyzer](https://github.com/user-attachments/assets/0598ee7f-bcf4-468b-a33d-f2b8efc6910b)
+![Spectrum Analyzer 1](https://github.com/user-attachments/assets/a445dca8-f7e9-4053-bbc9-9d373b03ed2c)
+
+![Spectrum Analyzer 2](https://github.com/user-attachments/assets/01504dbf-e67b-45d3-9c56-b8ebb6b06e05)
 
 The spectrum analyzer can also be used with [**ScnRng** mode](./Scanning#scan-frequency-range-function).
 
