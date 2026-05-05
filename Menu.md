@@ -31,6 +31,14 @@ The number in front of each menu item description is the **_menu item number_** 
 1. `RxCTCS` - receiver Continuous Tone-Coded Squelch System. Squelch will only unlock if this code is being received. You can start a DCS/CTCSS scan while you are in this menu option by pressing the `* SCAN` button.
 1. `TxDCS` - transmitter Digital-Coded Squelch, radio will send given code while transmitting
 1. `TxCTCS` - transmitter Continuous Tone-Coded Squelch System, radio will send given code while transmitting
+
+   In the `RxDCS`, `TxDCS`, `RxCTCS`, and `TxCTCS` submenus, the top-right badge shows the selected entry and its homologated index:
+
+   * for CTCSS: `NN/HH`, where `NN` is the position in the full 50-tone list and `HH` is the homologated tone number. `--` means the selected tone is one of the extra, non-homologated tones.
+   * for DCS: `NNN/HH`, where `NNN` is the position in the full DCS list and `HH` is the homologated DCS number. `--` means the selected DCS entry is not in the homologated PMR446 list.
+   * `OFF` is displayed as `00/00` for CTCSS and `000/00` for DCS.
+   * DCS values ending in `N` are normal codes; values ending in `I` are inverted codes. The inverted DCS entries are shown in the full list, but they do not receive a homologated index and therefore show `--`.
+
 1. `TxODir` - transmitter frequency offset direction
 1. `TxOffs` - transmitter frequency offset value
 1. `W/N` - bandwidth used by transceiver
@@ -96,7 +104,12 @@ The number in front of each menu item description is the **_menu item number_** 
 1. `D Prel` - DTMF pre-load time
 1. `D Live` - displays DTMF codes received by radio in the middle of the screen
 1. `VOX` - voice-activated TX sensitivity level
-1. `SysInf` - battery voltage, battery percentage, and firmware version
+1. `SysInf` - system information. In current F4HWN builds this item is paginated: enter it with `M`, then use `UP` / `DOWN` to move between pages.
+   * identity: firmware author, version, and edition
+   * `BUILD`: build date, build time, and commit identifier
+   * `BATTERY`: measured battery voltage, estimated battery percentage, and selected battery type/profile
+   * `MEMORY`: FLASH and SRAM usage, when the memory page is enabled in the build
+   * `CODE` / `WIKI`: QR codes for project links, when QR-code pages are enabled in the build
 1. `RxMode` - sets how the upper and lower frequency is used
    * MAIN ONLY - always transmits and listens on the main frequency (`MO`)
    * DUAL RX RESPOND - listens to both frequencies, if signal is received on the secondary frequency it locks to it for a couple of seconds so you can respond to the call (`DWR`)
@@ -155,12 +168,15 @@ The number in front of each menu item description is the **_menu item number_** 
 1. `SetNFM` - sets Narrow FM to Narrow or Narrower
 1. `SetVol` - sets the audio volume gain to fine-tune speaker output
 1. `SetKey` - sets key to activate RescueOps mode upon startup of the transceiver
+1. `SetScn` - sets the scan engine mode.
+   * `NORMAL`: uses the standard scan path.
+   * `FAST`: uses the newer fast scan path. The firmware pre-checks several frequencies/channels with RSSI before doing the full receive setup, skips quiet batches faster, refines close candidates on fine steps, and uses a small watchdog to resume if the scan loop stalls.
 
 ## Hidden menu
 
 The hidden menu is activated by holding `PTT` + `SIDE BUTTON 1️⃣` while turning on the radio, then releasing all keys.
 
-70. `F Lock` - sets the TX frequency band plan. 
+71. `F Lock` - sets the TX frequency band plan. 
     * DEFAULT+ (137-174, 400-470) - allows TX on default bands, plus options `Tx 200`, `Tx 350`, `Tx 500`
     * FCC HAM (144-148, 420-450)
     * CA HAM (144-148, 430-450)
