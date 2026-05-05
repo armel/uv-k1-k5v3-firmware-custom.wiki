@@ -37,6 +37,22 @@ Short-press `M` to toggle between **AUTO** and **MANUAL** trigger modes. The top
 
 Long-press `M` to **reset the spectrum analyzer to its default settings**.
 
+### Saving settings on exit
+
+When you leave the **Spectrum Sweep** screen with `EXIT`, the spectrum analyzer writes its persistent settings to flash. The next time you open the analyzer, these values are restored:
+
+- frequency step between bars (`1` / `7`)
+- number of bars / channels (`4`)
+- receiver bandwidth used while monitoring a signal (`6`)
+- trigger mode, **AUTO** or **MANUAL** (`M` short)
+- AUTO sensitivity profile, **WEAK** / **NORM** / **STRG** (`3` / `9` in AUTO mode)
+- manual vertical scale, `dbMax` (`3` / `9` in MANUAL mode)
+- squelch trigger level (`*` / `F`; in AUTO mode it is stored as the automatic trigger state)
+
+This persistence was expanded after `v5.4.0`: older builds saved only the scan step, bar count, and receiver bandwidth. In current builds, starting the spectrum analyzer from `ScnRng` mode no longer overwrites the saved scan step or bar-count preference; the active scan range still defines the sweep span.
+
+The current sweep frequency/window, the `UP` / `DOWN` scrolling step, modulation type, backlight toggle, temporary blacklist, and detail-monitor register adjustments (`LNAs`, `LNA`, `PGA`) are not saved by this `EXIT` action. If you are on the **Detail Monitor** screen, `EXIT` first returns to the sweep screen; press `EXIT` again from there to save and leave the analyzer.
+
 ### Button functions
 
 | Key | Function |
@@ -55,7 +71,7 @@ Long-press `M` to **reset the spectrum analyzer to its default settings**.
 | `Side button 1️⃣` | Exclude the current frequency from the spectrum scan |
 | `Side button 2️⃣` | Toggle backlight |
 | `PTT` | Switch to **detail monitoring** of the last received frequency |
-| `EXIT` | Return to the previous screen / function |
+| `EXIT` | Save persistent spectrum settings, then return to the previous screen / function |
 
 > [!TIP]
 > The sweep alternates direction on each full cycle to reduce directional bias. The `<` / `>` indicator next to `A:xxxx` lets you see at a glance which half of the sweep is currently active.
