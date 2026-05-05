@@ -168,7 +168,7 @@ The number in front of each menu item description is the **_menu item number_** 
 1. `SetNFM` - sets Narrow FM to Narrow or Narrower
 1. `SetVol` - sets the audio volume gain to fine-tune speaker output
 1. `SetKey` - sets key to activate RescueOps mode upon startup of the transceiver
-1. `SetScn` - sets the scan engine mode.
+1. `SetScn` - sets the [scan engine mode](./Scanning#scan-engine-mode-normal-vs-fast).
    * `NORMAL`: uses the standard scan path.
    * `FAST`: uses the newer fast scan path. The firmware pre-checks several frequencies/channels with RSSI before doing the full receive setup, skips quiet batches faster, refines close candidates on fine steps, and uses a small watchdog to resume if the scan loop stalls.
 
