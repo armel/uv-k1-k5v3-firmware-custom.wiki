@@ -11,6 +11,7 @@ For day-to-day VFO/channel operation, see [Radio operation](./Radio-operation). 
 
 * [Frequency scanning](#frequency-scanning)
 * [Memory channels scanning](#memory-channels-scanning)
+* [Scan engine mode: NORMAL vs FAST](#scan-engine-mode-normal-vs-fast)
 * [Frequency copy and DCS / CTCSS scanning](#frequency-copy-and-dcs--ctcss-scanning)
 * [Related pages](#related-pages)
 
@@ -33,6 +34,14 @@ To start a frequency scan, switch a VFO to frequency mode. Set a start frequency
 ![Scan Range](https://github.com/user-attachments/assets/0f6edd44-3086-4f49-8340-8480486e70a5)
 
 The `ScnRng` function is also supported by the spectrum analyzer. If you have already enabled `ScnRng`, just start the [spectrum analyzer](./Spectrum-analyzer).
+
+### Excluding frequencies in ScnRng
+
+While a `ScnRng` scan is stopped on a received frequency, long-press `MENU` to exclude that frequency from the current range scan.
+
+Up to **32** range-scan frequencies can be excluded. The list is circular: after 32 exclusions, adding another one replaces the oldest stored exclusion.
+
+These exclusions are temporary. They are kept only for the active `ScnRng` setup and are not written to memory. They are cleared if the radio is restarted, and they are also cleared when the range identity changes: start frequency, stop frequency, or scan step.
 
 ## Memory channels scanning
 
@@ -183,6 +192,34 @@ The following controls apply to both frequency scan and memory scan:
 * press a navigation key while scanning to reverse the scan direction (`UP` / `DOWN` on UV-K5, `LEFT` / `RIGHT` on UV-K1)
 * press `EXIT` to stop scan and return to the frequency or channel that was selected before scan began
 * press `PTT` or `MENU` to stop scan and keep the last frequency or channel where activity was found
+
+## Scan engine mode: NORMAL vs FAST
+
+Builds with fast scan support add the `SetScn` menu. It selects the scan engine used by memory scan and `ScnRng`.
+
+### NORMAL
+
+`NORMAL` uses the standard scan path. Each frequency or memory channel is fully applied to the radio, with normal VFO configuration, squelch/output-power setup, receiver register setup, and the usual scan pause timing.
+
+This mode is the most conservative choice. It is useful if you prefer the older scan behavior or want to compare results against the fast engine.
+
+### FAST
+
+`FAST` is the default mode in current builds. It adds a lightweight RSSI pre-check before the full receive setup:
+
+* for memory scan, the firmware probes the next channel frequency and skips it quickly if it is clearly quiet
+* for `ScnRng`, the firmware probes a small batch of range steps before doing a full tune
+* quiet batches are skipped faster, so scanning spends less time on empty spectrum
+* possible signals are promoted back to the normal full receive path, so squelch and normal scan-resume behavior still decide what happens next
+* in `ScnRng`, fine steps can be refined around a candidate so the scan lands closer to the strongest nearby signal
+* if the scan loop stalls after the normal `ScnRev` pause has expired, a short watchdog resumes scanning
+
+The fast pre-check learns a local RSSI noise floor and compares each probe against that floor and the configured squelch threshold. If squelch is fully open, or if the fast path cannot safely pre-check a channel, the firmware falls back to the normal full tune for that step.
+
+> [!NOTE]
+> In `ScnRng`, `FAST` mode can scan around **150+ frequencies per second** in favorable conditions, especially when most of the range is quiet and the scan can skip silent batches without doing a full receive setup for every step.
+
+Plain frequency scan outside `ScnRng` still advances one frequency step at a time; `SetScn = FAST` mainly changes memory scan and scan-range behavior.
 
 ## Frequency copy and DCS / CTCSS scanning
 
