@@ -3,7 +3,7 @@
 
 # Advanced features
 
-This page covers specialized or optional features that are not needed for basic radio operation: Air Copy, RescueOps, K5 Viewer, Resume Mode, the built-in game, and the research-oriented TX unlock procedure.
+This page covers specialized or optional features that are not needed for basic radio operation: Air Copy, RescueOps, K5 Viewer, UVTools2, Resume Mode, the built-in game, and the research-oriented TX unlock procedure.
 
 For day-to-day radio usage, see [Radio operation](./Radio-operation). For scan-related features, see [Scanning](./Scanning).
 
@@ -13,6 +13,7 @@ For day-to-day radio usage, see [Radio operation](./Radio-operation). For scan-r
 * [RescueOps](#rescueops)
 * [Game](#game)
 * [K5 Viewer](#k5-viewer)
+* [UVTools2](#uvtools2)
 * [Resume Mode](#resume-mode)
 * [TX on all bands](#tx-on-all-bands)
 * [Related pages](#related-pages)
@@ -45,7 +46,7 @@ Then:
 
 The receiving radio must be placed in reception before the sending radio starts transmitting.
 
-Each memory section transfers one bank of `128` memory channels, including the related channel data, names, and attributes. The `Settings` entry transfers the radio settings only.
+Each memory section transfers one bank of `128` memory channels, including the related channel data, names, and attributes. The `Settings` entry transfers radio settings, scan-list names, and the VFO area used by features such as `ScnRng`. This means the source radio's scan-range boundary frequencies are also replicated when you copy `Settings`.
 
 The Air Copy screen now shows a progress gauge:
 
@@ -53,7 +54,7 @@ The Air Copy screen now shows a progress gauge:
 * `RCV` while receiving
 * `E` for the number of receive errors
 
-For a memory bank, the transfer is done in `68` Air Copy blocks of `64` bytes. For `Settings`, it uses `6` blocks.
+For a memory bank, the transfer is done in `68` Air Copy blocks of `64` bytes. For `Settings`, it now uses `12` blocks because the VFO area is included.
 
 If a few blocks are lost, it is often enough to repeat the transfer for that same section.
 
@@ -138,6 +139,18 @@ That is it. Nothing to install. Nothing to configure. Just plug in and view.
 
 [Demo video](https://github.com/user-attachments/assets/62f67980-6f86-4b6f-b900-c293655a919c)
 
+## UVTools2
+
+UVTools2 is the browser-based tool used to flash firmware, back up or restore calibration data, and manage the custom boot logo.
+
+Use it from a compatible browser:
+
+[https://armel.github.io/uvtools2/](https://armel.github.io/uvtools2/)
+
+Recent builds with logo support can display a custom boot logo at startup. Upload the image with UVTools2, then select `LOGO` in menu `POnMsg`.
+
+See [UVTools2 web tool](./UVTools2-web-tool) for the full workflow.
+
 ## Resume Mode
 
 Your transceiver will restart in the same state it was in before being turned off. So, if it was in Bandscope mode, listening to FM broadcast, or scanning, it will automatically resume that state upon the next startup.
@@ -179,5 +192,6 @@ Credits: [Tunas1337 / UV-K5-Modded-Firmwares](https://github.com/Tunas1337/UV-K5
 * [Radio operation](./Radio-operation)
 * [Scanning](./Scanning)
 * [Menu](./Menu)
+* [UVTools2 web tool](./UVTools2-web-tool)
 * [Button functions](./Button-functions)
 * [Troubleshooting](./Troubleshooting)

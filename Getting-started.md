@@ -16,7 +16,7 @@ If you only want to program a frequency, test the radio, and save it:
 1. Save the setup with `ChSave` if you want to keep it as a memory channel.
 1. Switch back to `channel mode` with `F` + `3 VFO/MR` when you want to browse saved channels.
 
-If you prefer programming from a computer, use the `CHIRP` driver provided with each firmware release. See [Programming with CHIRP](./Programming-with-CHIRP) for the dedicated `Fusion` workflow.
+If you need to flash firmware, back up calibration, or upload a custom boot logo, use [UVTools2 web tool](./UVTools2-web-tool). If you prefer programming memories from a computer, use the `CHIRP` driver provided with each firmware release. See [Programming with CHIRP](./Programming-with-CHIRP) for the dedicated `Fusion` workflow.
 
 > [!WARNING]
 > Do not use Quansheng CPS. It overwrites custom settings.
@@ -89,11 +89,13 @@ These terms appear throughout the wiki:
 * `Scan list`: one of the `24` memory-scan groups, or `ALL`
 * `ScnRng`: scans only between the frequencies currently loaded into the two VFOs
 * `SetOff`: inactivity timeout before deep sleep
+* `POnMsg`: startup display mode, including the optional custom boot logo
 * `MO`, `DW`, `DWR`, `XB`: `RxMode` abbreviations shown in the status bar
 
 ## Where to go next
 
 * [Radio operation](./Radio-operation) for VFO/channel usage, status bar, `F Lock`, `TXLock`, and sleep behavior
+* [UVTools2 web tool](./UVTools2-web-tool) for firmware flashing, calibration backup/restore, and custom boot logos
 * [Programming with CHIRP](./Programming-with-CHIRP) for computer programming with the dedicated driver included in each release
 * [Scanning](./Scanning) for frequency scan, memory scan, `ScnRng`, and DCS / CTCSS scanning
 * [Menu](./Menu) for every menu item and the hidden menu

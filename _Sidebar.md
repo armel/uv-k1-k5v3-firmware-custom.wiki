@@ -5,6 +5,7 @@
 * [Home](./Home)
 * [Getting started](./Getting-started)
 * [Videos and tutorials](./Videos-and-tutorials)
+* [UVTools2 web tool](./UVTools2-web-tool)
 * [Programming with CHIRP](./Programming-with-CHIRP)
 * [Troubleshooting](./Troubleshooting)
 

@@ -35,6 +35,8 @@ To start a frequency scan, switch a VFO to frequency mode. Set a start frequency
 
 The `ScnRng` function is also supported by the spectrum analyzer. If you have already enabled `ScnRng`, just start the [spectrum analyzer](./Spectrum-analyzer).
 
+If you use [Air Copy](./Advanced-features#air-copy) and transfer `Settings`, the VFO area is included. This also copies the source radio's current `ScnRng` boundary frequencies to the target radio.
+
 ### Excluding frequencies in ScnRng
 
 While a `ScnRng` scan is stopped on a received frequency, long-press `MENU` to exclude that frequency from the current range scan.

@@ -20,6 +20,7 @@ If you are new to the firmware, a good reading order is: [Getting started](./Get
 
 * New to the firmware: [Getting started](./Getting-started)
 * Prefer video walkthroughs: [Videos and tutorials](./Videos-and-tutorials)
+* Want to flash firmware, back up calibration, or set a boot logo: [UVTools2 web tool](./UVTools2-web-tool)
 * Want to program the radio from a computer: [Programming with CHIRP](./Programming-with-CHIRP)
 * Want to understand scanning: [Scanning](./Scanning#memory-channels-scanning)
 * Want to understand the status bar: [Radio operation](./Radio-operation#status-bar)
@@ -37,6 +38,7 @@ Many videos are in French, but subtitles can often be enabled, and some videos m
 
 * [Getting started](./Getting-started)
 * [Videos and tutorials](./Videos-and-tutorials)
+* [UVTools2 web tool](./UVTools2-web-tool)
 * [Programming with CHIRP](./Programming-with-CHIRP)
 * [Troubleshooting](./Troubleshooting)
 * [Radio operation](./Radio-operation)

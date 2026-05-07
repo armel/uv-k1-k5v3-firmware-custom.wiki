@@ -33,7 +33,7 @@ Short-press `M` to toggle between **AUTO** and **MANUAL** trigger modes. The top
   
   Example: `A:NORM>` means AUTO / Normal sensitivity, sweeping to the right.
 
-- **`M <rssi>/<trig>`** — MANUAL mode. You set the squelch trigger level yourself with `*` / `F`, and the vertical scale (`dbMax`) with `3` / `9`.
+- **`M <rssi>/<trig>`** — MANUAL mode. You set the squelch trigger level yourself with `*` / `F`, and the vertical scale (`dbMax`) with `3` / `9`. The trigger changes in predictable `1 dB` steps.
 
 Long-press `M` to **reset the spectrum analyzer to its default settings**.
 
@@ -64,7 +64,7 @@ The current sweep frequency/window, the `UP` / `DOWN` scrolling step, modulation
 | `5` | Frequency input for the lower sweep frequency (value in **MHz**, `*` = decimal point) |
 | `6` | Toggle receiver bandwidth |
 | `0` | Toggle modulation type (FM / AM / USB) |
-| `*` / `F` | Increase / decrease squelch trigger level (MANUAL mode) |
+| `*` / `F` | Increase / decrease squelch trigger level in `1 dB` steps (MANUAL mode) |
 | `M` short | Toggle AUTO / MANUAL trigger mode |
 | `M` long | Reset spectrum analyzer to defaults |
 | `UP` / `DOWN` | Shift the sweep window up / down in frequency · **During RX**: stop reception and resume the sweep in the chosen direction |
@@ -75,6 +75,9 @@ The current sweep frequency/window, the `UP` / `DOWN` scrolling step, modulation
 
 > [!TIP]
 > The sweep alternates direction on each full cycle to reduce directional bias. The `<` / `>` indicator next to `A:xxxx` lets you see at a glance which half of the sweep is currently active.
+
+> [!NOTE]
+> In MANUAL mode, the spectrum curve is drawn without cosmetic smoothing. This makes narrow peaks line up more closely with the raw RSSI used by the squelch detector.
 
 ## Detail Monitor screen
 ![LNA](https://github.com/user-attachments/assets/635b7049-4f80-42ba-99e8-ea5295708fab)

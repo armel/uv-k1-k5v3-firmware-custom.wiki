@@ -87,7 +87,13 @@ The number in front of each menu item description is the **_menu item number_** 
 1. `Mic` - microphone sensitivity
 1. `MicBar` - microphone bar that appears while transmitting 
 1. `ChDisp` - channel display style
-1. `POnMsg` - power on message
+1. `POnMsg` - startup display mode
+   * `ALL`: show the configured welcome message, voltage, and firmware/version information
+   * `SOUND`: keep the normal startup sound behavior with no welcome screen
+   * `MESSAGE`: show the configured welcome message only
+   * `VOLTAGE`: show the battery voltage and estimated percentage
+   * `LOGO`: show the custom 128x64 boot logo uploaded with [UVTools2](./UVTools2-web-tool), when logo support is enabled in the build
+   * `NONE`: skip the startup display
 1. `BLTime` - backlight duration
 1. `BLMin` - minimal backlight brightness, when the screen backlight turns OFF it will go dim to this value
 1. `BLMax` - maximal backlight brightness, when the screen backlight turns ON it will turn bright to this value
