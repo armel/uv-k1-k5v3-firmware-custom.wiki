@@ -4,6 +4,7 @@
 
 * [Home](./Home)
 * [Getting started](./Getting-started)
+* [Recent changes](./Recent-changes)
 * [Videos and tutorials](./Videos-and-tutorials)
 * [UVTools2 web tool](./UVTools2-web-tool)
 * [Programming with CHIRP](./Programming-with-CHIRP)

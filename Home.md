@@ -9,6 +9,8 @@ The Fusion edition brings together, in a single firmware, all the different edit
 
 If you are new to the firmware, a good reading order is: [Getting started](./Getting-started), [Programming with CHIRP](./Programming-with-CHIRP) if you manage the radio from a computer, [Radio operation](./Radio-operation), [Scanning](./Scanning), [Menu](./Menu), then [Button functions](./Button-functions). If you prefer visual walkthroughs, see [Videos and tutorials](./Videos-and-tutorials).
 
+If you are upgrading from an earlier `v5.x` build, see [Recent changes](./Recent-changes) for the main user-visible changes prepared for `v5.6.0` and the previous `v5.5.0` highlights.
+
 > [!WARNING]
 > THIS FIRMWARE HAS NO REAL BRAIN. PLEASE USE YOUR OWN.
 > Use this firmware entirely at your own risk. There is absolutely no guarantee that it will work in any way, shape, or form on your radio(s). It may even brick your radio(s), in which case you would need to buy another radio.
@@ -19,6 +21,7 @@ If you are new to the firmware, a good reading order is: [Getting started](./Get
 ## Start here
 
 * New to the firmware: [Getting started](./Getting-started)
+* Upgrading from an earlier v5.x build: [Recent changes](./Recent-changes)
 * Prefer video walkthroughs: [Videos and tutorials](./Videos-and-tutorials)
 * Want to flash firmware, back up calibration, or set a boot logo: [UVTools2 web tool](./UVTools2-web-tool)
 * Want to program the radio from a computer: [Programming with CHIRP](./Programming-with-CHIRP)
@@ -37,6 +40,7 @@ Many videos are in French, but subtitles can often be enabled, and some videos m
 ## Chapters
 
 * [Getting started](./Getting-started)
+* [Recent changes](./Recent-changes)
 * [Videos and tutorials](./Videos-and-tutorials)
 * [UVTools2 web tool](./UVTools2-web-tool)
 * [Programming with CHIRP](./Programming-with-CHIRP)

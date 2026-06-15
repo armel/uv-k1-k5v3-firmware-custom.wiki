@@ -177,6 +177,13 @@ The number in front of each menu item description is the **_menu item number_** 
 1. `SetScn` - sets the [scan engine mode](./Scanning#scan-engine-mode-normal-vs-fast).
    * `NORMAL`: uses the standard scan path.
    * `FAST`: uses the newer fast scan path. The firmware pre-checks several frequencies/channels with RSSI before doing the full receive setup, skips quiet batches faster, refines close candidates on fine steps, and uses a small watchdog to resume if the scan loop stalls.
+1. `SetSav` - sets the [screen saver](./Radio-operation#screen-saver-and-backlight-timeout) used after the backlight timeout, when enabled in the build.
+   * `OFF`: no screen saver
+   * `LOGO`: show the custom boot logo as an idle screen
+   * `LOGO+`: show the custom boot logo with a scrolling effect
+   * `MATRIX`: show a matrix-style animated idle screen
+
+   `SetSav` is active only when `BLTime` uses a timed backlight duration. It is suspended during RX, TX, PTT, BEAM, and active FM scanning.
 
 ## Hidden menu
 

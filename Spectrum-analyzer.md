@@ -53,6 +53,8 @@ This persistence was expanded after `v5.4.0`: older builds saved only the scan s
 
 The current sweep frequency/window, the `UP` / `DOWN` scrolling step, modulation type, backlight toggle, temporary blacklist, and detail-monitor register adjustments (`LNAs`, `LNA`, `PGA`) are not saved by this `EXIT` action. If you are on the **Detail Monitor** screen, `EXIT` first returns to the sweep screen; press `EXIT` again from there to save and leave the analyzer.
 
+Current builds also improve `8.33 kHz` frequency rounding in bandscope / spectrum workflows, so displayed and tuned frequencies stay aligned more predictably on aviation-style steps.
+
 ### Button functions
 
 | Key | Function |

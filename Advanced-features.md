@@ -3,13 +3,14 @@
 
 # Advanced features
 
-This page covers specialized or optional features that are not needed for basic radio operation: Air Copy, RescueOps, K5 Viewer, UVTools2, Resume Mode, the built-in game, and the research-oriented TX unlock procedure.
+This page covers specialized or optional features that are not needed for basic radio operation: Air Copy, BEAM, RescueOps, K5 Viewer, UVTools2, Resume Mode, the built-in game, and the research-oriented TX unlock procedure.
 
 For day-to-day radio usage, see [Radio operation](./Radio-operation). For scan-related features, see [Scanning](./Scanning).
 
 ## On this page
 
 * [Air Copy](#air-copy)
+* [BEAM transfer mode](#beam-transfer-mode)
 * [RescueOps](#rescueops)
 * [Game](#game)
 * [K5 Viewer](#k5-viewer)
@@ -59,6 +60,24 @@ For a memory bank, the transfer is done in `68` Air Copy blocks of `64` bytes. F
 If a few blocks are lost, it is often enough to repeat the transfer for that same section.
 
 ![Air Copy](https://github.com/user-attachments/assets/93307d28-c2e2-4fe3-8bae-fad7f6e817ad)
+
+## BEAM transfer mode
+
+BEAM is an optional direct transfer mode for one VFO or memory channel. Unlike Air Copy, which transfers memory banks or settings sections, BEAM is meant for quickly sharing the currently selected setup with another compatible radio.
+
+Assign `BEAM` to one of the customizable shortcuts (`F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, or `M Long`), then trigger that shortcut to open BEAM mode.
+
+In BEAM mode:
+
+* `UP` / `DOWN` toggles between `BEAM TX` and `BEAM RX`
+* `M` starts the selected operation
+* `EXIT` leaves BEAM mode
+
+`BEAM TX` sends the current VFO or memory-channel configuration, including frequency, offset, tones, modulation, bandwidth, power, scan-list assignment, compander, DTMF-related settings when enabled, and channel name.
+
+`BEAM RX` waits for a BEAM packet from another radio and saves it to the first free memory channel. If memory is full, the status shows `MEM FULL`.
+
+See [Button functions](./Button-functions#beam-action) for the shortcut-level details.
 
 ## RescueOps
 
@@ -122,6 +141,8 @@ K5Viewer can now send supported key presses back to the radio:
 * from the `PC keyboard`
 * from the built-in `virtual keyboard`
 * with both short and long presses for supported keys
+
+Current builds also keep K5Viewer in sync when the `SetSav` screen saver is displayed. Screenshot transfer was optimized to reduce peak RAM usage and avoid stale screen chunks, so live screen mirroring should be more reliable during animated or frequently changing screens.
 
 > [!IMPORTANT]
 > K5Viewer is not a full remote-control or TX tool.

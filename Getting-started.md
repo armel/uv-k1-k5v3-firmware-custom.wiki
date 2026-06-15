@@ -18,6 +18,8 @@ If you only want to program a frequency, test the radio, and save it:
 
 If you need to flash firmware, back up calibration, or upload a custom boot logo, use [UVTools2 web tool](./UVTools2-web-tool). If you prefer programming memories from a computer, use the `CHIRP` driver provided with each firmware release. See [Programming with CHIRP](./Programming-with-CHIRP) for the dedicated `Fusion` workflow.
 
+If you already know the firmware and only want the main changes prepared for `v5.6.0`, see [Recent changes](./Recent-changes).
+
 > [!WARNING]
 > Do not use Quansheng CPS. It overwrites custom settings.
 
@@ -95,6 +97,7 @@ These terms appear throughout the wiki:
 ## Where to go next
 
 * [Radio operation](./Radio-operation) for VFO/channel usage, status bar, `F Lock`, `TXLock`, and sleep behavior
+* [Recent changes](./Recent-changes) for the main user-visible changes prepared for `v5.6.0`
 * [UVTools2 web tool](./UVTools2-web-tool) for firmware flashing, calibration backup/restore, and custom boot logos
 * [Programming with CHIRP](./Programming-with-CHIRP) for computer programming with the dedicated driver included in each release
 * [Scanning](./Scanning) for frequency scan, memory scan, `ScnRng`, and DCS / CTCSS scanning

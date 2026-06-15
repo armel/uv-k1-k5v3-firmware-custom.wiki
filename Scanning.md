@@ -12,6 +12,7 @@ For day-to-day VFO/channel operation, see [Radio operation](./Radio-operation). 
 * [Frequency scanning](#frequency-scanning)
 * [Memory channels scanning](#memory-channels-scanning)
 * [Scan engine mode: NORMAL vs FAST](#scan-engine-mode-normal-vs-fast)
+* [Scan indicators and detection](#scan-indicators-and-detection)
 * [Frequency copy and DCS / CTCSS scanning](#frequency-copy-and-dcs--ctcss-scanning)
 * [Related pages](#related-pages)
 
@@ -223,9 +224,34 @@ The fast pre-check learns a local RSSI noise floor and compares each probe again
 
 Plain frequency scan outside `ScnRng` still advances one frequency step at a time; `SetScn = FAST` mainly changes memory scan and scan-range behavior.
 
+## Scan indicators and detection
+
+Current fast-scan builds can show a small RSSI sparkline while scanning. It is a compact history of recent RSSI samples; quiet samples stay low, while stronger candidates stand out as taller marks.
+
+During memory scan, the scan-list indicator keeps showing the active list:
+
+* `01` to `24`
+* `ALL`
+* the 3-character scan-list name, when the list has one
+
+When priority scan is enabled, a `+` is appended to the scan-list indicator.
+
+During `ScnRng`, builds with subaudible scan-range support can detect CTCSS / DCS while the radio is stopped on a received signal. If a code is found, the scan UI can show the detected tone or DCS code together with the received frequency.
+
+The scan display also refines the placement of the VFO lock indicator while scanning, so TX-lock state remains visible without overlapping the active scan information.
+
 ## Frequency copy and DCS / CTCSS scanning
 
 This function lets you detect and copy frequency and coding settings. The frequency search works only for strong signals, so the transmitting radio has to be close. To start frequency copy (`FC`), use the `4 FC` function button. The scanner screen will open. Push and hold the PTT button on the other radio. Wait a couple of seconds until the frequency and code (if used) appear on the screen. The settings can be saved with the `MENU` button. They will be saved either to a channel or to the main VFO, depending on which mode you started the scan in.
+
+In current builds, the scanner screen makes the state more explicit:
+
+* `Search Freq`: frequency search is running
+* `Search Tone`: subaudible tone/code search is running
+* `Scan Complete`: a result was found
+* `Scan Failed`: no usable result was found
+* `Freq:` shows the detected frequency
+* `Tone:` / `CTCSS:` / `DCS:` shows the detected subaudible setting when one is found
 
 You can also search only for the DCS / CTCSS code for a frequency set on the main VFO. Choose the desired frequency or channel and press `F` + `* SCAN`. The same screen will appear, but the frequency search will be omitted; the frequency of the main VFO will be used instead. Wait for a signal to appear or press the PTT on the other radio. It takes 1 to 2 seconds for the code to be found. The save procedure is the same as above.
 

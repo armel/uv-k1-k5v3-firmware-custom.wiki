@@ -16,6 +16,7 @@ For scan-related features, see [Scanning](./Scanning). For Air Copy, RescueOps, 
 * [Status bar](#status-bar)
 * [Battery display, type, and calibration](#battery-display-type-and-calibration)
 * [About the `F Lock` and `TXLock` menus](#about-the-f-lock-and-txlock-menus)
+* [Screen saver and backlight timeout](#screen-saver-and-backlight-timeout)
 * [About the SetOff menu](#about-the-setoff-menu)
 * [1750 Hz tone burst for repeater access](#1750-hz-tone-burst-for-repeater-access)
 * [Related pages](#related-pages)
@@ -126,6 +127,25 @@ In a nutshell:
 If a memory channel or VFO is outside the selected band plan and `TXLock` is `ON`, there will be a small padlock to the left of the name.
 
 For the research-oriented `UNLOCK ALL` procedure, see [Advanced features](./Advanced-features#tx-on-all-bands).
+
+## Screen saver and backlight timeout
+
+Builds with screen-saver support add the `SetSav` menu.
+
+`SetSav` works together with `BLTime`: when the radio is idle and the backlight timeout expires, the screen saver can replace the normal screen instead of simply leaving the display unchanged.
+
+Available modes are:
+
+* `OFF`: no screen saver
+* `LOGO`: show the custom boot logo as an idle screen
+* `LOGO+`: show the custom boot logo with a scrolling effect
+* `MATRIX`: show a matrix-style animated idle screen
+
+The logo modes use the same `128x64` logo uploaded with [UVTools2](./UVTools2-web-tool#custom-boot-logo).
+
+The screen saver is intentionally suspended during active radio work: RX, TX, PTT, BEAM, and active FM scanning. It can display on the main radio screen and FM broadcast screen when the radio is idle. Pressing a key wakes the normal screen.
+
+If `BLTime` is set to an always-off or always-on style value instead of a timed duration, `SetSav` does not take over the display.
 
 ## About the SetOff menu
 
