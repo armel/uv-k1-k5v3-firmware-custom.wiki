@@ -26,6 +26,8 @@ Available modes:
 
 See [Radio operation](./Radio-operation#screen-saver-and-backlight-timeout) and [Menu](./Menu#main-menu).
 
+Because `SetSav` is inserted before the hidden menu, hidden-menu indices move by one in `v5.6.0`: `F Lock` starts at `72` instead of `71`.
+
 ### Boot logo startup sound
 
 When `POnMsg = LOGO`, the startup logo mode can still keep the normal boot beep behavior.

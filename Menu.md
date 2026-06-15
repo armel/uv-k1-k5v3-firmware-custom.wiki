@@ -189,7 +189,7 @@ The number in front of each menu item description is the **_menu item number_** 
 
 The hidden menu is activated by holding `PTT` + `SIDE BUTTON 1️⃣` while turning on the radio, then releasing all keys.
 
-71. `F Lock` - sets the TX frequency band plan. 
+72. `F Lock` - sets the TX frequency band plan.
     * DEFAULT+ (137-174, 400-470) - allows TX on default bands, plus options `Tx 200`, `Tx 350`, `Tx 500`
     * FCC HAM (144-148, 420-450)
     * CA HAM (144-148, 430-450)
@@ -208,6 +208,9 @@ The hidden menu is activated by holding `PTT` + `SIDE BUTTON 1️⃣` while turn
 1. `Reset` - resets radio configuration settings
    * VFO - removes only channel settings
    * ALL - resets all (channel and radio settings)
+
+> [!NOTE]
+> In upcoming `v5.6.0` builds, `SetSav` adds one item to the main menu, so the hidden menu starts at `72` instead of `71` as it did in `v5.5.0`.
 
 ## Related pages
 
