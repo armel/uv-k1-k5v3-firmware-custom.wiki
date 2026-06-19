@@ -54,8 +54,8 @@ In many cases, the long press duplicates the `F+` action, but some buttons have 
 * `F+` - toggles power levels for current channel
 * long press - same
 ### `7 VOX`
-* `F+` - turns on/off VOX mode
-* long press - same
+* `F+` - turns on breakout game
+* long press - turns VOX mode on/off when VOX is enabled
 ### `8 R`
 * `F+` - enables manual backlight management and switches the backlight on or off
 * long press - turns on reverse mode for channels that have a frequency offset set. It replaces the TX frequency with the RX frequency
