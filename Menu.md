@@ -145,9 +145,13 @@ The number in front of each menu item description is the **_menu item number_** 
    * ALL (_VISUAL + SOUND_)
 1. `SetCtr` - sets LCD contrast
 1. `SetInv` - sets LCD inverted (best for night vision)
-1. `SetLck` - sets keyboard lock usage
-   * KEYS
-   * KEYS + PTT (to prevent accidental transmission)
+1. `SetLck` - selects what is disabled while the keypad lock is active
+   * `KEYS`: lock the front keypad; programmable shortcut actions and `PTT` remain available
+   * `KEYS + ACTIONS`: also lock the programmable actions assigned to the two side buttons and `M Long`; `PTT` remains available
+   * `KEYS + PTT`: also lock `PTT` to prevent accidental transmission; programmable shortcut actions remain available
+   * `KEYS + ACTIONS + PTT`: lock the front keypad, programmable shortcut actions, and `PTT`
+
+   In every mode, long-press `F #` to unlock the radio. See [Button functions](./Button-functions#keypad-lock-and-setlck) for details.
 1. `SetMet` - sets S-Meter design
    * CLASSIC
    * TINY (as on the Yaesu FT4 or FT-65, for example)

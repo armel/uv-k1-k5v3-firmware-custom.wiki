@@ -42,7 +42,7 @@ If you use [Air Copy](./Advanced-features#air-copy) and transfer `Settings`, the
 
 While a `ScnRng` scan is stopped on a received frequency, long-press `MENU` to exclude that frequency from the current range scan.
 
-Up to **32** range-scan frequencies can be excluded. The list is circular: after 32 exclusions, adding another one replaces the oldest stored exclusion.
+Up to **64** range-scan frequencies can be excluded. The list is circular: after 64 exclusions, adding another one replaces the oldest stored exclusion.
 
 These exclusions are temporary. They are kept only for the active `ScnRng` setup and are not written to memory. They are cleared if the radio is restarted, and they are also cleared when the range identity changes: start frequency, stop frequency, or scan step.
 

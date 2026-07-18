@@ -3,7 +3,7 @@
 
 # Advanced features
 
-This page covers specialized or optional features that are not needed for basic radio operation: Air Copy, BEAM, RescueOps, K5 Viewer, UVTools2, Resume Mode, the built-in game, and the research-oriented TX unlock procedure.
+This page covers specialized or optional features that are not needed for basic radio operation: Air Copy, BEAM, RF log, RescueOps, K5 Viewer, UVTools2, Resume Mode, the built-in game, and the research-oriented TX unlock procedure.
 
 For day-to-day radio usage, see [Radio operation](./Radio-operation). For scan-related features, see [Scanning](./Scanning).
 
@@ -11,6 +11,7 @@ For day-to-day radio usage, see [Radio operation](./Radio-operation). For scan-r
 
 * [Air Copy](#air-copy)
 * [BEAM transfer mode](#beam-transfer-mode)
+* [RF log](#rf-log)
 * [RescueOps](#rescueops)
 * [Game](#game)
 * [K5 Viewer](#k5-viewer)
@@ -79,6 +80,36 @@ In BEAM mode:
 
 See [Button functions](./Button-functions#beam-action) for the shortcut-level details.
 
+## RF log
+
+Builds with RX/TX logging add an `RF LOG` shortcut action. Assign it to `F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, or `M Long`, then trigger that shortcut to open the history screen.
+
+The RF log records receive, monitor, and transmit sessions to external flash. It is useful for checking recent activity after scanning, monitoring an unattended channel, or reviewing transmissions made during field use.
+
+Each logged traffic entry stores:
+
+* frequency, or the memory channel reference when the session came from a saved channel
+* RX or TX direction
+* session duration
+* peak RX S-meter level for received sessions, or TX power level for transmitted sessions
+* lowest battery voltage measured during the session
+
+The log view shows the latest entries first and exposes up to 512 traffic entries. When the `ALL` filter is selected, horizontal separator lines mark radio restarts.
+
+Controls on the RF log screen:
+
+* `UP` / `DOWN`: scroll through entries
+* `F` + `UP`: jump to the newest entry
+* `F` + `DOWN`: jump to the oldest visible entry
+* `M`: cycle the filter between `ALL`, `RX`, and `TX`
+* `* SCAN`: cycle the right-side detail badge between duration, S-meter / TX power, and lowest battery voltage
+* long-press `M`: open the clear confirmation; long-press `M` again on `CLEAR LOG / SURE?` to erase the log
+* `EXIT`: leave the RF log screen, or cancel the clear confirmation
+
+The log is stored in a reserved external-flash area, so it survives normal power cycles. Clearing the log erases that reserved area.
+
+See [Button functions](./Button-functions#rf-log-action) for the shortcut-level details.
+
 ## RescueOps
 
 ### Disclaimer
@@ -143,6 +174,8 @@ K5Viewer can now send supported key presses back to the radio:
 * with both short and long presses for supported keys
 
 Current builds also keep K5Viewer in sync when the `SetSav` screen saver is displayed. Screenshot transfer was optimized to reduce peak RAM usage and avoid stale screen chunks, so live screen mirroring should be more reliable during animated or frequently changing screens.
+
+Build configurations that enable the optional RX/TX-log K5Viewer bridge can also stream recent RF-log rows to compatible viewer tooling.
 
 > [!IMPORTANT]
 > K5Viewer is not a full remote-control or TX tool.

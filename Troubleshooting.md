@@ -210,7 +210,7 @@ See also: [Getting started](./Getting-started#model-differences) and [Menu](./Me
 Check these possibilities:
 
 1. keypad lock may be enabled
-1. `SetLck` may also lock the `PTT`
+1. `SetLck` may also lock the programmable side-button / `M Long` actions, the `PTT`, or both
 1. RescueOps mode disables most long presses and `F` key combinations
 1. some actions differ between `F+` and long press
 

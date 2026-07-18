@@ -3,11 +3,57 @@
 
 # Recent changes
 
-This page summarizes the main user-visible changes after `v5.5.0`, currently prepared on the `feature_update_v5` branch for the upcoming `v5.6.0` release, and points to the detailed wiki pages for each feature.
+This page summarizes the main user-visible changes in recent `v5.x` builds and on the `feature_update_v5` branch, and points to the detailed wiki pages for each feature.
 
 For the official release archive, see the [GitHub releases page](https://github.com/armel/uv-k1-k5v3-firmware-custom/releases).
 
-## Upcoming v5.6.0 highlights
+## v5.7.0 highlights
+
+These changes are based on commits after the `v5.6.1` tag in `feature_update_v5`.
+
+### RF log
+
+Builds with RX/TX logging add a programmable `RF LOG` shortcut action.
+
+The RF log records receive, monitor, and transmit sessions in external flash, then shows them in a newest-first history view. Each entry can show the channel name or frequency, RX/TX direction, duration, RX S-meter or TX power level, and lowest battery voltage seen during the session.
+
+The log screen supports:
+
+* `ALL`, `RX`, and `TX` filters
+* up to 512 visible traffic entries
+* jump-to-newest and jump-to-oldest shortcuts with `F` + `UP` / `DOWN`
+* a clear confirmation flow before erasing the log
+
+See [Advanced features](./Advanced-features#rf-log) and [Button functions](./Button-functions#rf-log-action).
+
+### ScanRange exclusions
+
+`ScnRng` can now keep up to `64` temporary excluded frequencies, instead of `32`.
+
+As before, the list is circular, is not written to memory, and is cleared when the radio restarts or when the range identity changes.
+
+See [Scanning](./Scanning#excluding-frequencies-in-scnrng).
+
+### SetLck lock scope
+
+`SetLck` now has four choices instead of two:
+
+* `KEYS`
+* `KEYS + ACTIONS`
+* `KEYS + PTT`
+* `KEYS + ACTIONS + PTT`
+
+`ACTIONS` covers the programmable shortcuts assigned to the two side buttons and `M Long`. This makes it possible to keep those shortcuts available while locking the front keypad, or to disable them as part of the lock. `PTT` can be locked independently to prevent accidental transmission.
+
+See [Menu](./Menu#main-menu) and [Button functions](./Button-functions#keypad-lock-and-setlck).
+
+### K5Viewer maintenance
+
+The firmware-side screen streaming code has been renamed internally from screenshot handling to K5Viewer handling. Builds that enable the optional RX/TX-log K5Viewer bridge can also stream recent RF-log rows to compatible viewer tooling.
+
+See [Advanced features](./Advanced-features#k5-viewer).
+
+## v5.6.0 highlights
 
 These changes are based on the post-`v5.5.0` commits in `feature_update_v5`.
 
@@ -66,7 +112,7 @@ See [Advanced features](./Advanced-features#k5-viewer).
 
 ### Fixes and refinements
 
-The upcoming release also includes several behavior fixes and UI refinements:
+That release also included several behavior fixes and UI refinements:
 
 * bandscope / spectrum frequency rounding for `8.33 kHz` steps
 * AM-to-FM dual-watch RX reconfiguration
@@ -93,7 +139,7 @@ See [Scanning](./Scanning#scan-engine-mode-normal-vs-fast) and [Menu](./Menu#mai
 
 While a `ScnRng` scan is stopped on a received frequency, long-press `MENU` to exclude that frequency from the current range scan.
 
-Up to `32` frequencies can be excluded. These exclusions are temporary and are cleared when the radio restarts or when the range identity changes.
+This was introduced with `32` slots in `v5.5.0`; current post-`v5.6.1` builds allow `64` temporary exclusions. These exclusions are cleared when the radio restarts or when the range identity changes.
 
 See [Scanning](./Scanning#excluding-frequencies-in-scnrng).
 

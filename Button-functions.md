@@ -74,7 +74,16 @@ In many cases, the long press duplicates the `F+` action, but some buttons have 
 * while memory scan is in progress, `F+` or long-press `* SCAN` switches to the next valid non-empty scan list
 ### `F # 🗝`
 * short press - toggles the `F+` function modifier
-* long press - turns the key lock on or off for all front keypad keys and, depending on the SetLck menu setting, optionally the PTT as well
+* long press - turns the keypad lock on or off; the `SetLck` menu selects whether the lock also covers programmable shortcut actions and/or `PTT`
+
+### Keypad lock and SetLck
+
+The keypad lock always disables the front keypad, except that long-pressing `F #` remains available to unlock the radio. The `SetLck` menu extends the lock to other controls:
+
+* `KEYS`: the two side-button shortcuts, `M Long`, and `PTT` remain available
+* `KEYS + ACTIONS`: the programmable shortcuts assigned to `F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, and `M Long` are also disabled; `PTT` remains available
+* `KEYS + PTT`: `PTT` is also disabled to prevent accidental transmission; programmable shortcuts remain available
+* `KEYS + ACTIONS + PTT`: the front keypad, programmable shortcuts, and `PTT` are all disabled
 
 ## Side buttons
 
@@ -138,6 +147,7 @@ Available functions:
 * POWER HIGH - temporarily switch to the maximum power of `5 W`
 * REMOVE OFFSET - temporarily remove the offset of a memory channel, if present
 * BEAM - opens BEAM transfer mode, when enabled in the build. BEAM can send the current VFO/memory-channel settings to another radio or receive settings from another radio.
+* RF LOG - opens the RX/TX history log, when enabled in the build. The log shows recent receive, monitor, and transmit sessions stored in external flash.
 
 ### BEAM action
 
@@ -152,6 +162,29 @@ In BEAM mode:
 `BEAM TX` sends the current VFO or memory-channel configuration. The packet includes the RX frequency, TX offset, RX/TX DCS or CTCSS settings, modulation, bandwidth, output power, scan-list assignment, compander, DTMF-related settings when enabled, and the channel name.
 
 `BEAM RX` waits for a BEAM packet from another radio. When a valid packet is received, the radio saves it to the first free memory channel. If memory is full, the status shows `MEM FULL`. Pressing `EXIT` after a successful receive switches to the newly saved channel; otherwise it restores the previous VFO/channel state.
+
+### RF LOG action
+
+Assign `RF LOG` to one of the customizable shortcuts (`F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, or `M Long`), then trigger that shortcut to open the RX/TX history log.
+
+The log records receive, monitor, and transmit sessions in external flash. Each traffic row shows:
+
+* the channel name, when the entry comes from a memory channel; otherwise the frequency
+* whether the entry was `RX` or `TX`
+* a newest-first index badge
+* a detail badge that can show duration, signal/power, or battery voltage
+
+On the `RF LOG` screen:
+
+* `UP` / `DOWN` scrolls through the log, newest entries first
+* `F` + `UP` jumps to the newest entry
+* `F` + `DOWN` jumps to the oldest visible entry
+* short-press `M` cycles the filter: `ALL`, `RX`, `TX`
+* short-press `* SCAN` cycles the detail badge: duration, RX S-meter / TX power level, lowest battery voltage during the session
+* long-press `M` asks for log clearing confirmation; long-press `M` again on `CLEAR LOG / SURE?` clears the log
+* `EXIT` leaves the log screen, or cancels the clear confirmation
+
+The radio keeps up to 512 traffic entries visible in the log view. Session separator lines mark radio restarts when the `ALL` filter is active.
 
 ## Related pages
 
