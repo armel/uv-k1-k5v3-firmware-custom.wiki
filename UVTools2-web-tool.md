@@ -5,6 +5,9 @@
 
 UVTools2 is the browser-based companion tool for this firmware. It runs through the `Web Serial` API and can be used from Chrome, Edge, or Opera.
 
+> [!NOTE]
+> [UV Studio](./UV-Studio) now combines these maintenance tools with Live Viewer, RF Log, and remote keypad features in one interface. UV Studio is intended to become the main browser-based companion; UVTools2 remains available as a standalone tool during the transition.
+
 Open it here:
 
 [https://armel.github.io/uvtools2/](https://armel.github.io/uvtools2/)
@@ -95,6 +98,7 @@ To download the current logo:
 
 ## Related pages
 
+* [UV Studio](./UV-Studio)
 * [Getting started](./Getting-started)
 * [Menu](./Menu)
 * [Advanced features](./Advanced-features)

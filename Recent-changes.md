@@ -11,6 +11,14 @@ For the official release archive, see the [GitHub releases page](https://github.
 
 These changes are based on commits after the `v5.6.1` tag in `feature_update_v5`.
 
+### UV Studio
+
+[UV Studio](./UV-Studio) brings K5Viewer and UVTools2 together in one browser-based interface.
+
+It provides live screen mirroring and non-TX keypad control, compatible RF-log viewing and analytics, RF-log CSV export, firmware flashing, calibration backup/restore, and custom boot-logo management. It runs locally through `Web Serial` without an installation, server, or account.
+
+UV Studio is intended to become the main browser-based companion for the Fusion firmware. The standalone K5Viewer and UVTools2 applications remain available during the transition.
+
 ### RF log
 
 Builds with RX/TX logging add a programmable `RF LOG` shortcut action.
@@ -78,7 +86,7 @@ Because `SetSav` is inserted before the hidden menu, hidden-menu indices move by
 
 When `POnMsg = LOGO`, the startup logo mode can still keep the normal boot beep behavior.
 
-See [Menu](./Menu#main-menu) and [UVTools2 web tool](./UVTools2-web-tool#custom-boot-logo).
+See [Menu](./Menu#main-menu) and [UV Studio](./UV-Studio#custom-boot-logo).
 
 ### Scan RSSI indicator
 
@@ -155,9 +163,9 @@ See [Advanced features](./Advanced-features#beam-transfer-mode) and [Button func
 
 Builds with logo support can display a custom `128x64` monochrome boot logo at startup.
 
-Upload or download the logo with UVTools2, then select `LOGO` in the `POnMsg` menu.
+Upload or download the logo with UV Studio, then select `LOGO` in the `POnMsg` menu.
 
-See [UVTools2 web tool](./UVTools2-web-tool#custom-boot-logo), [Menu](./Menu#main-menu), and [Troubleshooting](./Troubleshooting#my-custom-boot-logo-does-not-show).
+See [UV Studio](./UV-Studio#custom-boot-logo), [Menu](./Menu#main-menu), and [Troubleshooting](./Troubleshooting#my-custom-boot-logo-does-not-show).
 
 ### DCS / CTCSS display improvements
 
@@ -207,6 +215,7 @@ See [Menu](./Menu), [Scanning](./Scanning), [Radio operation](./Radio-operation)
 ## Related pages
 
 * [Getting started](./Getting-started)
+* [UV Studio](./UV-Studio)
 * [UVTools2 web tool](./UVTools2-web-tool)
 * [Scanning](./Scanning)
 * [Button functions](./Button-functions)

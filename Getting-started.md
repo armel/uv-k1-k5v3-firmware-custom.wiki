@@ -16,7 +16,7 @@ If you only want to program a frequency, test the radio, and save it:
 1. Save the setup with `ChSave` if you want to keep it as a memory channel.
 1. Switch back to `channel mode` with `F` + `3 VFO/MR` when you want to browse saved channels.
 
-If you need to flash firmware, back up calibration, or upload a custom boot logo, use [UVTools2 web tool](./UVTools2-web-tool). If you prefer programming memories from a computer, use the `CHIRP` driver provided with each firmware release. See [Programming with CHIRP](./Programming-with-CHIRP) for the dedicated `Fusion` workflow.
+If you need to view or control the radio from a browser, inspect RF activity, flash firmware, back up calibration, or upload a custom boot logo, use [UV Studio](./UV-Studio). It combines K5Viewer and UVTools2 in one interface. If you prefer programming memories from a computer, use the `CHIRP` driver provided with each firmware release. See [Programming with CHIRP](./Programming-with-CHIRP) for the dedicated `Fusion` workflow.
 
 If you already know the firmware and only want the main changes prepared for `v5.6.0`, see [Recent changes](./Recent-changes).
 
@@ -98,12 +98,12 @@ These terms appear throughout the wiki:
 
 * [Radio operation](./Radio-operation) for VFO/channel usage, status bar, `F Lock`, `TXLock`, and sleep behavior
 * [Recent changes](./Recent-changes) for the main user-visible changes prepared for `v5.6.0`
-* [UVTools2 web tool](./UVTools2-web-tool) for firmware flashing, calibration backup/restore, and custom boot logos
+* [UV Studio](./UV-Studio) for live viewing, RF activity, firmware flashing, calibration backup/restore, and custom boot logos
 * [Programming with CHIRP](./Programming-with-CHIRP) for computer programming with the dedicated driver included in each release
 * [Scanning](./Scanning) for frequency scan, memory scan, `ScnRng`, and DCS / CTCSS scanning
 * [Menu](./Menu) for every menu item and the hidden menu
 * [Button functions](./Button-functions) for shortcuts, long presses, and programmable keys
-* [Advanced features](./Advanced-features) for Air Copy, RescueOps, K5 Viewer, Resume Mode, the built-in game, and TX-on-all-bands research features
+* [Advanced features](./Advanced-features) for Air Copy, RescueOps, the standalone K5Viewer and UVTools2 tools, Resume Mode, the built-in game, and TX-on-all-bands research features
 * [Spectrum analyzer](./Spectrum-analyzer) for bandscope-style scanning
 * [FM broadcast radio receiver](./FM-broadcast-radio-receiver) for the broadcast FM feature
 * [Troubleshooting](./Troubleshooting) for common problems and quick checks

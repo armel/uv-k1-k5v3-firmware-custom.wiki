@@ -92,7 +92,7 @@ The number in front of each menu item description is the **_menu item number_** 
    * `SOUND`: keep the normal startup sound behavior with no welcome screen
    * `MESSAGE`: show the configured welcome message only
    * `VOLTAGE`: show the battery voltage and estimated percentage
-   * `LOGO`: show the custom 128x64 boot logo uploaded with [UVTools2](./UVTools2-web-tool)
+   * `LOGO`: show the custom 128x64 boot logo uploaded with [UV Studio](./UV-Studio#custom-boot-logo)
    * `NONE`: skip the startup display
 1. `BLTime` - backlight duration
 1. `BLMin` - minimal backlight brightness, when the screen backlight turns OFF it will go dim to this value
@@ -219,6 +219,7 @@ The hidden menu is activated by holding `PTT` + `SIDE BUTTON 1️⃣` while turn
 ## Related pages
 
 * [Getting started](./Getting-started)
+* [UV Studio](./UV-Studio)
 * [Radio operation](./Radio-operation)
 * [Scanning](./Scanning)
 * [Button functions](./Button-functions)

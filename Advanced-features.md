@@ -3,7 +3,7 @@
 
 # Advanced features
 
-This page covers specialized or optional features that are not needed for basic radio operation: Air Copy, BEAM, RF log, RescueOps, K5 Viewer, UVTools2, Resume Mode, the built-in game, and the research-oriented TX unlock procedure.
+This page covers specialized or optional features that are not needed for basic radio operation: Air Copy, BEAM, RF log, RescueOps, UV Studio, the standalone K5Viewer and UVTools2 tools, Resume Mode, the built-in game, and the research-oriented TX unlock procedure.
 
 For day-to-day radio usage, see [Radio operation](./Radio-operation). For scan-related features, see [Scanning](./Scanning).
 
@@ -14,8 +14,8 @@ For day-to-day radio usage, see [Radio operation](./Radio-operation). For scan-r
 * [RF log](#rf-log)
 * [RescueOps](#rescueops)
 * [Game](#game)
-* [K5 Viewer](#k5-viewer)
-* [UVTools2](#uvtools2)
+* [UV Studio](#uv-studio)
+* [Standalone K5Viewer and UVTools2](#standalone-k5viewer-and-uvtools2)
 * [Resume Mode](#resume-mode)
 * [TX on all bands](#tx-on-all-bands)
 * [Related pages](#related-pages)
@@ -158,52 +158,45 @@ This game has no ambition beyond fun. The idea was simply to explore what is pos
 
 ![Game](https://github.com/user-attachments/assets/45e20b92-3955-4313-84d7-6c831be1e176)
 
-## K5 Viewer
+## UV Studio
 
-K5Viewer is a browser-based tool that displays the live screen output of the Quansheng K1 and K5 transceiver while also allowing non-TX key control from your computer.
+[UV Studio](./UV-Studio) is the unified browser-based companion for this firmware:
 
-It can be used with:
+[https://armel.github.io/uvstudio/](https://armel.github.io/uvstudio/)
 
-* the radio `USB-C` connection
-* a Baofeng/Kenwood-style `double-jack` USB-to-Serial cable
+It combines the capabilities previously split between K5Viewer and UVTools2:
 
-K5Viewer can now send supported key presses back to the radio:
+* live `128x64` screen mirroring
+* virtual UV-K1 and UV-K5 keypads with supported short and long presses
+* compatible RF-log streaming, analytics, and CSV export
+* firmware flashing
+* calibration backup and restore
+* custom boot-logo upload and download
 
-* from the `PC keyboard`
-* from the built-in `virtual keyboard`
-* with both short and long presses for supported keys
-
-Current builds also keep K5Viewer in sync when the `SetSav` screen saver is displayed. Screenshot transfer was optimized to reduce peak RAM usage and avoid stale screen chunks, so live screen mirroring should be more reliable during animated or frequently changing screens.
-
-Build configurations that enable the optional RX/TX-log K5Viewer bridge can also stream recent RF-log rows to compatible viewer tooling.
+It uses `Web Serial` and runs locally in a compatible desktop browser without an installation, server, or account.
 
 > [!IMPORTANT]
-> K5Viewer is not a full remote-control or TX tool.
-> You cannot start transmission from K5Viewer, and pressing `PTT` in the interface has no effect.
+> Viewer key control does not provide remote TX. UV Studio cannot start a transmission, and its on-screen `PTT` does not transmit.
 
-Here is a quick tutorial:
+See [UV Studio](./UV-Studio) for requirements, radio modes, safety information, and the complete workflows.
 
-1. Flash your Quansheng K1 or K5 with this firmware.
-1. Connect the transceiver to your computer with either a `USB-C` cable or a compatible Baofeng/Kenwood-style `double-jack` USB-to-Serial cable.
-1. Open [https://armel.github.io/k5viewer/](https://armel.github.io/k5viewer/) in a browser with `Web Serial` support such as Chrome or Edge.
-1. Click `Connect` and select the serial port.
-1. Use the `PC keyboard` or the on-screen `Keypad` if you want remote key control.
+## Standalone K5Viewer and UVTools2
 
-That is it. Nothing to install. Nothing to configure. Just plug in and view.
+UV Studio is intended to become the main browser-based companion for the firmware. The standalone tools remain available during the transition and can still be used for existing workflows.
+
+### K5 Viewer
+
+[K5Viewer](https://armel.github.io/k5viewer/) mirrors the live radio display and sends supported non-TX key presses from the computer keyboard or virtual keypad. It works through either the radio `USB-C` connection or a compatible Baofeng/Kenwood-style `double-jack` USB-to-Serial cable.
+
+Current firmware builds keep K5Viewer synchronized with `SetSav` screen-saver frames. Builds that enable the optional RX/TX-log bridge can also stream recent RF-log rows to compatible viewer tooling.
 
 [Demo video](https://github.com/user-attachments/assets/62f67980-6f86-4b6f-b900-c293655a919c)
 
-## UVTools2
+### UVTools2
 
-UVTools2 is the browser-based tool used to flash firmware, back up or restore calibration data, and manage the custom boot logo.
+[UVTools2](https://armel.github.io/uvtools2/) provides the original standalone firmware flashing, calibration backup/restore, and custom boot-logo tools.
 
-Use it from a compatible browser:
-
-[https://armel.github.io/uvtools2/](https://armel.github.io/uvtools2/)
-
-Recent builds with logo support can display a custom boot logo at startup. Upload the image with UVTools2, then select `LOGO` in menu `POnMsg`.
-
-See [UVTools2 web tool](./UVTools2-web-tool) for the full workflow.
+See [UVTools2 web tool](./UVTools2-web-tool) for its existing documentation.
 
 ## Resume Mode
 
@@ -246,6 +239,7 @@ Credits: [Tunas1337 / UV-K5-Modded-Firmwares](https://github.com/Tunas1337/UV-K5
 * [Radio operation](./Radio-operation)
 * [Scanning](./Scanning)
 * [Menu](./Menu)
+* [UV Studio](./UV-Studio)
 * [UVTools2 web tool](./UVTools2-web-tool)
 * [Button functions](./Button-functions)
 * [Troubleshooting](./Troubleshooting)

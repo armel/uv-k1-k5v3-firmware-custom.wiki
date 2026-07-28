@@ -34,11 +34,11 @@ See also: [Programming with CHIRP](./Programming-with-CHIRP), [Getting started](
 Check these points:
 
 1. make sure your firmware build includes logo support
-1. upload the logo with [UVTools2](./UVTools2-web-tool) while the radio is started normally
+1. upload the logo with [UV Studio](./UV-Studio#custom-boot-logo) while the radio is started normally
 1. open menu `POnMsg` and select `LOGO`
 1. restart the radio after changing the setting
 
-If the logo looks too dark, too light, or inverted, upload it again from UVTools2 and adjust `Threshold` or `Invert colors` before writing it to the radio.
+If the logo looks too dark, too light, or inverted, upload it again from UV Studio and adjust `Threshold` or `Invert colors` before writing it to the radio.
 
 ## I changed a memory channel setting, but it did not stay saved
 
@@ -230,6 +230,7 @@ This mechanism makes it possible to change the effective power of multiple chann
 
 * [Getting started](./Getting-started)
 * [Programming with CHIRP](./Programming-with-CHIRP)
+* [UV Studio](./UV-Studio)
 * [UVTools2 web tool](./UVTools2-web-tool)
 * [Radio operation](./Radio-operation)
 * [Scanning](./Scanning)

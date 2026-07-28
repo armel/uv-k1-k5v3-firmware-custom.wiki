@@ -46,13 +46,14 @@ The videos are especially useful for:
 * seeing menu navigation and button sequences
 * programming with `CHIRP`
 * understanding scan behavior
-* exploring features such as `Air Copy`, `K5Viewer`, or the spectrum analyzer
+* exploring features such as UV Studio, `Air Copy`, or the spectrum analyzer
 
 ## Best way to use them with this wiki
 
 Use the videos for demonstration, then return to the matching wiki pages for the exact written reference:
 
 * [Getting started](./Getting-started)
+* [UV Studio](./UV-Studio)
 * [Programming with CHIRP](./Programming-with-CHIRP)
 * [Radio operation](./Radio-operation)
 * [Scanning](./Scanning)

@@ -5,7 +5,7 @@
 
 This page covers the day-to-day operation of the transceiver: switching between VFO and memory mode, reading the status bar, understanding TX restrictions, and managing sleep behavior.
 
-For scan-related features, see [Scanning](./Scanning). For Air Copy, RescueOps, K5 Viewer, Resume Mode, the built-in game, and the research-oriented TX unlock procedure, see [Advanced features](./Advanced-features).
+For scan-related features, see [Scanning](./Scanning). For browser-based live viewing and maintenance, see [UV Studio](./UV-Studio). For Air Copy, RescueOps, the standalone K5Viewer and UVTools2 tools, Resume Mode, the built-in game, and the research-oriented TX unlock procedure, see [Advanced features](./Advanced-features).
 
 > [!WARNING]
 > Do not use Quansheng CPS. It overwrites custom settings.
@@ -141,7 +141,7 @@ Available modes are:
 * `LOGO+`: show the custom boot logo with a scrolling effect
 * `MATRIX`: show a matrix-style animated idle screen
 
-The logo modes use the same `128x64` logo uploaded with [UVTools2](./UVTools2-web-tool#custom-boot-logo).
+The logo modes use the same `128x64` logo uploaded with [UV Studio](./UV-Studio#custom-boot-logo).
 
 The screen saver is intentionally suspended during active radio work: RX, TX, PTT, BEAM, and active FM scanning. It can display on the main radio screen and FM broadcast screen when the radio is idle. Pressing a key wakes the normal screen.
 
@@ -187,6 +187,7 @@ When `PTT` is pressed, the 1750 Hz tone can be activated by pressing [`Side butt
 ## Related pages
 
 * [Getting started](./Getting-started)
+* [UV Studio](./UV-Studio)
 * [Programming with CHIRP](./Programming-with-CHIRP)
 * [Scanning](./Scanning)
 * [Menu](./Menu)

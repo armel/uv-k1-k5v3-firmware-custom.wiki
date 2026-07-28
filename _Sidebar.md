@@ -6,6 +6,7 @@
 * [Getting started](./Getting-started)
 * [Recent changes](./Recent-changes)
 * [Videos and tutorials](./Videos-and-tutorials)
+* [UV Studio](./UV-Studio)
 * [UVTools2 web tool](./UVTools2-web-tool)
 * [Programming with CHIRP](./Programming-with-CHIRP)
 * [Troubleshooting](./Troubleshooting)
