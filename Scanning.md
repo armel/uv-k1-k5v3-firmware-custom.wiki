@@ -115,7 +115,7 @@ The radio then scans the memory channels that belong to the currently active sca
 
 The active scan list can be changed without stopping the scan.
 
-* `F + * Scan`, or long-press `* Scan`: switch to the next valid non-empty scan list
+* long-press `* Scan`: switch to the next valid non-empty scan list
 * `F + navigation key`: browse through scan lists while scanning (`UP` / `DOWN` on UV-K5, `LEFT` / `RIGHT` on UV-K1)
 * keypad direct entry:
   * `01` to `24`: select that scan list directly
