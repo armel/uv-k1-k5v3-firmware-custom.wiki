@@ -93,6 +93,14 @@ When you are ready:
 > [!WARNING]
 > Leave calibration-related or advanced items alone unless you know exactly what they do.
 
+## Beacon identification
+
+The Fox Hunt / Beacon feature uses the CHIRP `Message Line 1` setting as the Beacon callsign. The dedicated Fusion driver accepts up to `12 characters` in this field.
+
+When Beacon transmits, the firmware converts letters to uppercase, keeps letters, digits, and `/`, removes unsupported characters, and appends ` BEACON`. If the resulting callsign is empty, the transmitted identification falls back to `FOX BEACON`.
+
+After changing `Message Line 1`, upload the settings to the radio before starting Beacon mode. See [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon#beacon-mode) for the transmission behavior and safety information.
+
 ## Good practice
 
 * always use the driver included with the same firmware release
@@ -114,4 +122,5 @@ Check these points:
 
 * [Getting started](./Getting-started)
 * [Radio operation](./Radio-operation)
+* [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon)
 * [Troubleshooting](./Troubleshooting)

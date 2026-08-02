@@ -97,12 +97,13 @@ These terms appear throughout the wiki:
 ## Where to go next
 
 * [Radio operation](./Radio-operation) for VFO/channel usage, status bar, `F Lock`, `TXLock`, and sleep behavior
-* [Recent changes](./Recent-changes) for the main user-visible changes prepared for `v5.6.0`
+* [Recent changes](./Recent-changes) for the main user-visible changes in recent releases and the current development branch
 * [UV Studio](./UV-Studio) for live viewing, RF activity, firmware flashing, calibration backup/restore, and custom boot logos
 * [Programming with CHIRP](./Programming-with-CHIRP) for computer programming with the dedicated driver included in each release
 * [Scanning](./Scanning) for frequency scan, memory scan, `ScnRng`, and DCS / CTCSS scanning
 * [Menu](./Menu) for every menu item and the hidden menu
 * [Button functions](./Button-functions) for shortcuts, long presses, and programmable keys
+* [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon) for signal-strength-assisted direction finding and the periodic Morse beacon
 * [Advanced features](./Advanced-features) for Air Copy, RescueOps, the standalone K5Viewer and UVTools2 tools, Resume Mode, the built-in game, and TX-on-all-bands research features
 * [Spectrum analyzer](./Spectrum-analyzer) for bandscope-style scanning
 * [FM broadcast radio receiver](./FM-broadcast-radio-receiver) for the broadcast FM feature

@@ -147,6 +147,7 @@ Available functions:
 * POWER HIGH - temporarily switch to the maximum power of `5 W`
 * REMOVE OFFSET - temporarily remove the offset of a memory channel, if present
 * BEAM - opens BEAM transfer mode, when enabled in the build. BEAM can send the current VFO/memory-channel settings to another radio or receive settings from another radio.
+* FOX HUNT / BEACON - opens the radio-direction-finding screen, with a second mode that periodically transmits a Morse identification beacon.
 * RF LOG - opens the RX/TX history log, when enabled in the build. The log shows recent receive, monitor, and transmit sessions stored in external flash.
 
 ### BEAM action
@@ -162,6 +163,23 @@ In BEAM mode:
 `BEAM TX` sends the current VFO or memory-channel configuration. The packet includes the RX frequency, TX offset, RX/TX DCS or CTCSS settings, modulation, bandwidth, output power, scan-list assignment, compander, DTMF-related settings when enabled, and the channel name.
 
 `BEAM RX` waits for a BEAM packet from another radio. When a valid packet is received, the radio saves it to the first free memory channel. If memory is full, the status shows `MEM FULL`. Pressing `EXIT` after a successful receive switches to the newly saved channel; otherwise it restores the previous VFO/channel state.
+
+### FOX HUNT / BEACON action
+
+Assign `FOX HUNT / BEACON` to one of the customizable shortcuts (`F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, or `M Long`), then trigger that shortcut to open Fox Hunt on the selected VFO.
+
+In Fox Hunt mode:
+
+* `UP` / `DOWN` changes the receiver attenuation
+* `1` cycles between silent, Geiger-style beep, and received-station audio
+* `2` toggles between the S-meter staircase and recent signal-history graph
+* `M` resets the peak and signal-trend reference
+* either side button switches to Beacon
+* `EXIT` leaves the feature
+
+In Beacon mode, `UP` / `DOWN` changes the silent interval between Morse identifications. Either side button returns to Fox Hunt, while `EXIT` leaves the feature. Switching to Beacon starts the first transmission immediately.
+
+See [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon) for the screen readings, Beacon identification, transmit protections, saved settings, and safety information.
 
 ### RF LOG action
 
@@ -192,5 +210,6 @@ The radio keeps up to 512 traffic entries visible in the log view. Session separ
 * [Menu](./Menu)
 * [Radio operation](./Radio-operation)
 * [Scanning](./Scanning)
+* [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon)
 * [Advanced features](./Advanced-features)
 * [Troubleshooting](./Troubleshooting)

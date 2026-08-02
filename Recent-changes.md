@@ -7,6 +7,23 @@ This page summarizes the main user-visible changes in recent `v5.x` builds and o
 
 For the official release archive, see the [GitHub releases page](https://github.com/armel/uv-k1-k5v3-firmware-custom/releases).
 
+## v5.8.0 development highlights
+
+These changes are based on commits after the `v5.7.0` tag in `feature_update_v5`.
+
+### Fox Hunt / Beacon
+
+Fusion development builds add a programmable `FOX HUNT / BEACON` action with two complementary modes:
+
+* Fox Hunt provides a calibrated `dBm` display, S-meter and peak readings, a one-second signal trend, selectable attenuation, Geiger-style or received-station audio, and a choice between a staircase gauge and an approximately 18-second signal history.
+* Beacon uses the active TX VFO to transmit `<CALLSIGN> BEACON` in Morse, followed by an adjustable `5` to `60-second` silent interval.
+
+Beacon takes its callsign from CHIRP `Message Line 1` and begins its first transmission immediately when selected. Before every burst, the firmware checks the applicable TX frequency lock, per-VFO `TXLock`, battery state, and modulation restriction.
+
+The attenuation, gauge, audio mode, and Beacon interval are saved in external flash and are included in Air Copy `Settings` transfers.
+
+See [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon) and [Button functions](./Button-functions#fox-hunt--beacon-action).
+
 ## v5.7.0 highlights
 
 These changes are based on commits after the `v5.6.1` tag in `feature_update_v5`.
@@ -218,6 +235,7 @@ See [Menu](./Menu), [Scanning](./Scanning), [Radio operation](./Radio-operation)
 * [UV Studio](./UV-Studio)
 * [UVTools2 web tool](./UVTools2-web-tool)
 * [Scanning](./Scanning)
+* [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon)
 * [Button functions](./Button-functions)
 * [Advanced features](./Advanced-features)
 * [Spectrum analyzer](./Spectrum-analyzer)

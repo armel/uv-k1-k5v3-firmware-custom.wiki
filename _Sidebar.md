@@ -17,6 +17,7 @@
 * [Scanning](./Scanning)
 * [FM broadcast radio receiver](./FM-broadcast-radio-receiver)
 * [Spectrum analyzer](./Spectrum-analyzer)
+* [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon)
 
 ## Reference
 

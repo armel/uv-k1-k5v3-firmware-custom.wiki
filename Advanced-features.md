@@ -3,7 +3,7 @@
 
 # Advanced features
 
-This page covers specialized or optional features that are not needed for basic radio operation: Air Copy, BEAM, RF log, RescueOps, UV Studio, the standalone K5Viewer and UVTools2 tools, Resume Mode, the built-in game, and the research-oriented TX unlock procedure.
+This page covers specialized or optional features that are not needed for basic radio operation: Air Copy, BEAM, Fox Hunt / Beacon, RF log, RescueOps, UV Studio, the standalone K5Viewer and UVTools2 tools, Resume Mode, the built-in game, and the research-oriented TX unlock procedure.
 
 For day-to-day radio usage, see [Radio operation](./Radio-operation). For scan-related features, see [Scanning](./Scanning).
 
@@ -11,6 +11,7 @@ For day-to-day radio usage, see [Radio operation](./Radio-operation). For scan-r
 
 * [Air Copy](#air-copy)
 * [BEAM transfer mode](#beam-transfer-mode)
+* [Fox Hunt / Beacon](#fox-hunt--beacon)
 * [RF log](#rf-log)
 * [RescueOps](#rescueops)
 * [Game](#game)
@@ -48,7 +49,7 @@ Then:
 
 The receiving radio must be placed in reception before the sending radio starts transmitting.
 
-Each memory section transfers one bank of `128` memory channels, including the related channel data, names, and attributes. The `Settings` entry transfers radio settings, scan-list names, and the VFO area used by features such as `ScnRng`. This means the source radio's scan-range boundary frequencies are also replicated when you copy `Settings`.
+Each memory section transfers one bank of `128` memory channels, including the related channel data, names, and attributes. The `Settings` entry transfers radio settings, scan-list names, and the VFO area used by features such as `ScnRng` and Fox Hunt / Beacon. This means the source radio's scan-range boundary frequencies and saved Fox Hunt / Beacon preferences are also replicated when you copy `Settings`.
 
 The Air Copy screen now shows a progress gauge:
 
@@ -79,6 +80,14 @@ In BEAM mode:
 `BEAM RX` waits for a BEAM packet from another radio and saves it to the first free memory channel. If memory is full, the status shows `MEM FULL`.
 
 See [Button functions](./Button-functions#beam-action) for the shortcut-level details.
+
+## Fox Hunt / Beacon
+
+`FOX HUNT / BEACON` is an optional programmable action for radio-direction-finding activities. Fox Hunt provides a dedicated receive screen with calibrated `dBm`, S-meter and peak readings, signal trend, selectable attenuation, two gauge styles, and optional audio guidance. Beacon periodically transmits the configured identification message in Morse on the active TX VFO.
+
+Beacon begins transmitting as soon as that sub-mode is selected, so the frequency, power, antenna, transmit permissions, and applicable regulations must be checked first.
+
+See [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon) for setup, controls, transmission safeguards, saved settings, and the full safety notice.
 
 ## RF log
 
@@ -238,6 +247,7 @@ Credits: [Tunas1337 / UV-K5-Modded-Firmwares](https://github.com/Tunas1337/UV-K5
 * [Getting started](./Getting-started)
 * [Radio operation](./Radio-operation)
 * [Scanning](./Scanning)
+* [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon)
 * [Menu](./Menu)
 * [UV Studio](./UV-Studio)
 * [UVTools2 web tool](./UVTools2-web-tool)

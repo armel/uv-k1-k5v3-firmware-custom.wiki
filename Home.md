@@ -9,7 +9,7 @@ The Fusion edition brings together, in a single firmware, all the different edit
 
 If you are new to the firmware, a good reading order is: [Getting started](./Getting-started), [Programming with CHIRP](./Programming-with-CHIRP) if you manage the radio from a computer, [Radio operation](./Radio-operation), [Scanning](./Scanning), [Menu](./Menu), then [Button functions](./Button-functions). If you prefer visual walkthroughs, see [Videos and tutorials](./Videos-and-tutorials).
 
-If you are upgrading from an earlier `v5.x` build, see [Recent changes](./Recent-changes) for the main user-visible changes prepared for `v5.6.0` and the previous `v5.5.0` highlights.
+If you are upgrading from an earlier `v5.x` build, see [Recent changes](./Recent-changes) for the main user-visible changes in recent releases and the current `v5.8.0` development branch.
 
 > [!WARNING]
 > THIS FIRMWARE HAS NO REAL BRAIN. PLEASE USE YOUR OWN.
@@ -27,6 +27,7 @@ If you are upgrading from an earlier `v5.x` build, see [Recent changes](./Recent
 * Want to program the radio from a computer: [Programming with CHIRP](./Programming-with-CHIRP)
 * Want to understand scanning: [Scanning](./Scanning#memory-channels-scanning)
 * Want to understand the status bar: [Radio operation](./Radio-operation#status-bar)
+* Want to find a transmitter or run a Morse beacon: [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon)
 * Want to explore specialized features: [Advanced features](./Advanced-features)
 * Looking for hidden settings: [Menu](./Menu#hidden-menu)
 * Running into a problem: [Troubleshooting](./Troubleshooting)
@@ -51,5 +52,6 @@ Many videos are in French, but subtitles can often be enabled, and some videos m
 * [Menu](./Menu)
 * [Button functions](./Button-functions)
 * [Advanced features](./Advanced-features)
+* [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon)
 * [Spectrum analyzer](./Spectrum-analyzer)
 * [FM broadcast radio receiver](./FM-broadcast-radio-receiver)
