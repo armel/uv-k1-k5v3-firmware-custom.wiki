@@ -90,6 +90,8 @@ Beacon uses the active TX VFO frequency, output power, and transmit configuratio
 
 <img width="640" height="384" alt="screenshot_2026-08-03_21-39-35-885Z" src="https://github.com/user-attachments/assets/000a4e9e-f89b-421d-a011-103d96467efd" />
 
+<img width="640" height="384" alt="screenshot_2026-08-03_23-05-45-877Z" src="https://github.com/user-attachments/assets/52dc9bbb-2fa4-4cf2-bb83-b68f5d817ce6" />
+
 ### Fox identifier
 
 The `FOX` setting selects what is transmitted:
