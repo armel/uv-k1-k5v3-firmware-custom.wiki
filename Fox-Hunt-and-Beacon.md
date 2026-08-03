@@ -84,6 +84,8 @@ The signal-history graph (`1`) also shows the shape of a rotation directly: the 
 
 In Geiger audio mode, the beeps become faster and higher-pitched as the received level rises. In station-audio mode, the received audio is routed to the speaker. Both audio modes remain silent below approximately `-120 dBm` to avoid continuous noise-floor output.
 
+<img width="640" height="384" alt="screenshot_2026-08-03_21-37-47-157Z" src="https://github.com/user-attachments/assets/f3352763-c1d6-4048-85a6-decb94a2aed1" />
+
 ## Beacon mode
 
 Beacon uses the active TX VFO frequency, output power, and transmit configuration. As soon as Beacon mode is entered, the radio keys up and **repeats the chosen identifier for the whole TX window**, then goes silent for the idle interval, and starts again.
