@@ -90,8 +90,6 @@ Beacon uses the active TX VFO frequency, output power, and transmit configuratio
 
 <img width="640" height="384" alt="screenshot_2026-08-03_21-39-35-885Z" src="https://github.com/user-attachments/assets/000a4e9e-f89b-421d-a011-103d96467efd" />
 
-<img width="640" height="384" alt="screenshot_2026-08-03_23-05-45-877Z" src="https://github.com/user-attachments/assets/52dc9bbb-2fa4-4cf2-bb83-b68f5d817ce6" />
-
 ### Fox identifier
 
 The `FOX` setting selects what is transmitted:
@@ -105,6 +103,8 @@ The `FOX` setting selects what is transmitted:
 `<CALLSIGN>` comes from `Message Line 1`, which can be edited with the dedicated Fusion [CHIRP driver](./Programming-with-CHIRP#beacon-identification). Letters are converted to uppercase; letters, digits, and `/` are supported, and unsupported characters are removed. If the line is empty or contains no supported characters, `CALL` falls back to a bare `MOE`.
 
 Use the pure `MOE` … `MO5` and `MO` identifiers for ARDF practice or casual "hide the radio" games (for example on PMR); use `CALL` when you must identify with your callsign on the amateur bands. The default is `CALL`. For a finish-beacon feel, select `MO` and set a short `IDLE` so it repeats almost without a gap — note that this is still a cyclic transmission, not a true continuous carrier.
+
+<img width="640" height="384" alt="screenshot_2026-08-03_23-05-45-877Z" src="https://github.com/user-attachments/assets/52dc9bbb-2fa4-4cf2-bb83-b68f5d817ce6" />
 
 The Morse identification uses a `1000 Hz` tone at approximately `12 WPM` (the slow, beginner-friendly pace typical of ARDF foxes). The FM carrier remains active for the whole window while the tone modulation is keyed on and off for the Morse elements.
 
