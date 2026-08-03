@@ -56,6 +56,8 @@ The signal scale runs from `S0` to `S9+40`. The main gauge can be either:
 
 The trend arrow and signed `dBm` difference compare the current level with the level measured roughly one second earlier. An upward arrow means the signal is increasing (you are getting closer); a downward arrow means it is decreasing.
 
+<img width="640" height="384" alt="screenshot_2026-08-03_21-37-05-657Z" src="https://github.com/user-attachments/assets/8e7c2554-f1ca-4a83-ba03-e579607f953d" />
+
 ### Fox Hunt controls
 
 Every setting has its own key — there are no navigation arrows to remember, and each press cycles to the next value.
@@ -85,6 +87,8 @@ In Geiger audio mode, the beeps become faster and higher-pitched as the received
 ## Beacon mode
 
 Beacon uses the active TX VFO frequency, output power, and transmit configuration. As soon as Beacon mode is entered, the radio keys up and **repeats the chosen identifier for the whole TX window**, then goes silent for the idle interval, and starts again.
+
+<img width="640" height="384" alt="screenshot_2026-08-03_21-39-35-885Z" src="https://github.com/user-attachments/assets/000a4e9e-f89b-421d-a011-103d96467efd" />
 
 ### Fox identifier
 
