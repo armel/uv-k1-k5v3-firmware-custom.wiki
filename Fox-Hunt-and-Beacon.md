@@ -60,13 +60,14 @@ The trend arrow and signed `dBm` difference compare the current level with the l
 
 ### Fox Hunt controls
 
-Every setting has its own key — there are no navigation arrows to remember, and each press cycles to the next value.
+Every setting has its own key — there are no navigation arrows to remember, and each press cycles to the next value, wrapping back to the start at the end. To go the other way, press `F` first: an `F` appears in the status bar (as on the main screens) and the next number key steps that setting **backwards** through its cycle instead. The reverse arm lasts for one key press; any other key cancels it. This is the same `F` + number scheme used in Beacon.
 
 | Control | Action |
 | --- | --- |
 | `1` | Toggle between the S-meter staircase and the signal-history graph |
 | `2` | Cycle audio: silent → Geiger-style beeps → received station audio → silent |
 | `3` | Cycle the receiver attenuation: `0` → `6` → `15` → `27 dB`, then back to `0` |
+| `F` then `2` or `3` | Step audio or attenuation **backwards** through its cycle; an `F` shows in the status bar while armed |
 | `M` | Reset the peak (`PK`), minimum (`MN`) and trend references |
 | Either side button | Switch immediately to Beacon mode |
 | `EXIT` | Leave Fox Hunt / Beacon and return to the normal radio screen |
@@ -125,13 +126,14 @@ During transmission the top line shows the seconds remaining in the current wind
 
 ### Beacon controls
 
-The three settings map to the number keys in the order they appear on screen, and **all three can be changed at any time — during transmission as well as during the silent interval**:
+The three settings map to the number keys in the order they appear on screen, and **all three can be changed at any time — during transmission as well as during the silent interval**. As in Fox Hunt, pressing `F` before a number steps that setting **backwards** through its cycle (the `F` indicator shows in the status bar while armed) — a real time-saver on the long `IDLE` range:
 
 | Control | Action |
 | --- | --- |
 | `1` | Cycle the `TX` window: `5` → `60 s`, then back to `5` |
 | `2` | Cycle the `IDLE` interval: `5` → `240 s`, then back to `5` |
 | `3` | Cycle the `FOX` identifier: `MOE` → `MOI` → `MOS` → `MOH` → `MO5` → `MO` → `CALL` → `MOE` |
+| `F` then a number | Step that setting **backwards** through its cycle (handy for the long `IDLE` range); an `F` shows in the status bar while armed |
 | `M` | Stop the current transmission and begin a fresh silent interval; during the silent phase, restart the `IDLE` countdown |
 | Either side button | Return to Fox Hunt (interrupts the current transmission if necessary) |
 | `EXIT` | Leave Fox Hunt / Beacon (interrupts the current transmission if necessary) |
