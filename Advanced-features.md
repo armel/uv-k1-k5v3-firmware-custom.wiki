@@ -105,6 +105,8 @@ Each logged traffic entry stores:
 
 The log view shows the latest entries first and exposes up to 512 traffic entries. When the `ALL` filter is selected, horizontal separator lines mark radio restarts.
 
+<img width="640" height="384" alt="screenshot_2026-08-04_01-36-59-167Z" src="https://github.com/user-attachments/assets/5e0d22a1-4a48-46ed-bbc1-c90c77418120" />
+
 Controls on the RF log screen:
 
 * `UP` / `DOWN`: scroll through entries
