@@ -32,6 +32,9 @@ The required radio mode depends on the operation:
 * firmware flashing: start the radio in `DFU` / flash mode
 * calibration dump, calibration restore, logo upload, and logo download: start the radio normally
 
+> [!NOTE]
+> To enter `DFU` / flash mode on a UV-K1 or UV-K5 V3, switch the radio off, hold `PTT`, and switch it on while continuing to hold `PTT`. Then release `PTT` and connect or reconnect the USB data cable. No side key is required.
+
 If UVTools2 cannot communicate with the radio, disconnect the cable, restart the radio in the expected mode, reconnect the cable, and select the serial port again.
 
 ## Flash firmware
