@@ -7,16 +7,56 @@ This page summarizes the main user-visible changes in recent `v5.x` builds and o
 
 For the official release archive, see the [GitHub releases page](https://github.com/armel/uv-k1-k5v3-firmware-custom/releases).
 
-## v5.8.0 development highlights
+## v5.9.0 development highlights
+
+These changes are based on commits after the `v5.8.0` tag in `feature_update_v5`.
+
+### Categorized menu browser
+
+Fusion development builds open the menu on a category screen instead of immediately showing the original flat list. The available categories are `Channels`, `Scan`, `Keys`, `Power`, `Display`, `Timers`, `Audio`, `Radio`, and `DTMF`. The hidden-menu startup also adds a `Service` category.
+
+The `All` category keeps the original flat-menu order and global numbering. Entering a menu number directly from the category screen also switches to `All`, so existing numbered-menu shortcuts continue to work. The firmware remembers the last selected category and the last item used in each category for the current session.
+
+See [Menu](./Menu#categorized-menu-browser).
+
+### Side-key action picker
+
+After pressing `F`, hold either side button to open a temporary action picker. Use `UP` / `DOWN` to browse the available compiled shortcut actions and press `M` to run the highlighted action. `EXIT` or `F` cancels the picker; pressing `PTT` closes it and continues with normal transmit handling.
+
+The picker closes automatically after approximately five seconds or when reception starts. Each side button remembers its last picker selection until the radio restarts. A normal short `F` + side-button press keeps its existing Step-up / Step-down behavior.
+
+See [Button functions](./Button-functions#side-key-action-picker).
+
+### Fox Hunt / Beacon improvements
+
+Fox Hunt adds two deeper front-end-gain steps after the original `ATT 0`, `ATT 6`, `ATT 15`, and `ATT 27` settings. They are shown as `BYP` and `BYP+`; these names describe convenient close-range modes, not a literal hardware bypass. `UP` and `DOWN` now change attenuation directly.
+
+After a gain change, the firmware briefly lets the RSSI detector settle and then resets the peak, minimum, trend, and signal-history references. This avoids stale peaks and artificial jumps when moving between gain ranges.
+
+Holding `F` for approximately 0.5 seconds toggles a temporary keypad lock shared by Fox Hunt and Beacon. In Fox Hunt, `UP` and `DOWN` remain available for attenuation while locked. In Beacon, all normal controls are blocked until the same long press unlocks the keypad, including during an active transmission.
+
+Fox Hunt and Beacon now both ignore the normal `SetOff` inactivity timer and remain active until explicitly exited. Their ordinary backlight timeout and battery updates continue to operate.
+
+See [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon).
+
+### Scan and FM broadcast fixes
+
+During memory scan, changing the active scan list temporarily holds scan resumption while the scan-list name is actually displayed. This keeps the hidden progress gauge and the scan position synchronized. Frequency and range scans are not paused because they do not show the name overlay.
+
+An active FM broadcast station scan now ignores an incoming signal detected on the main radio channel, so the FM scan is not interrupted. Normal FM listening still yields to main-channel reception as before.
+
+See [Scanning](./Scanning#changing-the-scan-list-during-scan) and [FM broadcast receiver](./FM-broadcast-radio-receiver#scanning-for-stations-from-fm-vfo).
+
+## v5.8.0 highlights
 
 These changes are based on commits after the `v5.7.0` tag in `feature_update_v5`.
 
 ### Fox Hunt / Beacon
 
-Fusion development builds add a programmable `FOX HUNT / BEACON` action with two complementary modes:
+Fusion builds add a programmable `FOX HUNT / BEACON` action with two complementary modes:
 
 * Fox Hunt provides a calibrated `dBm` display, S-meter and peak readings, a one-second signal trend, selectable attenuation, Geiger-style or received-station audio, and a choice between a staircase gauge and an approximately 18-second signal history.
-* Beacon uses the active TX VFO to transmit `<CALLSIGN> BEACON` in Morse, followed by an adjustable `5` to `60-second` silent interval.
+* Beacon uses the active TX VFO to transmit an ARDF identifier or `<CALLSIGN> MOE` in Morse, with adjustable `5` to `60-second` TX windows and `5` to `240-second` silent intervals.
 
 Beacon takes its callsign from CHIRP `Message Line 1` and begins its first transmission immediately when selected. Before every burst, the firmware checks the applicable TX frequency lock, per-VFO `TXLock`, battery state, and modulation restriction.
 

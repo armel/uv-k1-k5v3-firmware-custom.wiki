@@ -161,6 +161,8 @@ then your radio will automatically enter sleep mode. You will be notified 10 sec
 
 Note that sleep mode will be activated even if you are scanning, as long as no reception occurs.
 
+Fox Hunt and Beacon are deliberate exceptions in `v5.9.0`: while either mode is active, the radio ignores `SetOff` and remains in that mode until you explicitly leave it. The normal backlight timeout still operates. See [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon#transmission-protections).
+
 Once in sleep mode:
 
 * the screen is completely off

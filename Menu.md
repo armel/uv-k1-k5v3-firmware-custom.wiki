@@ -5,19 +5,43 @@
 
 The menu can be accessed with the `M` button _(short press)_.
 
-Once in the main menu, the items are displayed on the left-hand side of the screen. The currently selected item is highlighted, and its current value is shown on the right. The menu item number is shown at the bottom-left corner, ranging from `01` up to the highest number.
+In Fusion `v5.9.0`, the menu opens on a category browser. Select a category with `UP` / `DOWN`, then press `M` to open its item list. The selected item is displayed on the left-hand side of the screen and its current value is shown on the right.
 
-To find a menu item, use the `UP` and `DOWN` arrow buttons, or enter the **_menu item number_** (see the lists below) on the numeric keypad. For instance, to access `SysInf`, enter `52` on the keypad.
+To find a menu item, browse its category or select `All` to use the original flat menu. You can also enter the **global menu item number** from the category screen; for instance, enter `52` to access `SysInf`. Direct number entry switches to `All` and preserves the established `01` to `77` numbering.
 
 Once the desired menu item is highlighted, pressing the `M` button enters that menu item.
 
-Once the menu item is selected, pressing the `UP` and `DOWN` arrow buttons adjusts the setting for that item. To confirm the selection, press the `M` button. To cancel the selection, press the `EXIT` key.
+Once the menu item is selected, pressing the `UP` and `DOWN` arrow buttons adjusts the setting for that item. To confirm the selection, press the `M` button. To cancel the selection, press `EXIT`.
+
+From an item list, short-press `EXIT` to return to the category browser. Short-press `EXIT` again to leave the menu and return to the radio screen.
 
 ![Menu](https://github.com/user-attachments/assets/e12cd5c2-c1ad-441d-819f-b90c047c2f7a)
 
+## Categorized menu browser
+
+The Fusion category screen shows the previous, current, and next category on the left. The right side shows how many items the highlighted category contains.
+
+| Category | Fusion items | Contents |
+| --- | ---: | --- |
+| `Channels` | 20 | frequency step, power, tones, offset, bandwidth, channel and memory settings |
+| `Scan` | 6 | scan list, priority channels, resume mode and scan engine |
+| `Keys` | 10 | programmable shortcuts, keypad lock, PTT mode and call channel |
+| `Power` | 4 | battery saver/display, inactivity timeout and screen saver |
+| `Display` | 11 | channel display, startup screen, backlight and UI settings |
+| `Timers` | 4 | TX timeout, EOT and RX/TX timer settings |
+| `Audio` | 5 | microphone, keypad beep, volume and RX audio profiles |
+| `Radio` | 6 | squelch, STE, roger beep, VOX and RX mode |
+| `DTMF` | 5 | up/down codes, side tone, preload and live decoder |
+| `Service` | 6 | hidden startup menus; only visible after the hidden-menu boot gesture |
+| `All` | 71 normally, 77 with Service | original flat-menu order and global numbering |
+
+The item counter inside a filtered category is local to that category. Use `All`, or enter a number from the category screen, when you want the global numbers listed below.
+
+The firmware remembers the last selected category and the last highlighted item in each category for the current session. These navigation positions are not saved across a restart.
+
 ## Quick tips
 
-* the first 13 items are the main live VFO/channel settings
+* in `All`, the first 13 items are the main live VFO/channel settings
 * `ScList`, `ScPri`, `PriCh1`, `PriCh2`, and `ScnRev` are the key scan-related items
 * `F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, and `M Long` control customizable shortcuts
 * the hidden menu is only available at startup with `PTT` + `SIDE BUTTON 1️⃣`
@@ -205,16 +229,15 @@ The hidden menu is activated by holding `PTT` + `SIDE BUTTON 1️⃣` while turn
     * GMRS FRS MURS
     * DISABLE ALL - disables TX on all frequencies
     * UNLOCK ALL - enables TX on all bands. It has an additional lock; see [how to turn that on](./Advanced-features#tx-on-all-bands).
-1. `350 En` - enables RX on `350 MHz`
-1. `BatCal` - battery voltage calibration. Compare the displayed voltage with a multimeter and adjust it until they match as closely as possible
-1. `BatTyp` - battery type / discharge curve used for the battery percentage calculation. It affects `%`, not the measured voltage itself
-1. `SetNav` - configures the navigation type (UP/DOWN for UV-K5, LEFT/RIGHT for UV-K1)
-1. `Reset` - resets radio configuration settings
+73. `350 En` - enables RX on `350 MHz`
+74. `BatCal` - battery voltage calibration. Compare the displayed voltage with a multimeter and adjust it until they match as closely as possible
+75. `BatTyp` - battery type / discharge curve used for the battery percentage calculation. It affects `%`, not the measured voltage itself
+76. `SetNav` - configures the navigation type (UP/DOWN for UV-K5, LEFT/RIGHT for UV-K1)
+77. `Reset` - resets radio configuration settings
    * VFO - removes only channel settings
    * ALL - resets all (channel and radio settings)
 
-> [!NOTE]
-> In upcoming `v5.6.0` builds, `SetSav` adds one item to the main menu, so the hidden menu starts at `72` instead of `71` as it did in `v5.5.0`.
+On the categorized menu screen, these six entries appear in the `Service` category. They are also appended to `All`, where the complete counter runs through `77/77`.
 
 ## Related pages
 

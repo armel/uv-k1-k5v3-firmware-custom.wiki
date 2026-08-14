@@ -15,6 +15,7 @@ In many cases, the long press duplicates the `F+` action, but some buttons have 
 * `F+` means: press `F #`, then press the target button
 * navigation labels may be `UP` / `DOWN` or `LEFT` / `RIGHT`, depending on the model and `SetNav`
 * the programmable shortcuts are listed in [Custom button functions](#custom-button-functions)
+* in Fusion `v5.9.0`, pressing `F` and then **holding** a side button opens the [side-key action picker](#side-key-action-picker)
 
 ## Front keypad
 
@@ -99,13 +100,32 @@ The keypad lock always disables the front keypad, except that long-pressing `F #
 ### `Side button 1️⃣`
 * short press - user programmable in the menu: `F1Shrt`
 * long press - user programmable in the menu: `F1Long`
-* `F+` - increases the Step value in VFO mode
+* `F` then short press - increases the Step value in VFO mode
+* `F` then hold - opens the side-key action picker in Fusion `v5.9.0`
 
 ### `Side button 2️⃣`
 * short press - user programmable in the menu: `F2Shrt`
 * long press - user programmable in the menu: `F2Long`
 * this button can also be used to send the `1750 Hz` tone by holding it together with the `PTT` button
-* `F+` - decreases the Step value in VFO mode
+* `F` then short press - decreases the Step value in VFO mode
+* `F` then hold - opens the side-key action picker in Fusion `v5.9.0`
+
+### Side-key action picker
+
+The action picker runs an available shortcut without changing the functions saved in `F1Shrt`, `F1Long`, `F2Shrt`, or `F2Long`.
+
+From the normal radio screen:
+
+1. Short-press `F` so the `F` indicator appears.
+1. Hold side button 1️⃣ or side button 2️⃣ until the picker opens.
+1. Use `UP` / `DOWN` to highlight an action.
+1. Press `M` to run it immediately.
+
+The screen shows the previous, selected, and next action. `EXIT` or `F` cancels without running anything. Pressing `PTT` closes the picker and continues with normal PTT handling, so it does not block an urgent transmission.
+
+The picker also closes automatically after approximately five seconds, when reception begins, if the keypad becomes locked, or when another screen takes over. Each side button remembers its last highlighted picker action for the current session; the selections reset when the radio restarts.
+
+The picker lists the same compiled actions documented below, except `NONE`. Normal action restrictions still apply: an action that is unavailable in the current radio state is refused with the usual error beep.
 
 ## External microphone
 ### `PTT`
@@ -170,14 +190,16 @@ Assign `FOX HUNT / BEACON` to one of the customizable shortcuts (`F1Shrt`, `F1Lo
 
 In Fox Hunt mode:
 
-* `UP` / `DOWN` changes the receiver attenuation
-* `1` cycles between silent, Geiger-style beep, and received-station audio
-* `2` toggles between the S-meter staircase and recent signal-history graph
-* `M` resets the peak and signal-trend reference
+* `1` toggles between the S-meter staircase and recent signal-history graph
+* `2` cycles between silent, Geiger-style beep, and received-station audio
+* `3` cycles through `ATT 0`, `ATT 6`, `ATT 15`, `ATT 27`, `BYP`, and `BYP+`
+* `UP` / `DOWN` changes the receiver attenuation directly
+* `M` resets the peak, minimum, and signal-trend references
+* holding `F` for approximately 0.5 seconds locks or unlocks the Fox Hunt / Beacon controls; attenuation arrows remain available while Fox Hunt is locked
 * either side button switches to Beacon
 * `EXIT` leaves the feature
 
-In Beacon mode, `UP` / `DOWN` changes the silent interval between Morse identifications. Either side button returns to Fox Hunt, while `EXIT` leaves the feature. Switching to Beacon starts the first transmission immediately.
+In Beacon mode, keys `1`, `2`, and `3` adjust the TX window, silent interval, and fox identifier. Either side button returns to Fox Hunt, while `EXIT` leaves the feature. Switching to Beacon starts the first transmission immediately. The same long `F` gesture locks or unlocks all Beacon controls, including during an active transmission.
 
 See [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon) for the screen readings, Beacon identification, transmit protections, saved settings, and safety information.
 

@@ -123,6 +123,10 @@ The active scan list can be changed without stopping the scan.
 
 If the requested list is empty, the radio beeps and jumps to the next valid, non-empty list.
 
+When a memory scan switches lists, the list name temporarily replaces the progress gauge. In `v5.9.0`, scan resumption is held while that name is actually visible, so the hidden gauge and the current scan position cannot drift apart and then jump forward when the gauge returns.
+
+This short hold applies only to memory scan. Frequency scan and `ScnRng` may still arm the same overlay countdown through their controls, but they do not display a scan-list name and therefore continue without an unexplained pause.
+
 ### Changing Scan Direction
 
 While scanning, press a navigation key:

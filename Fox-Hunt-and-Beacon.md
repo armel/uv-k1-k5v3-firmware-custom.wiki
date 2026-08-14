@@ -8,7 +8,7 @@
 * **Fox Hunt** is a receive-only signal-strength aid used to home in on a hidden transmitter.
 * **Beacon** turns the radio *into* the hidden transmitter and repeats a Morse identifier on a timed cycle.
 
-The feature opens in Fox Hunt mode. Press either side button while the feature is open to switch between Fox Hunt and Beacon.
+The feature opens in Fox Hunt mode. Press either side button while the controls are unlocked to switch between Fox Hunt and Beacon.
 
 > [!WARNING]
 > Beacon starts transmitting immediately when it is selected. Before entering Beacon mode, verify the active TX frequency, power, antenna, `F Lock`, `TXLock`, identification requirements, and the regulations applicable in your country. Do not leave an unattended beacon transmitting where autonomous or periodic transmissions are prohibited.
@@ -60,15 +60,19 @@ The trend arrow and signed `dBm` difference compare the current level with the l
 
 ### Fox Hunt controls
 
-Every setting has its own key — there are no navigation arrows to remember, and each press cycles to the next value, wrapping back to the start at the end. To go the other way, press `F` first: an `F` appears in the status bar (as on the main screens) and the next number key steps that setting **backwards** through its cycle instead. The reverse arm lasts for one key press; any other key cancels it. This is the same `F` + number scheme used in Beacon.
+Every setting has its own number key, and each press cycles to the next value, wrapping back to the start at the end. To go the other way, short-press `F` first: an `F` appears in the status bar and the next number key steps that setting **backwards** through its cycle instead. The reverse arm lasts for one key press; any other key cancels it. This is the same `F` + number scheme used in Beacon.
+
+`UP` and `DOWN` provide direct attenuation control without first selecting setting `3`.
 
 | Control | Action |
 | --- | --- |
 | `1` | Toggle between the S-meter staircase and the signal-history graph |
 | `2` | Cycle audio: silent → Geiger-style beeps → received station audio → silent |
-| `3` | Cycle the receiver attenuation: `0` → `6` → `15` → `27 dB`, then back to `0` |
+| `3` | Cycle receiver gain: `ATT 0` → `ATT 6` → `ATT 15` → `ATT 27` → `BYP` → `BYP+` → `ATT 0` |
+| `UP` / `DOWN` | Increase or decrease attenuation by one step; these remain available while locked |
 | `F` then `2` or `3` | Step audio or attenuation **backwards** through its cycle; an `F` shows in the status bar while armed |
 | `M` | Reset the peak (`PK`), minimum (`MN`) and trend references |
+| Hold `F` for approximately 0.5 seconds | Lock or unlock the Fox Hunt / Beacon controls |
 | Either side button | Switch immediately to Beacon mode |
 | `EXIT` | Leave Fox Hunt / Beacon and return to the normal radio screen |
 
@@ -76,7 +80,7 @@ Every setting has its own key — there are no navigation arrows to remember, an
 
 Direction finding with a handheld relies on watching *how the level changes*, not its absolute value:
 
-* **Attenuation** is the key tool as you close in. When a nearby transmitter drives the meter to full scale you lose the ability to tell "closer" from "farther"; add attenuation (`3`) to bring the reading back into the middle of the scale so small changes stay visible. Four levels are available: `0`, `6`, `15`, and `27 dB`.
+* **Attenuation** is the key tool as you close in. When a nearby transmitter drives the meter to full scale you lose the ability to tell "closer" from "farther"; add attenuation with `3` or `UP` to bring the reading back into the middle of the scale so small changes stay visible. The normal steps are `ATT 0`, `ATT 6`, `ATT 15`, and `ATT 27`, followed by the deeper `BYP` and `BYP+` front-end-gain settings.
 * **Body scan** is how you get a bearing without a directional antenna. Hold the radio against your chest and turn slowly through a full circle: your body shields the antenna when it faces the transmitter, producing a clear **minimum (null)** in one direction. Reset with `M`, sweep once, and read the bearing where the level dips.
 * **Peak (`PK`) and minimum (`MN`) hold** keep the strongest and weakest levels seen since the last reset. They bracket a rotation — the deeper `MN` sits below `PK`, the sharper and more reliable the null. Reset both with `M` before each sweep.
 * **Trend** shows whether the signal is rising or falling over the last second — useful while walking a bearing.
@@ -84,6 +88,25 @@ Direction finding with a handheld relies on watching *how the level changes*, no
 The signal-history graph (`1`) also shows the shape of a rotation directly: the valleys in the scrolling trace are your nulls.
 
 In Geiger audio mode, the beeps become faster and higher-pitched as the received level rises. In station-audio mode, the received audio is routed to the speaker. Both audio modes remain silent below approximately `-120 dBm` to avoid continuous noise-floor output.
+
+### About BYP and BYP+
+
+`BYP` and `BYP+` are convenient labels for close-range gain settings; they do **not** activate a hardware LNA-bypass switch. Both keep the final PGA gain low and reduce gain earlier in the BK4829 receiver chain. `BYP+` applies the deepest reduction.
+
+The displayed `dBm` value is not compensated for the selected gain setting, so it intentionally drops when changing to a deeper step. Use readings comparatively while staying on the same step rather than comparing absolute values across two different steps.
+
+After every gain change, the firmware waits briefly for the RSSI detector to settle, then resets the peak, minimum, trend, and signal-history references to the new level. This prevents an old high-gain peak or an artificial graph cliff from carrying into the new range.
+
+### Fox Hunt / Beacon keypad lock
+
+Hold `F` for approximately 0.5 seconds to toggle the local keypad lock. A padlock appears in the status line. This lock is shared when switching between Fox Hunt and Beacon, but it is separate from the radio's normal `SetLck` keypad setting.
+
+While Fox Hunt is locked, every control is ignored except:
+
+* `UP` and `DOWN`, which remain available to adjust attenuation during the final approach
+* another long press of `F`, which unlocks the controls
+
+While Beacon is locked, all ordinary controls are ignored, including during an active transmission. Hold `F` again to unlock. The lock is temporary and is always cleared when Fox Hunt / Beacon is opened again; it is not saved with the other settings.
 
 <img width="640" height="384" alt="screenshot_2026-08-03_21-37-47-157Z" src="https://github.com/user-attachments/assets/f3352763-c1d6-4048-85a6-decb94a2aed1" />
 
@@ -134,6 +157,7 @@ The three settings map to the number keys in the order they appear on screen, an
 | `2` | Cycle the `IDLE` interval: `5` → `240 s`, then back to `5` |
 | `3` | Cycle the `FOX` identifier: `MOE` → `MOI` → `MOS` → `MOH` → `MO5` → `MO` → `CALL` → `MOE` |
 | `F` then a number | Step that setting **backwards** through its cycle (handy for the long `IDLE` range); an `F` shows in the status bar while armed |
+| Hold `F` for approximately 0.5 seconds | Lock or unlock all Beacon controls, including during TX |
 | `M` | Stop the current transmission and begin a fresh silent interval; during the silent phase, restart the `IDLE` countdown |
 | Either side button | Return to Fox Hunt (interrupts the current transmission if necessary) |
 | `EXIT` | Leave Fox Hunt / Beacon (interrupts the current transmission if necessary) |
@@ -152,7 +176,7 @@ Before every Beacon burst, the firmware checks the normal transmit restrictions 
 
 If transmission is refused, Beacon displays the corresponding radio status, such as `TX DISABLE`, `BAT LOW`, or `VOLTAGE HIGH`, then returns to Fox Hunt mode.
 
-Beacon continues running through normal inactivity periods, so `SetOff` does not put the radio to sleep while it is acting as a beacon. Battery level is refreshed during silent intervals and the transmit checks are repeated before every burst.
+Fox Hunt and Beacon both continue running through normal inactivity periods, so `SetOff` does not put the radio to sleep or return it to the main VFO while either mode is active. The normal backlight timeout still operates. Battery level is refreshed during idle operation and the transmit checks are repeated before every Beacon burst.
 
 ## Saved settings and Air Copy
 
@@ -166,6 +190,8 @@ The following Fox Hunt / Beacon settings are stored in external flash:
 * Beacon `IDLE` interval
 
 Changes are saved automatically and restored the next time the feature is opened. They are also included in an Air Copy `Settings` transfer. A full factory reset clears them.
+
+The temporary Fox Hunt / Beacon keypad lock is not stored or copied.
 
 ## Related pages
 

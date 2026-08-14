@@ -188,6 +188,8 @@ Check these menus:
 
 If `SetOff` is not `OFF`, the radio can enter sleep mode after inactivity even while scanning, as long as no reception occurs.
 
+In `v5.9.0`, Fox Hunt and Beacon intentionally ignore `SetOff`. If the radio remains awake in either of those modes, leave Fox Hunt / Beacon with `EXIT` before diagnosing the inactivity timer.
+
 See also: [Radio operation](./Radio-operation#about-the-setoff-menu).
 
 ## Navigation seems to move in the wrong direction
@@ -213,6 +215,7 @@ Check these possibilities:
 1. `SetLck` may also lock the programmable side-button / `M Long` actions, the `PTT`, or both
 1. RescueOps mode disables most long presses and `F` key combinations
 1. some actions differ between `F+` and long press
+1. in Fusion `v5.9.0`, `F` followed by a short side-button press still adjusts Step, while `F` followed by holding that side button opens the action picker
 
 See also: [Button functions](./Button-functions) and [Advanced features](./Advanced-features#rescueops).
 

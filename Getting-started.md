@@ -12,13 +12,13 @@ If you only want to program a frequency, test the radio, and save it:
 1. Select the active VFO with `F` + `2 A/B`.
 1. Switch that VFO to `frequency mode` with `F` + `3 VFO/MR`.
 1. Enter a frequency with the keypad.
-1. Open the menu with `M` and adjust the basic items you need (`Step`, `Power`, tones, offset, bandwidth, `Mode`, `TXLock`).
+1. Open the menu with `M`, choose `Channels` (or `All`), and adjust the basic items you need (`Step`, `Power`, tones, offset, bandwidth, `Mode`, `TXLock`).
 1. Save the setup with `ChSave` if you want to keep it as a memory channel.
 1. Switch back to `channel mode` with `F` + `3 VFO/MR` when you want to browse saved channels.
 
 If you need to view or control the radio from a browser, inspect RF activity, flash firmware, back up calibration, or upload a custom boot logo, use [UV Studio](./UV-Studio). It combines K5Viewer and UVTools2 in one interface. If you prefer programming memories from a computer, use the `CHIRP` driver provided with each firmware release. See [Programming with CHIRP](./Programming-with-CHIRP) for the dedicated `Fusion` workflow.
 
-If you already know the firmware and only want the main changes prepared for `v5.6.0`, see [Recent changes](./Recent-changes).
+If you already know the firmware and only want the main changes prepared for `v5.9.0`, see [Recent changes](./Recent-changes).
 
 > [!WARNING]
 > Do not use Quansheng CPS. It overwrites custom settings.
@@ -86,6 +86,7 @@ These terms appear throughout the wiki:
 * `VFO mode`: you type frequencies directly and adjust live settings before saving them
 * `Channel mode` / `memory mode`: you browse saved memory channels
 * `Main VFO`: the active upper or lower line, marked by `►`
+* `Menu category`: the first menu level in Fusion `v5.9.0`; `All` restores the original flat order and global numbering
 * `F Lock`: the main TX band plan
 * `TXLock`: an extra per-channel TX permission when a frequency is outside the selected `F Lock` plan
 * `Scan list`: one of the `24` memory-scan groups, or `ALL`
