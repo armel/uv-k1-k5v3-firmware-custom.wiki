@@ -55,7 +55,9 @@ In many cases, the long press duplicates the `F+` action, but some buttons have 
 * `F+` - toggles power levels for current channel
 * long press - same
 ### `7 VOX`
-* `F+` - turns on breakout game
+* `F+`
+  * in the `Labs` edition - opens the [overlay-app launcher](./Overlay-apps)
+  * in builds with the resident game and no overlay-app loader - starts Breakout
 * long press - turns VOX mode on/off when VOX is enabled
 ### `8 R`
 * `F+` - enables manual backlight management and switches the backlight on or off
@@ -234,4 +236,5 @@ The radio keeps up to 512 traffic entries visible in the log view. Session separ
 * [Scanning](./Scanning)
 * [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon)
 * [Advanced features](./Advanced-features)
+* [Overlay apps](./Overlay-apps)
 * [Troubleshooting](./Troubleshooting)

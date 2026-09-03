@@ -18,7 +18,7 @@ If you only want to program a frequency, test the radio, and save it:
 
 If you need to view or control the radio from a browser, inspect RF activity, flash firmware, back up calibration, or upload a custom boot logo, use [UV Studio](./UV-Studio). It combines K5Viewer and UVTools2 in one interface. If you prefer programming memories from a computer, use the `CHIRP` driver provided with each firmware release. See [Programming with CHIRP](./Programming-with-CHIRP) for the dedicated `Fusion` workflow.
 
-If you already know the firmware and only want the main changes prepared for `v5.9.0`, see [Recent changes](./Recent-changes).
+If you already know the firmware and want the `v5.9.0` highlights or a preview of `v6.0.0`, see [Recent changes](./Recent-changes).
 
 > [!WARNING]
 > Do not use Quansheng CPS. It overwrites custom settings.
@@ -93,13 +93,19 @@ These terms appear throughout the wiki:
 * `ScnRng`: scans only between the frequencies currently loaded into the two VFOs
 * `SetOff`: inactivity timeout before deep sleep
 * `POnMsg`: startup display mode, including the optional custom boot logo
+* `Multiboot`: keeps `Main` plus four additional v6-compatible firmware images in external Flash
+* `Config bank`: the isolated channels/settings profile paired with a Multiboot slot by default
+* `SetCfg`: changes the config bank without changing the running firmware slot
+* `Overlay app`: a small Labs-only `.app` program loaded from external Flash into RAM when launched
 * `MO`, `DW`, `DWR`, `XB`: `RxMode` abbreviations shown in the status bar
 
 ## Where to go next
 
 * [Radio operation](./Radio-operation) for VFO/channel usage, status bar, `F Lock`, `TXLock`, and sleep behavior
 * [Recent changes](./Recent-changes) for the main user-visible changes in recent releases and the current development branch
-* [UV Studio](./UV-Studio) for live viewing, RF activity, firmware flashing, calibration backup/restore, and custom boot logos
+* [UV Studio](./UV-Studio) for live viewing, RF activity, firmware flashing, Multiboot slots, Labs apps, calibration backup/restore, and custom boot logos
+* [Multiboot and Multiconfig](./Multiboot-and-Multiconfig) for firmware slots, the startup selector, configuration banks, and `SetCfg`
+* [Overlay apps](./Overlay-apps) for installing and launching experimental Labs apps
 * [Programming with CHIRP](./Programming-with-CHIRP) for computer programming with the dedicated driver included in each release
 * [Scanning](./Scanning) for frequency scan, memory scan, `ScnRng`, and DCS / CTCSS scanning
 * [Menu](./Menu) for every menu item and the hidden menu

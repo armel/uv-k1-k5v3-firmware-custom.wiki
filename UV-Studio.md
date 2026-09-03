@@ -36,6 +36,9 @@ UV Studio provides:
 * live RF activity and session analytics when supported by the firmware
 * RF-log history export to CSV
 * firmware flashing from the official Fusion catalog, a URL, or a local `.bin` file
+* installation and verification of Multiboot firmware slots
+* reset of the independent configuration banks associated with user slots
+* installation and removal of experimental Labs overlay apps
 * calibration backup and restore
 * custom boot-logo upload and download
 * light and dark themes
@@ -47,7 +50,7 @@ UV Studio coordinates access to the serial port, so a Viewer connection and a ma
 
 The required radio mode depends on the operation:
 
-* `Live Viewer`, live `RF Log`, calibration backup/restore, RF-log export, and logo upload/download: start the radio normally
+* `Live Viewer`, live `RF Log`, `Firmware Slots`, `Apps (Labs)`, calibration backup/restore, RF-log export, and logo upload/download: start the radio normally
 * firmware flashing: start the radio in `DFU` / flash mode
 
 > [!NOTE]
@@ -104,6 +107,38 @@ To flash firmware:
 1. Click `Flash firmware`.
 1. Wait until programming is complete before disconnecting the cable.
 
+## Firmware Slots (Multiboot)
+
+Starting with `v6.0.0`, Multiboot-enabled F4HWN editions expose four user firmware slots in external Flash. The normally flashed and currently adopted firmware is also protected by the radio as `Main`, but that slot is intentionally hidden and write-protected in UV Studio.
+
+To install another firmware:
+
+1. Start the radio normally with a Multiboot-capable firmware.
+1. Select `Firmware Slots` and choose the radio's serial port.
+1. Wait for slots `1` to `4` to be read.
+1. Select a compatible stable `v6.x` F4HWN image from the catalog, or choose a compatible local `.bin` file.
+1. Choose a target slot and, if desired, edit its display name.
+1. Select `Write to slot`, confirm, and wait for the full erase, write, and CRC verification to complete.
+
+`Erase FW` removes only the external firmware image in that slot. `Reset config` removes only the slot's associated channels/settings bank, which will return to defaults the next time it is used. These two operations are intentionally independent.
+
+> [!IMPORTANT]
+> Do not put `v5.x`, stock, or other firmware without Multiboot support in a slot. It may start, but it cannot reopen the startup selector. See [Multiboot and Multiconfig](./Multiboot-and-Multiconfig) for slot selection, `Main`, `SetCfg`, recovery, and configuration-bank behavior.
+
+## Overlay apps (Labs)
+
+The `Apps (Labs)` view manages experimental `.app` files stored in external Flash. It is available only when the radio is running the `Labs` edition with overlay-app support.
+
+1. Start the Labs radio normally and select `Apps (Labs)`.
+1. Wait for the app-slot table to refresh.
+1. Choose a compatible `.app` file and target slot.
+1. Select `Install app` and wait for verification.
+1. On the radio, press `F + 7` and press `M` on the app to launch it.
+
+UV Studio shows the app name, version, size, and validation status. `Delete` erases only that app slot. The radio currently exposes the first eight of the sixteen physical app slots in its `F + 7` launcher, so install launchable apps in slots `1` to `8`.
+
+See [Overlay apps](./Overlay-apps) for compatibility messages, shortcuts, the app list, and developer build instructions.
+
 ## Dump and restore calibration
 
 Calibration data is specific to each radio. Make a backup before experimenting with firmware images or low-level settings, and store it somewhere safe.
@@ -155,6 +190,8 @@ These standalone tools remain available for existing workflows. See [Advanced fe
 * [Getting started](./Getting-started)
 * [Recent changes](./Recent-changes)
 * [Programming with CHIRP](./Programming-with-CHIRP)
+* [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
+* [Overlay apps](./Overlay-apps)
 * [Menu](./Menu)
 * [Advanced features](./Advanced-features)
 * [Troubleshooting](./Troubleshooting)

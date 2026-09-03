@@ -3,13 +3,53 @@
 
 # Recent changes
 
-This page summarizes the main user-visible changes in recent `v5.x` builds and on the `feature_update_v5` branch, and points to the detailed wiki pages for each feature.
+This page summarizes the main user-visible changes in recent releases and the future `v6.0.0`, and points to the detailed wiki pages for each feature.
 
 For the official release archive, see the [GitHub releases page](https://github.com/armel/uv-k1-k5v3-firmware-custom/releases).
 
-## v5.9.0 development highlights
+## v6.0.0 development highlights
 
-These changes are based on commits after the `v5.8.0` tag in `feature_update_v5`.
+`v6.0.0` is still under development. Its new storage and app features require matching firmware and UV Studio support, so details may continue to evolve before release.
+
+### Multiboot
+
+Compatible editions can store four additional F4HWN firmware images in external Flash. Hold `M` (`MENU`) by itself while switching on the radio to open the startup selector, validate the stored images, and restore `Main` or slot `1` to `4`.
+
+The firmware automatically protects the normally flashed image as `Main`, verifies the complete CRC of a slot before erasing internal Flash, and records its active state redundantly. UV Studio's `Firmware Slots` view installs, verifies, names, and erases the four user slots while the radio is in normal mode.
+
+Only Multiboot-capable `v6.0.0` or newer F4HWN images should be installed in these slots. See [Multiboot and Multiconfig](./Multiboot-and-Multiconfig).
+
+### Multiconfig and SetCfg
+
+Each firmware slot selects a separate configuration bank by default. Memory channels, channel names, VFOs, scan lists, and radio settings therefore remain isolated when switching editions. Calibration, the boot logo, firmware/app slots, Multiboot state, and RF log remain shared.
+
+The new `SetCfg` menu can deliberately pair the running firmware with another bank. `SysInf` shows independent `SLOT` and `CFG` badges, and UV Studio can reset a user slot's configuration without erasing its firmware.
+
+See [Multiboot and Multiconfig](./Multiboot-and-Multiconfig#multiconfig-one-configuration-bank-per-slot) and [Menu](./Menu).
+
+### Reliable Air Copy with ACK/RESEND
+
+Air Copy now waits for an acknowledgement after every block. The receiver verifies the packet before writing it and can request a resend; the sender retries lost, damaged, or unacknowledged blocks up to three times. Duplicate blocks are acknowledged safely, so a lost ACK no longer desynchronizes the transfer.
+
+A new `All (Mem+Set)` choice transfers all eight 128-channel banks and Settings in one continuous run. The screen reports `TX`/`RX` progress plus retry or error counts.
+
+See [Advanced features](./Advanced-features#air-copy).
+
+### Overlay apps in Labs
+
+The experimental `Labs` edition can install small `.app` programs in external Flash and execute them from a checked `4 KiB` RAM overlay. UV Studio's `Apps (Labs)` view installs, verifies, lists, and removes apps; `F + 7` opens the on-radio launcher.
+
+The loader validates the app format, ABI/API compatibility, required capabilities, RAM address, size, and code CRC before execution. Current app sources include radio tools such as Broadcast FM, FoxHunt, Beacon, Beam, and Triple VFO, plus Breakout, Tetris, Cube3D, and Plasma.
+
+See [Overlay apps](./Overlay-apps).
+
+### Editions and build presets
+
+The release family now centers on `Fusion`, with specialized `FieldOps`, `Transfer`, `Labs`, and `Max` editions. `Transfer` enables Air Copy and resident Beam; `FieldOps` keeps Fox Hunt and Beacon resident; `Labs` carries the overlay-app experiment; and `Max` combines the broadest resident feature set where memory permits.
+
+## v5.9.0 highlights
+
+These changes were developed after `v5.8.0` and released in `v5.9.0`.
 
 ### Categorized menu browser
 
@@ -273,6 +313,8 @@ See [Menu](./Menu), [Scanning](./Scanning), [Radio operation](./Radio-operation)
 
 * [Getting started](./Getting-started)
 * [UV Studio](./UV-Studio)
+* [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
+* [Overlay apps](./Overlay-apps)
 * [UVTools2 web tool](./UVTools2-web-tool)
 * [Scanning](./Scanning)
 * [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon)

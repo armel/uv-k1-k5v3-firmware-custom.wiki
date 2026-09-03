@@ -9,7 +9,7 @@ The Fusion edition brings together, in a single firmware, all the different edit
 
 If you are new to the firmware, a good reading order is: [Getting started](./Getting-started), [Programming with CHIRP](./Programming-with-CHIRP) if you manage the radio from a computer, [Radio operation](./Radio-operation), [Scanning](./Scanning), [Menu](./Menu), then [Button functions](./Button-functions). If you prefer visual walkthroughs, see [Videos and tutorials](./Videos-and-tutorials).
 
-If you are upgrading from an earlier `v5.x` build, see [Recent changes](./Recent-changes) for the main user-visible changes in recent releases and the current `v5.9.0` development branch.
+If you are upgrading from an earlier build, see [Recent changes](./Recent-changes) for the released `v5.9.0` highlights and a preview of the future `v6.0.0`.
 
 > [!WARNING]
 > THIS FIRMWARE HAS NO REAL BRAIN. PLEASE USE YOUR OWN.
@@ -28,6 +28,8 @@ If you are upgrading from an earlier `v5.x` build, see [Recent changes](./Recent
 * Want to understand scanning: [Scanning](./Scanning#memory-channels-scanning)
 * Want to understand the status bar: [Radio operation](./Radio-operation#status-bar)
 * Want to find a transmitter or run a Morse beacon: [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon)
+* Want to keep several firmware editions and separate configurations on one radio: [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
+* Want to install experimental Labs apps: [Overlay apps](./Overlay-apps)
 * Want to explore specialized features: [Advanced features](./Advanced-features)
 * Looking for hidden settings: [Menu](./Menu#hidden-menu)
 * Running into a problem: [Troubleshooting](./Troubleshooting)
@@ -53,5 +55,7 @@ Many videos are in French, but subtitles can often be enabled, and some videos m
 * [Button functions](./Button-functions)
 * [Advanced features](./Advanced-features)
 * [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon)
+* [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
+* [Overlay apps](./Overlay-apps)
 * [Spectrum analyzer](./Spectrum-analyzer)
 * [FM broadcast radio receiver](./FM-broadcast-radio-receiver)

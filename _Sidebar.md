@@ -18,6 +18,8 @@
 * [FM broadcast radio receiver](./FM-broadcast-radio-receiver)
 * [Spectrum analyzer](./Spectrum-analyzer)
 * [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon)
+* [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
+* [Overlay apps](./Overlay-apps)
 
 ## Reference
 

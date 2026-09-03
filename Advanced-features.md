@@ -3,13 +3,14 @@
 
 # Advanced features
 
-This page covers specialized or optional features that are not needed for basic radio operation: Air Copy, BEAM, Fox Hunt / Beacon, RF log, RescueOps, UV Studio, the standalone K5Viewer and UVTools2 tools, Resume Mode, the built-in game, and the research-oriented TX unlock procedure.
+This page covers specialized or optional features that are not needed for basic radio operation: Air Copy, BEAM, Fox Hunt / Beacon, RF log, RescueOps, UV Studio, the standalone K5Viewer and UVTools2 tools, Resume Mode, the built-in game, and the research-oriented TX unlock procedure. Multiboot and overlay apps now have their own detailed pages.
 
 For day-to-day radio usage, see [Radio operation](./Radio-operation). For scan-related features, see [Scanning](./Scanning).
 
 ## On this page
 
 * [Air Copy](#air-copy)
+* [Multiboot, Multiconfig, and overlay apps](#multiboot-multiconfig-and-overlay-apps)
 * [BEAM transfer mode](#beam-transfer-mode)
 * [Fox Hunt / Beacon](#fox-hunt--beacon)
 * [RF log](#rf-log)
@@ -27,8 +28,6 @@ Air Copy is activated by holding `PTT` + `SIDE BUTTON 2️⃣` while turning on 
 
 This feature allows you to copy part of the radio memory, or the radio settings, from one radio (source) to another (target) using FSK modulation. By default, transmission takes place on the LPD band (`434.000 MHz`) at very low power (a few milliwatts).
 
-Air Copy no longer transfers the whole memory in one pass. You must first choose what you want to transfer.
-
 Use `UP` / `DOWN` to select one section:
 
 * `MEM 001 - 128`
@@ -40,6 +39,7 @@ Use `UP` / `DOWN` to select one section:
 * `MEM 769 - 896`
 * `MEM 897 - 1024`
 * `Settings`
+* `All (Mem+Set)`
 
 Then:
 
@@ -51,17 +51,41 @@ The receiving radio must be placed in reception before the sending radio starts 
 
 Each memory section transfers one bank of `128` memory channels, including the related channel data, names, and attributes. The `Settings` entry transfers radio settings, scan-list names, and the VFO area used by features such as `ScnRng` and Fox Hunt / Beacon. This means the source radio's scan-range boundary frequencies and saved Fox Hunt / Beacon preferences are also replicated when you copy `Settings`.
 
-The Air Copy screen now shows a progress gauge:
+`All (Mem+Set)` copies all eight memory banks and `Settings` in one continuous transfer. During this mode, the title changes to show the memory bank or settings section currently being copied.
 
-* `SND` while sending
-* `RCV` while receiving
-* `E` for the number of receive errors
+### Reliable transfers in v6.0.0
+
+Air Copy in `v6.0.0` uses an acknowledged block protocol:
+
+* the source sends one `64-byte` data block and waits for an `ACK` before advancing
+* the target checks the packet framing, offset, and CRC before writing it
+* the target requests `RESEND` after a damaged or unexpected block
+* the source automatically retries an unacknowledged or explicitly rejected block up to three times
+* duplicate packets are acknowledged again without being written twice, which also recovers from a lost ACK
+
+This makes isolated RF errors recoverable during the same transfer instead of forcing an immediate restart of the complete section. Both radios should use `v6.0.0` or another compatible ACK/RESEND Air Copy build.
+
+Because the receiving radio now transmits ACK/RESEND control packets, both radios transmit briefly on the selected Air Copy frequency. Make sure that frequency and its use are permitted in your location.
+
+The Air Copy screen shows a progress gauge and detailed status:
+
+* `TX` and `RT` while sending: transfer percentage and retry count
+* `RX` and `ER` while receiving: transfer percentage and receive-error count
+* `AIR COPY OK` when every selected block has been acknowledged
+* `AIR COPY FAIL` if the retry or receive timeout is exhausted
 
 For a memory bank, the transfer is done in `68` Air Copy blocks of `64` bytes. For `Settings`, it now uses `12` blocks because the VFO area is included.
 
-If a few blocks are lost, it is often enough to repeat the transfer for that same section.
+If the transfer still fails after automatic recovery, leave both radios on the same selection, start the target again with `EXIT`, and repeat from the source with `M`. Reducing the distance or moving away from interference may help.
 
 ![Air Copy](https://github.com/user-attachments/assets/93307d28-c2e2-4fe3-8bae-fad7f6e817ad)
+
+## Multiboot, Multiconfig, and overlay apps
+
+`v6.0.0` adds two larger platforms documented separately:
+
+* [Multiboot and Multiconfig](./Multiboot-and-Multiconfig) explains `Main` plus four firmware slots, the startup selector, independent configuration banks, `SetCfg`, and UV Studio slot management.
+* [Overlay apps](./Overlay-apps) explains the experimental Labs-only `.app` platform, installation through UV Studio, the `F + 7` launcher, compatibility checks, and app development.
 
 ## BEAM transfer mode
 
@@ -160,7 +184,8 @@ Once in RescueOps mode, each normal startup keeps the transceiver in this mode. 
 
 This firmware includes a small breakout game.
 
-* To start the game, press `F+7`
+* In builds without overlay apps, press `F+7` to start the resident game.
+* In the `Labs` edition, `F+7` opens the [overlay-app launcher](./Overlay-apps); install and select `Breakout` or another game there.
 * To exit, press `EXIT`
 * You can pause the game with `M`
 * Move the paddle using `4` or `UP` to go left, and `0` or `DOWN` to go right
@@ -252,6 +277,8 @@ Credits: [Tunas1337 / UV-K5-Modded-Firmwares](https://github.com/Tunas1337/UV-K5
 * [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon)
 * [Menu](./Menu)
 * [UV Studio](./UV-Studio)
+* [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
+* [Overlay apps](./Overlay-apps)
 * [UVTools2 web tool](./UVTools2-web-tool)
 * [Button functions](./Button-functions)
 * [Troubleshooting](./Troubleshooting)

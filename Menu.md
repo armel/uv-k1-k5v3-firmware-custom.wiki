@@ -7,7 +7,7 @@ The menu can be accessed with the `M` button _(short press)_.
 
 In Fusion `v5.9.0`, the menu opens on a category browser. Select a category with `UP` / `DOWN`, then press `M` to open its item list. The selected item is displayed on the left-hand side of the screen and its current value is shown on the right.
 
-To find a menu item, browse its category or select `All` to use the original flat menu. You can also enter the **global menu item number** from the category screen; for instance, enter `52` to access `SysInf`. Direct number entry switches to `All` and preserves the established `01` to `77` numbering.
+To find a menu item, browse its category or select `All` to use the original flat menu. You can also enter the **global menu item number** from the category screen; for instance, enter `52` to access `SysInf`. Direct number entry switches to `All`. Fusion `v5.9.0` uses `01` to `77`; Multiboot-capable `v6.0.0` adds `SetCfg` and extends the complete list to `78`.
 
 Once the desired menu item is highlighted, pressing the `M` button enters that menu item.
 
@@ -23,7 +23,7 @@ The Fusion category screen shows the previous, current, and next category on the
 
 | Category | Fusion items | Contents |
 | --- | ---: | --- |
-| `Channels` | 20 | frequency step, power, tones, offset, bandwidth, channel and memory settings |
+| `Channels` | 21 in v6 | frequency step, power, tones, offset, bandwidth, channel and memory settings, plus `SetCfg` |
 | `Scan` | 6 | scan list, priority channels, resume mode and scan engine |
 | `Keys` | 10 | programmable shortcuts, keypad lock, PTT mode and call channel |
 | `Power` | 4 | battery saver/display, inactivity timeout and screen saver |
@@ -33,7 +33,7 @@ The Fusion category screen shows the previous, current, and next category on the
 | `Radio` | 6 | squelch, STE, roger beep, VOX and RX mode |
 | `DTMF` | 5 | up/down codes, side tone, preload and live decoder |
 | `Service` | 6 | hidden startup menus; only visible after the hidden-menu boot gesture |
-| `All` | 71 normally, 77 with Service | original flat-menu order and global numbering |
+| `All` | 72 normally in v6, 78 with Service | original flat-menu order and global numbering |
 
 The item counter inside a filtered category is local to that category. Use `All`, or enter a number from the category screen, when you want the global numbers listed below.
 
@@ -212,12 +212,17 @@ The number in front of each menu item description is the **_menu item number_** 
    * `MATRIX`: show a matrix-style animated idle screen
 
    `SetSav` is active only when `BLTime` uses a timed backlight duration. It is suspended during RX, TX, PTT, BEAM, and active FM scanning.
+1. `SetCfg` - selects the configuration bank used by the running firmware in Multiboot-capable `v6.0.0` builds.
+   * `CFG M`: Main configuration bank
+   * `CFG 1` to `CFG 4`: configuration banks associated with firmware slots 1 to 4
+
+   Press `M` twice to confirm a different bank. The radio restarts so the bank is mapped before any channels or settings are loaded. The firmware slot does not change. Confirming the bank already in use is a no-op. See [Multiboot and Multiconfig](./Multiboot-and-Multiconfig#using-setcfg).
 
 ## Hidden menu
 
 The hidden menu is activated by holding `PTT` + `SIDE BUTTON 1️⃣` while turning on the radio, then releasing all keys.
 
-72. `F Lock` - sets the TX frequency band plan.
+73. `F Lock` - sets the TX frequency band plan.
     * DEFAULT+ (137-174, 400-470) - allows TX on default bands, plus options `Tx 200`, `Tx 350`, `Tx 500`
     * FCC HAM (144-148, 420-450)
     * CA HAM (144-148, 430-450)
@@ -229,15 +234,15 @@ The hidden menu is activated by holding `PTT` + `SIDE BUTTON 1️⃣` while turn
     * GMRS FRS MURS
     * DISABLE ALL - disables TX on all frequencies
     * UNLOCK ALL - enables TX on all bands. It has an additional lock; see [how to turn that on](./Advanced-features#tx-on-all-bands).
-73. `350 En` - enables RX on `350 MHz`
-74. `BatCal` - battery voltage calibration. Compare the displayed voltage with a multimeter and adjust it until they match as closely as possible
-75. `BatTyp` - battery type / discharge curve used for the battery percentage calculation. It affects `%`, not the measured voltage itself
-76. `SetNav` - configures the navigation type (UP/DOWN for UV-K5, LEFT/RIGHT for UV-K1)
-77. `Reset` - resets radio configuration settings
+74. `350 En` - enables RX on `350 MHz`
+75. `BatCal` - battery voltage calibration. Compare the displayed voltage with a multimeter and adjust it until they match as closely as possible
+76. `BatTyp` - battery type / discharge curve used for the battery percentage calculation. It affects `%`, not the measured voltage itself
+77. `SetNav` - configures the navigation type (UP/DOWN for UV-K5, LEFT/RIGHT for UV-K1)
+78. `Reset` - resets radio configuration settings
    * VFO - removes only channel settings
    * ALL - resets all (channel and radio settings)
 
-On the categorized menu screen, these six entries appear in the `Service` category. They are also appended to `All`, where the complete counter runs through `77/77`.
+On the categorized menu screen, these six entries appear in the `Service` category. They are also appended to `All`, where a Multiboot-capable `v6.0.0` build runs through `78/78`. On `v5.9.0`, which has no `SetCfg`, the hidden entries retain numbers `72` to `77`.
 
 ## Related pages
 
@@ -246,5 +251,6 @@ On the categorized menu screen, these six entries appear in the `Service` catego
 * [Radio operation](./Radio-operation)
 * [Scanning](./Scanning)
 * [Button functions](./Button-functions)
+* [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
 * [Advanced features](./Advanced-features)
 * [Troubleshooting](./Troubleshooting)
