@@ -42,7 +42,7 @@ Each slot accepts an application image up to `118 KiB`. UV Studio writes the ima
 1. Hold `M` (`MENU`) by itself while switching the radio on. Do not hold `PTT`.
 1. Release the key when the `F4HWN MULTIBOOT` screen appears.
 1. Wait while the radio scans and validates the slots.
-1. Use `UP` / `DOWN` to select `M` or slot `1` to `4`.
+1. Use `UP` / `DOWN` on UV-K5, or `LEFT` / `RIGHT` on UV-K1, to select `M` or slot `1` to `4`. The active layout follows `SetNav`.
 1. Press `M` to select it, then press `M` again on `Restore ...?` to confirm.
 1. Do not switch the radio off during `Writing / Verify`. The radio restarts automatically with the selected firmware.
 

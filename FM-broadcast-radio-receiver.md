@@ -8,6 +8,9 @@ The radio can receive broadcast FM from `76` to `108 MHz`. It uses a separate ch
 _During normal broadcast listening, the active VFO still has priority. Reception on the active VFO temporarily disables broadcast audio; at the end of VFO reception, the radio switches back to broadcast. While a manual or automatic FM station scan is actively running, `v5.9.0` temporarily ignores main-channel reception so the station scan can finish without being interrupted._
 
 > [!NOTE]
+> Where this page mentions `UP` / `DOWN`, use the equivalent `LEFT` / `RIGHT` keys on UV-K1. The active navigation layout follows `SetNav`.
+
+> [!NOTE]
 > - the active VFO has priority during normal broadcast listening, but not during an active FM station scan
 > - auto scan overwrites all `48` FM memories
 

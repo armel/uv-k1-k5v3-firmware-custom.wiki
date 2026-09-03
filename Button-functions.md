@@ -237,4 +237,5 @@ The radio keeps up to 512 traffic entries visible in the log view. Session separ
 * [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon)
 * [Advanced features](./Advanced-features)
 * [Overlay apps](./Overlay-apps)
+* [Overlay applications](./Overlay-applications)
 * [Troubleshooting](./Troubleshooting)

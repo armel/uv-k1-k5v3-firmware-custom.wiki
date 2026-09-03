@@ -5,6 +5,9 @@
 
 The menu can be accessed with the `M` button _(short press)_.
 
+> [!NOTE]
+> Navigation uses `UP` / `DOWN` on UV-K5, or `LEFT` / `RIGHT` on UV-K1. The active layout follows the hidden-menu option `SetNav`.
+
 In Fusion `v5.9.0`, the menu opens on a category browser. Select a category with `UP` / `DOWN`, then press `M` to open its item list. The selected item is displayed on the left-hand side of the screen and its current value is shown on the right.
 
 To find a menu item, browse its category or select `All` to use the original flat menu. You can also enter the **global menu item number** from the category screen; for instance, enter `52` to access `SysInf`. Direct number entry switches to `All`. Fusion `v5.9.0` uses `01` to `77`; Multiboot-capable `v6.0.0` adds `SetCfg` and extends the complete list to `78`.

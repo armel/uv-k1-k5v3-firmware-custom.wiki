@@ -39,9 +39,9 @@ See [Advanced features](./Advanced-features#air-copy).
 
 The experimental `Labs` edition can install small `.app` programs in external Flash and execute them from a checked `4 KiB` RAM overlay. UV Studio's `Apps (Labs)` view installs, verifies, lists, and removes apps; `F + 7` opens the on-radio launcher.
 
-The loader validates the app format, ABI/API compatibility, required capabilities, RAM address, size, and code CRC before execution. Current app sources include radio tools such as Broadcast FM, FoxHunt, Beacon, Beam, and Triple VFO, plus Breakout, Tetris, Cube3D, and Plasma.
+The loader validates the app format, ABI/API compatibility, required capabilities, RAM address, size, and code CRC before execution. Available apps include radio tools such as Broadcast FM, FoxHunt, Beacon, and Beam, plus Breakout, Tetris, Cube3D, and Plasma.
 
-See [Overlay apps](./Overlay-apps).
+See [Overlay apps](./Overlay-apps) for installation and compatibility, and [Overlay applications](./Overlay-applications) for the purpose and controls of each app.
 
 ### Editions and build presets
 
@@ -61,7 +61,7 @@ See [Menu](./Menu#categorized-menu-browser).
 
 ### Side-key action picker
 
-After pressing `F`, hold either side button to open a temporary action picker. Use `UP` / `DOWN` to browse the available compiled shortcut actions and press `M` to run the highlighted action. `EXIT` or `F` cancels the picker; pressing `PTT` closes it and continues with normal transmit handling.
+After pressing `F`, hold either side button to open a temporary action picker. Use `UP` / `DOWN` on UV-K5, or `LEFT` / `RIGHT` on UV-K1, to browse the available compiled shortcut actions and press `M` to run the highlighted action. `EXIT` or `F` cancels the picker; pressing `PTT` closes it and continues with normal transmit handling.
 
 The picker closes automatically after approximately five seconds or when reception starts. Each side button remembers its last picker selection until the radio restarts. A normal short `F` + side-button press keeps its existing Step-up / Step-down behavior.
 
@@ -69,11 +69,11 @@ See [Button functions](./Button-functions#side-key-action-picker).
 
 ### Fox Hunt / Beacon improvements
 
-Fox Hunt adds two deeper front-end-gain steps after the original `ATT 0`, `ATT 6`, `ATT 15`, and `ATT 27` settings. They are shown as `BYP` and `BYP+`; these names describe convenient close-range modes, not a literal hardware bypass. `UP` and `DOWN` now change attenuation directly.
+Fox Hunt adds two deeper front-end-gain steps after the original `ATT 0`, `ATT 6`, `ATT 15`, and `ATT 27` settings. They are shown as `BYP` and `BYP+`; these names describe convenient close-range modes, not a literal hardware bypass. The navigation keys (`UP` / `DOWN` on UV-K5, or `LEFT` / `RIGHT` on UV-K1) now change attenuation directly.
 
 After a gain change, the firmware briefly lets the RSSI detector settle and then resets the peak, minimum, trend, and signal-history references. This avoids stale peaks and artificial jumps when moving between gain ranges.
 
-Holding `F` for approximately 0.5 seconds toggles a temporary keypad lock shared by Fox Hunt and Beacon. In Fox Hunt, `UP` and `DOWN` remain available for attenuation while locked. In Beacon, all normal controls are blocked until the same long press unlocks the keypad, including during an active transmission.
+Holding `F` for approximately 0.5 seconds toggles a temporary keypad lock shared by Fox Hunt and Beacon. In Fox Hunt, the navigation keys remain available for attenuation while locked. In Beacon, all normal controls are blocked until the same long press unlocks the keypad, including during an active transmission.
 
 Fox Hunt and Beacon now both ignore the normal `SetOff` inactivity timer and remain active until explicitly exited. Their ordinary backlight timeout and battery updates continue to operate.
 
@@ -126,7 +126,7 @@ The log screen supports:
 
 * `ALL`, `RX`, and `TX` filters
 * up to 512 visible traffic entries
-* jump-to-newest and jump-to-oldest shortcuts with `F` + `UP` / `DOWN`
+* jump-to-newest and jump-to-oldest shortcuts with `F` plus the navigation keys (`UP` / `DOWN` on UV-K5, or `LEFT` / `RIGHT` on UV-K1)
 * a clear confirmation flow before erasing the log
 
 See [Advanced features](./Advanced-features#rf-log) and [Button functions](./Button-functions#rf-log-action).
@@ -315,6 +315,7 @@ See [Menu](./Menu), [Scanning](./Scanning), [Radio operation](./Radio-operation)
 * [UV Studio](./UV-Studio)
 * [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
 * [Overlay apps](./Overlay-apps)
+* [Overlay applications](./Overlay-applications)
 * [UVTools2 web tool](./UVTools2-web-tool)
 * [Scanning](./Scanning)
 * [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon)

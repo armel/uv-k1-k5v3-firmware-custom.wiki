@@ -15,6 +15,9 @@ The current VFO or memory frequency will be the **_center frequency_** of the sp
 The spectrum analyzer can also be used with [**ScnRng** mode](./Scanning#scan-frequency-range-function).
 
 > [!NOTE]
+> Navigation uses `UP` / `DOWN` on UV-K5, or `LEFT` / `RIGHT` on UV-K1. The active layout follows `SetNav`.
+
+> [!NOTE]
 > - `PTT` opens detail monitoring for the last received frequency
 > - with `ScnRng`, the blacklist is limited to 15 frequencies
 
@@ -79,7 +82,7 @@ Current builds also improve `8.33 kHz` frequency rounding in bandscope / spectru
 | `*` / `F` | Increase / decrease squelch trigger level in `1 dB` steps — takes effect in **MANUAL**; in **AUTO** the auto-tracker overrides it on the next sweep |
 | `M` short | Toggle AUTO / MANUAL trigger mode |
 | `M` long | Reset spectrum analyzer to defaults |
-| `UP` / `DOWN` | Shift the sweep window up / down in frequency · **During RX**: stop reception and resume the sweep in the chosen direction |
+| `UP` / `DOWN` on UV-K5, or `LEFT` / `RIGHT` on UV-K1 | Shift the sweep window up / down in frequency · **During RX**: stop reception and resume the sweep in the chosen direction |
 | `Side button 1️⃣` | Exclude the current frequency from the spectrum scan |
 | `Side button 2️⃣` | Toggle backlight |
 | `PTT` | Switch to **detail monitoring** of the last received frequency |

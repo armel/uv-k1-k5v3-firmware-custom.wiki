@@ -10,6 +10,9 @@
 
 The feature opens in Fox Hunt mode. Press either side button while the controls are unlocked to switch between Fox Hunt and Beacon.
 
+> [!NOTE]
+> Where this page mentions `UP` / `DOWN`, use the equivalent `LEFT` / `RIGHT` keys on UV-K1. The active navigation layout follows `SetNav`.
+
 > [!WARNING]
 > Beacon starts transmitting immediately when it is selected. Before entering Beacon mode, verify the active TX frequency, power, antenna, `F Lock`, `TXLock`, identification requirements, and the regulations applicable in your country. Do not leave an unattended beacon transmitting where autonomous or periodic transmissions are prohibited.
 

@@ -7,6 +7,9 @@ This page covers specialized or optional features that are not needed for basic 
 
 For day-to-day radio usage, see [Radio operation](./Radio-operation). For scan-related features, see [Scanning](./Scanning).
 
+> [!NOTE]
+> Where this page mentions `UP` / `DOWN`, use the equivalent `LEFT` / `RIGHT` keys on UV-K1. The active navigation layout follows `SetNav`.
+
 ## On this page
 
 * [Air Copy](#air-copy)

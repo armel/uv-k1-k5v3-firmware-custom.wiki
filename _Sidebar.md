@@ -20,6 +20,7 @@
 * [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon)
 * [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
 * [Overlay apps](./Overlay-apps)
+  * [Overlay applications](./Overlay-applications)
 
 ## Reference
 

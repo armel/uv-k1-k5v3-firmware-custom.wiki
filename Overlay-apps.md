@@ -10,7 +10,7 @@ Overlay apps are small `.app` programs stored in external Flash and loaded into 
 
 ## How the platform works
 
-The radio reserves `16` external-Flash app slots of `8 KiB` each. A slot contains a header plus app code of at most `4 KiB`. Before an app runs, the loader checks:
+The radio provides `8` external-Flash app slots. Each slot contains a header plus app code of at most `4 KiB`. Before an app runs, the loader checks:
 
 * the app file/header format and committed state
 * the required ABI and minimum API level
@@ -20,7 +20,7 @@ The radio reserves `16` external-Flash app slots of `8 KiB` each. A slot contain
 
 The internal firmware Flash is never rewritten when an app is installed, launched, or deleted. A bad or incompatible app is refused cleanly instead of being executed.
 
-The source tree currently includes apps such as `Broadcast FM`, `FoxHunt`, `Beacon`, `Beam`, `Triple VFO`, `Breakout`, `Tetris`, `Cube3D`, and `Plasma`. Availability depends on the app binaries distributed with a build and on the capabilities compiled into the running Labs firmware.
+The eight currently available apps are radio tools such as `Broadcast FM`, `FoxHunt`, `Beacon`, and `Beam`, plus `Breakout`, `Tetris`, `Cube3D`, and `Plasma`. See [Overlay applications](./Overlay-applications) for what each one does and its complete controls. Availability depends on the app binaries distributed with a build and on the capabilities compiled into the running Labs firmware.
 
 ## Installing an app with UV Studio
 
@@ -33,12 +33,12 @@ The source tree currently includes apps such as `Broadcast FM`, `FoxHunt`, `Beac
 
 UV Studio can refresh the slot table, show each app's name, version, size, and status, and delete an app without touching the rest of the radio.
 
-The external Flash provides `16` physical slots. The current on-radio `F + 7` launcher displays slots `1` to `8`; use those first eight slots for apps you want to launch from the menu.
+The app slots are numbered `1` to `8` in UV Studio and in the on-radio `F + 7` launcher.
 
 ## Launching an app
 
 1. From the normal radio screen, press `F`, then `7 VOX`.
-1. Use `UP` / `DOWN` to select one of the eight displayed slots.
+1. Use `UP` / `DOWN` on UV-K5, or `LEFT` / `RIGHT` on UV-K1, to select one of the eight displayed slots. The active layout follows `SetNav`.
 1. Press `M` to run the selected app.
 1. Use the controls shown by that app; in most apps, `EXIT` returns to the app launcher or normal radio screen.
 
@@ -72,6 +72,7 @@ Generated `.app` files are placed in `build/Apps/`. Each app is linked at the fi
 
 ## Related pages
 
+* [Overlay applications](./Overlay-applications)
 * [UV Studio](./UV-Studio#overlay-apps-labs)
 * [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
 * [Button functions](./Button-functions)

@@ -135,9 +135,9 @@ The `Apps (Labs)` view manages experimental `.app` files stored in external Flas
 1. Select `Install app` and wait for verification.
 1. On the radio, press `F + 7` and press `M` on the app to launch it.
 
-UV Studio shows the app name, version, size, and validation status. `Delete` erases only that app slot. The radio currently exposes the first eight of the sixteen physical app slots in its `F + 7` launcher, so install launchable apps in slots `1` to `8`.
+UV Studio shows the app name, version, size, and validation status. `Delete` erases only that app slot. The eight app slots are numbered `1` to `8`, matching the on-radio `F + 7` launcher.
 
-See [Overlay apps](./Overlay-apps) for compatibility messages, shortcuts, the app list, and developer build instructions.
+See [Overlay apps](./Overlay-apps) for compatibility messages, shortcuts, and developer build instructions. See [Overlay applications](./Overlay-applications) for the purpose and controls of each app.
 
 ## Dump and restore calibration
 
@@ -192,6 +192,7 @@ These standalone tools remain available for existing workflows. See [Advanced fe
 * [Programming with CHIRP](./Programming-with-CHIRP)
 * [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
 * [Overlay apps](./Overlay-apps)
+* [Overlay applications](./Overlay-applications)
 * [Menu](./Menu)
 * [Advanced features](./Advanced-features)
 * [Troubleshooting](./Troubleshooting)
