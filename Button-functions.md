@@ -201,7 +201,7 @@ In Fox Hunt mode:
 * either side button switches to Beacon
 * `EXIT` leaves the feature
 
-In Beacon mode, keys `1`, `2`, and `3` adjust the TX window, silent interval, and fox identifier. Either side button returns to Fox Hunt, while `EXIT` leaves the feature. Switching to Beacon starts the first transmission immediately. The same long `F` gesture locks or unlocks all Beacon controls, including during an active transmission.
+In Beacon mode, keys `1`, `2`, `3`, and `4` adjust the TX window, silent interval, fox identifier, and keying mode (`TONE` / `CARR`). Either side button returns to Fox Hunt, while `EXIT` leaves the feature. Switching to Beacon starts the first transmission immediately. The same long `F` gesture locks or unlocks all Beacon controls, including during an active transmission.
 
 See [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon) for the screen readings, Beacon identification, transmit protections, saved settings, and safety information.
 

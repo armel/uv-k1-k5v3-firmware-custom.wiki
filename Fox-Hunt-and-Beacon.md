@@ -32,7 +32,7 @@ Every fox sends the same `MO` prefix followed by a rising number of dits, so you
 
 A separate **finish (home) beacon** marks the end of the course. It sends `MO` (`-- ---`) and, unlike the timed foxes, transmits *continuously*. This firmware offers `MO` as an identifier but still runs it on the normal transmit/silence cycle rather than a true continuous carrier (see [TX window and idle interval](#tx-window-and-idle-interval)); a short `IDLE` makes it near-constant.
 
-On the 2 m band the foxes use tone-modulated CW (A2A), which is exactly what this firmware transmits: the FM carrier stays up while the `1000 Hz` tone is keyed on and off for each Morse element (MCW).
+On the 2 m band the foxes send a tone-modulated CW identifier (A2A). This firmware transmits it on FM: by default the carrier stays up while the `1000 Hz` tone is keyed on and off for each Morse element (MCW / F2A). A second keying mode (`CARR`) instead interrupts the carrier itself for each element, matching the carrier-interrupted pattern many foxes use in the field — see [Keying mode](#keying-mode-tone--carr).
 
 This feature lets one radio play either role: **Fox Hunt** to search, or **Beacon** to *be* one of the transmitters. With several radios you can lay out a full course — set each one to a different fox (`MOE`, `MOI`, `MOS`, …), one to the `MO` finish beacon, or use the `CALL` identifier for a properly identified beacon on the amateur bands.
 
@@ -135,7 +135,7 @@ Use the pure `MOE` … `MO5` and `MO` identifiers for ARDF practice or casual "h
 
 <img width="640" height="384" alt="screenshot_2026-08-03_23-05-45-877Z" src="https://github.com/user-attachments/assets/52dc9bbb-2fa4-4cf2-bb83-b68f5d817ce6" />
 
-The Morse identification uses a `1000 Hz` tone at approximately `12 WPM` (the slow, beginner-friendly pace typical of ARDF foxes). The FM carrier remains active for the whole window while the tone modulation is keyed on and off for the Morse elements.
+The Morse identification uses a `1000 Hz` tone at approximately `12 WPM` (the slow, beginner-friendly pace typical of ARDF foxes). By default (`TONE` keying) the FM carrier remains active for the whole window while the tone is keyed on and off for the Morse elements; the `CARR` keying mode interrupts the carrier itself instead — see [Keying mode](#keying-mode-tone--carr).
 
 ### TX window and idle interval
 
@@ -150,22 +150,39 @@ The full period between two transmissions is `TX` + `IDLE`. To reproduce a **cla
 
 During transmission the top line shows the seconds remaining in the current window, counting down live. During the silent phase the screen shows `IDLE` with the countdown to the next burst.
 
+### Keying mode (TONE / CARR)
+
+The `TONE` / `CARR` setting selects **what is switched on and off** to form the Morse elements. Both modes send the same `1000 Hz` identifier on FM; they differ only in whether the carrier is present between elements:
+
+| Mode | What is keyed | On the air |
+| --- | --- | --- |
+| `TONE` *(default)* | The tone only | The FM carrier stays up for the whole window and the `1000 Hz` tone is keyed on and off (MCW / F2A). The carrier is present even in the gaps between elements. |
+| `CARR` | The carrier *and* the tone together | The carrier is switched on only during each dit and dah, and off in every gap, so the signal disappears completely between elements (carrier interruption). |
+
+`TONE` is the standard behaviour and matches earlier firmware. `CARR` reproduces the **carrier-interrupted** keying that many real ARDF foxes use in the field: because the signal vanishes between elements, a hunter has only short bursts on which to take a bearing, which makes direction finding harder and more realistic. A carrier-interrupted signal is also copyable on a plain AM receiver, whereas a continuous-carrier FM signal is not.
+
+> [!NOTE]
+> `CARR` keys the power amplifier directly, without envelope shaping, so each element produces a small key click and a little more spectral spread than `TONE`. This is inherent to carrier keying on this hardware and is more noticeable at close range. Use `TONE` when you want the cleanest signal.
+
+Set the mode with key `4`; it is saved with the other settings.
+
 ### Beacon controls
 
-The three settings map to the number keys in the order they appear on screen, and **all three can be changed at any time — during transmission as well as during the silent interval**. As in Fox Hunt, pressing `F` before a number steps that setting **backwards** through its cycle (the `F` indicator shows in the status bar while armed) — a real time-saver on the long `IDLE` range:
+The four settings map to the number keys in the order they appear on screen, and **all of them can be changed at any time — during transmission as well as during the silent interval**. As in Fox Hunt, pressing `F` before a number steps that setting **backwards** through its cycle (the `F` indicator shows in the status bar while armed) — a real time-saver on the long `IDLE` range:
 
 | Control | Action |
 | --- | --- |
 | `1` | Cycle the `TX` window: `5` → `60 s`, then back to `5` |
 | `2` | Cycle the `IDLE` interval: `5` → `240 s`, then back to `5` |
 | `3` | Cycle the `FOX` identifier: `MOE` → `MOI` → `MOS` → `MOH` → `MO5` → `MO` → `CALL` → `MOE` |
+| `4` | Toggle the keying mode: `TONE` ↔ `CARR` |
 | `F` then a number | Step that setting **backwards** through its cycle (handy for the long `IDLE` range); an `F` shows in the status bar while armed |
 | Hold `F` for approximately 0.5 seconds | Lock or unlock all Beacon controls, including during TX |
 | `M` | Stop the current transmission and begin a fresh silent interval; during the silent phase, restart the `IDLE` countdown |
 | Either side button | Return to Fox Hunt (interrupts the current transmission if necessary) |
 | `EXIT` | Leave Fox Hunt / Beacon (interrupts the current transmission if necessary) |
 
-A `TX` or `IDLE` change applies to the next window or silent phase; a `FOX` change applies to the next repeat of the identifier, so switching fox mid-transmission never corrupts the message in flight.
+A `TX` or `IDLE` change applies to the next window or silent phase; a `FOX` change applies to the next repeat of the identifier, so switching fox mid-transmission never corrupts the message in flight. A `TONE` / `CARR` change takes effect from the next Morse element, so it is safe to toggle at any time, mid-transmission included.
 
 Pressing `M` while transmitting is a quick way to yield the frequency without leaving Beacon: it cuts the identifier short, drops the carrier, and starts a full `IDLE` silence before the next burst. Pressing `M` during the silent phase simply restarts that countdown, so `M` always means "stay silent for the full `IDLE` time, starting now".
 
@@ -191,6 +208,7 @@ The following Fox Hunt / Beacon settings are stored in external flash:
 * fox identifier
 * Beacon `TX` window
 * Beacon `IDLE` interval
+* Beacon keying mode (`TONE` / `CARR`)
 
 Changes are saved automatically and restored the next time the feature is opened. They are also included in an Air Copy `Settings` transfer. A full factory reset clears them.
 

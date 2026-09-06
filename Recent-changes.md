@@ -47,6 +47,10 @@ See [Overlay apps](./Overlay-apps) for installation and compatibility, and [Over
 
 The release family now centers on `Fusion`, with specialized `FieldOps`, `Transfer`, `Labs`, and `Max` editions. `Transfer` enables Air Copy and resident Beam; `FieldOps` keeps Fox Hunt and Beacon resident; `Labs` carries the overlay-app experiment; and `Max` combines the broadest resident feature set where memory permits.
 
+### Beacon keying mode (TONE / CARR)
+
+Beacon gains a keying-mode setting on key `4`. `TONE` (default) is the previous behaviour — a continuous FM carrier with the `1000 Hz` tone keyed for each Morse element (MCW / F2A). `CARR` interrupts the carrier itself for every element, reproducing the carrier-interrupted pattern many ARDF foxes use in the field: the signal disappears between elements, making direction finding harder and letting a plain AM receiver copy it. The setting is saved and included in Air Copy transfers, and is available in both the resident and overlay Beacon. See [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon#keying-mode-tone--carr).
+
 ## v5.9.0 highlights
 
 These changes were developed after `v5.8.0` and released in `v5.9.0`.
