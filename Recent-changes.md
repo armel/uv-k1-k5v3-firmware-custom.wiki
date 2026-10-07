@@ -3,13 +3,102 @@
 
 # Recent changes
 
-This page summarizes the main user-visible changes in recent releases and the future `v6.0.0`, and points to the detailed wiki pages for each feature.
+This page summarizes the latest stable `v6.1.0` release and the main user-visible changes in earlier versions.
 
 For the official release archive, see the [GitHub releases page](https://github.com/armel/uv-k1-k5v3-firmware-custom/releases).
 
-## v6.0.0 development highlights
+## v6.1.0 highlights
 
-`v6.0.0` is still under development. Its new storage and app features require matching firmware and UV Studio support, so details may continue to evolve before release.
+`v6.1.0` focuses on faster and safer data transfer, the new `MIX` scan-list mode, expanded Labs maintenance through UV Studio, new receive modes, and a substantially larger overlay-app catalog.
+
+### APRS, SSTV, EPIRB 406, and SystemInfo overlay apps
+
+`v6.1.0` Labs adds five radio and diagnostic tools:
+
+* `APRS TX` sends an editable APRS position frame using Bell 202 AFSK at `1200 baud`.
+* `APRS RX` continuously decodes valid APRS frames and keeps the five most recent packets for browsing.
+* `SSTV` receives 14 common modes and transmits the custom boot logo in the selected mode.
+* `EPIRB 406` receives and decodes first-generation Cospas-Sarsat distress-beacon messages without transmitting.
+* `SystemInfo` provides a scrolling, read-only report covering firmware, hardware, battery, memory, channel statistics, device identity, and project links.
+
+See [Overlay applications](./Overlay-applications) for setup, controls, saved settings, and transmission warnings.
+
+### Full Watch receive modes: FR and FW
+
+`RxMode` adds `FULL RX RESPOND` (`FR`) and `MAIN TX FULL RX` (`FW`). Both modes watch the two displayed VFOs plus the valid memory channels configured in `PriCh1` and `PriCh2`. The main screen identifies one extra channel as `TRIPLE WATCH` and two as `QUAD WATCH`.
+
+When a priority channel receives a signal, it is promoted to the display while the displaced VFO remains in the background. In `FR`, PTT can respond on the promoted channel; in `FW`, transmission stays fixed on the selected main VFO. See [Full Watch: FR and FW](./Radio-operation#full-watch-fr-and-fw) and [`RxMode`](./Menu#main-menu).
+
+### Hot configuration-bank switching
+
+`SetCfg` now changes configuration bank without rebooting. After confirmation, the firmware stops any active scan or broadcast-FM session, discards pending saves from the old bank, remaps external Flash, reloads the selected bank's settings, and reconfigures the display and VFOs before returning to the main screen.
+
+The status bar normally shows the active bank as `CM` or `C1` to `C4`; scan, NOAA, RX/TX-timer, and RF Log information can temporarily reuse that area. `SysInf` continues to show the firmware slot and configuration bank separately. See [Using SetCfg](./Multiboot-and-Multiconfig#using-setcfg).
+
+### Release package
+
+Download firmware and accompanying files from the [v6.1.0 release page](https://github.com/armel/uv-k1-k5v3-firmware-custom/releases/tag/v6.1.0). The release provides the four official editions—`Fusion`, `FieldOps`, `Transfer`, and `Labs`—plus the matching shared CHIRP driver. Choose the edition by capability rather than treating Fusion as a package containing every specialized feature.
+
+### Upgrading from v6.0.0
+
+1. With the old firmware still installed, download the radio using its matching CHIRP driver and save that image. Optionally export the memory-channel rows to CSV.
+1. Back up the radio's device-specific calibration with [UV Studio](./UV-Studio#calibration).
+1. Flash the chosen `v6.1.0` edition. Perform a factory reset only if the release instructions or the migration path from your installed version explicitly requires it.
+1. Load the dedicated `v6.1.0` CHIRP driver and download a fresh image from the updated radio.
+1. Copy the old channel rows into that fresh image instead of uploading the complete old settings image.
+1. In Labs, select `v6.1.0` in UV Studio's versioned app catalog. Replace any overlay app that the loader reports as incompatible.
+1. Before using AirCopy, update both radios to compatible `v6.1.0` firmware; its optimized radio protocol is not wire-compatible with earlier versions.
+
+For an additional safety copy after installing `v6.1.0` Labs, UV Studio can save the complete external Flash. See [Choosing the right backup or copy](./UV-Studio#choosing-the-right-backup-or-copy).
+
+### AirCopy performance and cable cloning
+
+The `v6.1.0` AirCopy protocol sends up to three `64-byte` blocks in one FSK frame, reducing turnaround overhead and making radio transfers approximately twice as fast. It compares CRC32 hashes in groups of up to `24` blocks and sends only blocks that differ on the target.
+
+The `Transfer` edition also adds `CABLE COPY` over UART and a cable-only `Flash 2M` selection for cloning external Flash while excluding the device-specific calibration sector. Sender and receiver selections are validated before data is written.
+
+This is a new protocol: both radios must run the same compatible firmware. See [AirCopy](./AirCopy#v610-improvements).
+
+### MIX scan list
+
+The new `MIX` mode scans a saved selection of lists `01` to `24` as one combined set. Select `MIX` in `ScList`, press `M` to open the editor, toggle lists with `M`, and save with `EXIT`. The editor displays the number of selected lists, and at least one list must remain enabled.
+
+During an active memory scan, entering `25` selects `MIX`; `00` continues to select `ALL`. See [Scanning](./Scanning#mix-scan-list-v610).
+
+### UV Studio v1.6.0
+
+UV Studio `v1.6.0` adds complete `2 MiB` external-Flash backup and restore for Labs. Restoration preserves the device-specific calibration sector, skips identical `4 KiB` sectors using CRC32 when supported, verifies every written sector, and reboots the radio when finished.
+
+A new guided factory-software recovery verifies bundled images by size and SHA-256, restores a reconstructed external-Flash image while preserving calibration, then prompts for DFU mode and installs the matching UV-K1 or UV-K5 V3 stock firmware. The interface also groups calibration and boot-logo operations into clearer backup/restore or download/upload views.
+
+These external-Flash tools require `v6.1.0` Labs. See [UV Studio](./UV-Studio#version-status), [external-Flash backup and restore](./UV-Studio#external-flash-backup-and-restore-v160), and [factory software restoration](./UV-Studio#factory-software-restoration-v160).
+
+### Other v6.1.0 changes
+
+The release also adds the [`Snake`](./Overlay-applications#snake), [`Rapid Roll`](./Overlay-applications#rapid-roll), and [`Space Impact`](./Overlay-applications#space-impact) overlay games. Overlay apps now retain their tagged settings across updates, and radio apps start with RX and TX pinned to the user-selected VFO. Breakout pauses safely during the screen saver, while RescueOps gains a predictable direct-off flashlight action after a pause between presses.
+
+Additional fixes cover RF Log across configuration banks, overlay-app storage, wiped calibration, and DCS squelch tail handling.
+
+## v6.0.0 highlights
+
+`v6.0.0` was released on 10 September 2026. It introduced four official editions, Multiboot and Multiconfig, the Labs overlay-app platform, reliable AirCopy, and independent FoxHunt and Beacon applications.
+
+### Four official editions
+
+| Edition | Intended use | Additional features |
+| --- | --- | --- |
+| `Fusion` | everyday use | balanced reference edition; recommended for most users |
+| `FieldOps` | field and first-responder work | RescueOps, resident FoxHunt, and resident Beacon |
+| `Transfer` | radio-to-radio data transfer | AirCopy and resident Beam |
+| `Labs` | experimentation | RescueOps, AirCopy, and overlay apps including FoxHunt, Beacon, and Beam |
+
+Fusion `v6.0.0` no longer includes the specialized v5.x AirCopy, Beam, RescueOps, Fox Hunt / Beacon, or Breakout features. Choose the appropriate specialized edition when one of those capabilities is required.
+
+### Independent FoxHunt and Beacon applications
+
+The former combined `FOX HUNT / BEACON` action was split before the `v6.0.0` release. `FOX HUNT` and `BEACON` are separate programmable actions, separate resident applications in FieldOps, and separate overlay apps in Labs.
+
+See [FoxHunt](./Fox-Hunt) and [Beacon](./Beacon).
 
 ### Multiboot
 
@@ -27,29 +116,25 @@ The new `SetCfg` menu can deliberately pair the running firmware with another ba
 
 See [Multiboot and Multiconfig](./Multiboot-and-Multiconfig#multiconfig-one-configuration-bank-per-slot) and [Menu](./Menu).
 
-### Reliable Air Copy with ACK/RESEND
+### Reliable AirCopy with acknowledgements
 
 Air Copy now waits for an acknowledgement after every block. The receiver verifies the packet before writing it and can request a resend; the sender retries lost, damaged, or unacknowledged blocks up to three times. Duplicate blocks are acknowledged safely, so a lost ACK no longer desynchronizes the transfer.
 
 A new `All (Mem+Set)` choice transfers all eight 128-channel banks and Settings in one continuous run. The screen reports `TX`/`RX` progress plus retry or error counts.
 
-See [Advanced features](./Advanced-features#air-copy).
+See [AirCopy](./AirCopy#reliable-protocol-in-v600).
 
 ### Overlay apps in Labs
 
-The experimental `Labs` edition can install small `.app` programs in external Flash and execute them from a checked `4 KiB` RAM overlay. UV Studio's `Apps (Labs)` view installs, verifies, lists, and removes apps; `F + 7` opens the on-radio launcher.
+The experimental `Labs` edition can install small `.app` programs in external Flash and execute them from a checked `4 KiB` RAM overlay. UV Studio's `Apps` view, marked `Labs only`, installs, verifies, lists, and removes apps; `F + 7` opens the on-radio launcher.
 
 The loader validates the app format, ABI/API compatibility, required capabilities, RAM address, size, and code CRC before execution. Available apps include radio tools such as Broadcast FM, FoxHunt, Beacon, and Beam, plus Breakout, Tetris, Cube3D, and Plasma.
 
 See [Overlay apps](./Overlay-apps) for installation and compatibility, and [Overlay applications](./Overlay-applications) for the purpose and controls of each app.
 
-### Editions and build presets
-
-The release family now centers on `Fusion`, with specialized `FieldOps`, `Transfer`, `Labs`, and `Max` editions. `Transfer` enables Air Copy and resident Beam; `FieldOps` keeps Fox Hunt and Beacon resident; `Labs` carries the overlay-app experiment; and `Max` combines the broadest resident feature set where memory permits.
-
 ### Beacon keying mode (TONE / CARR)
 
-Beacon gains a keying-mode setting on key `4`. `TONE` (default) is the previous behaviour — a continuous FM carrier with the `1000 Hz` tone keyed for each Morse element (MCW / F2A). `CARR` interrupts the carrier itself for every element, reproducing the carrier-interrupted pattern many ARDF foxes use in the field: the signal disappears between elements, making direction finding harder and letting a plain AM receiver copy it. The setting is saved and included in Air Copy transfers, and is available in both the resident and overlay Beacon. See [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon#keying-mode-tone--carr).
+Beacon gains a keying-mode setting on key `4`. `TONE` (default) is the previous behaviour — a continuous FM carrier with the `1000 Hz` tone keyed for each Morse element (MCW / F2A). `CARR` interrupts the carrier itself for every element, reproducing the carrier-interrupted pattern many ARDF foxes use in the field: the signal disappears between elements, making direction finding harder and letting a plain AM receiver copy it. The setting is saved and included in AirCopy transfers, and is available in both the resident and overlay Beacon. See [Beacon](./Beacon#timing-and-keying).
 
 ## v5.9.0 highlights
 
@@ -106,7 +191,7 @@ Beacon takes its callsign from CHIRP `Message Line 1` and begins its first trans
 
 The attenuation, gauge, audio mode, and Beacon interval are saved in external flash and are included in Air Copy `Settings` transfers.
 
-See [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon) and [Button functions](./Button-functions#fox-hunt--beacon-action).
+See the historical [Fox Hunt / Beacon compatibility page](./Fox-Hunt-and-Beacon). For current firmware, use the separate [FoxHunt](./Fox-Hunt) and [Beacon](./Beacon) pages.
 
 ## v5.7.0 highlights
 
@@ -114,11 +199,11 @@ These changes are based on commits after the `v5.6.1` tag in `feature_update_v5`
 
 ### UV Studio
 
-[UV Studio](./UV-Studio) brings K5Viewer and UVTools2 together in one browser-based interface.
+[UV Studio](./UV-Studio) provides a unified browser-based interface for radio viewing, control, maintenance, and recovery.
 
 It provides live screen mirroring and non-TX keypad control, compatible RF-log viewing and analytics, RF-log CSV export, firmware flashing, calibration backup/restore, and custom boot-logo management. It runs locally through `Web Serial` without an installation, server, or account.
 
-UV Studio is intended to become the main browser-based companion for the Fusion firmware. The standalone K5Viewer and UVTools2 applications remain available during the transition.
+UV Studio is the browser-based companion for the Fusion firmware.
 
 ### RF log
 
@@ -156,11 +241,11 @@ See [Scanning](./Scanning#excluding-frequencies-in-scnrng).
 
 See [Menu](./Menu#main-menu) and [Button functions](./Button-functions#keypad-lock-and-setlck).
 
-### K5Viewer maintenance
+### UV Studio maintenance
 
-The firmware-side screen streaming code has been renamed internally from screenshot handling to K5Viewer handling. Builds that enable the optional RX/TX-log K5Viewer bridge can also stream recent RF-log rows to compatible viewer tooling.
+The firmware-side screen streaming code has been renamed internally from screenshot handling to UV Studio handling. Builds that enable the optional RX/TX-log UV Studio bridge can also stream recent RF-log rows to compatible viewer tooling.
 
-See [Advanced features](./Advanced-features#k5-viewer).
+See [Advanced features](./Advanced-features#uv-studio).
 
 ## v5.6.0 highlights
 
@@ -187,7 +272,7 @@ Because `SetSav` is inserted before the hidden menu, hidden-menu indices move by
 
 When `POnMsg = LOGO`, the startup logo mode can still keep the normal boot beep behavior.
 
-See [Menu](./Menu#main-menu) and [UV Studio](./UV-Studio#custom-boot-logo).
+See [Menu](./Menu#main-menu) and [UV Studio](./UV-Studio#boot-logo).
 
 ### Scan RSSI indicator
 
@@ -213,11 +298,11 @@ The `F+4` frequency-copy scanner screen now separates the search state and the r
 
 See [Scanning](./Scanning#frequency-copy-and-dcs--ctcss-scanning).
 
-### K5Viewer and screenshot updates
+### UV Studio and screenshot updates
 
-Screen-saver frames are synchronized to K5Viewer, and screenshot handling has been optimized to reduce RAM usage and avoid stale chunks.
+Screen-saver frames are synchronized to UV Studio, and screenshot handling has been optimized to reduce RAM usage and avoid stale chunks.
 
-See [Advanced features](./Advanced-features#k5-viewer).
+See [Advanced features](./Advanced-features#uv-studio).
 
 ### Fixes and refinements
 
@@ -266,7 +351,7 @@ Builds with logo support can display a custom `128x64` monochrome boot logo at s
 
 Upload or download the logo with UV Studio, then select `LOGO` in the `POnMsg` menu.
 
-See [UV Studio](./UV-Studio#custom-boot-logo), [Menu](./Menu#main-menu), and [Troubleshooting](./Troubleshooting#my-custom-boot-logo-does-not-show).
+See [UV Studio](./UV-Studio#boot-logo), [Menu](./Menu#main-menu), and [Troubleshooting](./Troubleshooting#my-custom-boot-logo-does-not-show).
 
 ### DCS / CTCSS display improvements
 
@@ -300,7 +385,7 @@ See [Menu](./Menu#main-menu).
 
 Air Copy `Settings` transfers now include the VFO area used by features such as `ScnRng`, so scan-range boundary frequencies are replicated when copying settings.
 
-See [Advanced features](./Advanced-features#air-copy).
+See [AirCopy](./AirCopy).
 
 ## Recent v5.x changes also worth knowing
 
@@ -320,9 +405,10 @@ See [Menu](./Menu), [Scanning](./Scanning), [Radio operation](./Radio-operation)
 * [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
 * [Overlay apps](./Overlay-apps)
 * [Overlay applications](./Overlay-applications)
-* [UVTools2 web tool](./UVTools2-web-tool)
 * [Scanning](./Scanning)
-* [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon)
+* [FoxHunt](./Fox-Hunt)
+* [Beacon](./Beacon)
+* [AirCopy](./AirCopy)
 * [Button functions](./Button-functions)
 * [Advanced features](./Advanced-features)
 * [Spectrum analyzer](./Spectrum-analyzer)

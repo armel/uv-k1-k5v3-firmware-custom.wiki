@@ -46,7 +46,7 @@ The videos are especially useful for:
 * seeing menu navigation and button sequences
 * programming with `CHIRP`
 * understanding scan behavior
-* exploring features such as UV Studio, `Air Copy`, or the spectrum analyzer
+* exploring features such as UV Studio, [AirCopy](./AirCopy), or the spectrum analyzer
 
 ## Best way to use them with this wiki
 

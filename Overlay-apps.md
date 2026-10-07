@@ -10,41 +10,45 @@ Overlay apps are small `.app` programs stored in external Flash and loaded into 
 
 ## How the platform works
 
-The radio provides `8` external-Flash app slots. Each slot contains a header plus app code of at most `4 KiB`. Before an app runs, the loader checks:
+The radio provides `16` external-Flash app slots. Each `8 KiB` slot contains a header sector with up to `3.75 KiB` of read-only assets, plus app code of at most `4 KiB`. Before an app runs, the loader checks:
 
 * the app file/header format and committed state
 * the required ABI and minimum API level
 * the code size and RAM link address
 * the app's required resident firmware capabilities
-* a CRC-32 of the code after it has been loaded into RAM
+* the assets' integrity checksum and a CRC-32 of the code after it has been loaded into RAM
 
 The internal firmware Flash is never rewritten when an app is installed, launched, or deleted. A bad or incompatible app is refused cleanly instead of being executed.
 
-The eight currently available apps are radio tools such as `Broadcast FM`, `FoxHunt`, `Beacon`, and `Beam`, plus `Breakout`, `Tetris`, `Cube3D`, and `Plasma`. See [Overlay applications](./Overlay-applications) for what each one does and its complete controls. Availability depends on the app binaries distributed with a build and on the capabilities compiled into the running Labs firmware.
+The `v6.1.0` catalog contains eighteen apps: radio and diagnostic tools such as `Broadcast FM`, `FoxHunt`, `Beacon`, `Beam`, `EPIRB 406`, `APRS TX`, `APRS RX`, `SSTV`, `SystemInfo`, and `Spectrum3D`, plus `Breakout`, `Tetris`, `Cube3D`, `Plasma`, `Minesweeper`, `Snake`, `Rapid Roll`, and `Space Impact`. See [Overlay applications](./Overlay-applications) for their purpose and controls. Availability depends on the app binaries distributed for the selected firmware version and on the capabilities compiled into the running Labs firmware.
 
 ## Installing an app with UV Studio
 
 1. Start the radio normally with the `Labs` edition.
 1. Connect it to a desktop browser with a supported USB data connection.
-1. Open [UV Studio](https://armel.github.io/uvstudio/) and select `Apps (Labs)`.
-1. Choose a compatible `.app` file.
+1. Open [UV Studio](https://armel.github.io/uvstudio/) and select `Apps` (`Labs only`).
+1. Select the firmware version and a compatible app from the official catalog, or choose a local `.app` file.
 1. Choose the target app slot.
 1. Select `Install app` and wait for writing and verification to complete.
 
 UV Studio can refresh the slot table, show each app's name, version, size, and status, and delete an app without touching the rest of the radio.
 
-The app slots are numbered `1` to `8` in UV Studio and in the on-radio `F + 7` launcher.
+When an app is updated in place, its small per-app settings block is preserved and returned only to an app with the same name. Deleting an app also leaves this tagged settings block available for a later reinstallation of that app. Installing a different app in the slot does not expose the retained settings and starts the replacement app with its own defaults.
+
+The app slots are numbered `1` to `16` in UV Studio and in the on-radio `F + 7` launcher.
 
 ## Launching an app
 
 1. From the normal radio screen, press `F`, then `7 VOX`.
-1. Use `UP` / `DOWN` on UV-K5, or `LEFT` / `RIGHT` on UV-K1, to select one of the eight displayed slots. The active layout follows `SetNav`.
+1. Use `UP` / `DOWN` on UV-K5, or `LEFT` / `RIGHT` on UV-K1, to select one of the 16 slots. The active layout follows `SetNav`.
 1. Press `M` to run the selected app.
 1. Use the controls shown by that app; in most apps, `EXIT` returns to the app launcher or normal radio screen.
 
-Empty slots remain visible in the launcher. The selected slot and scroll position are remembered until the radio restarts. The launcher and compatible apps are mirrored in K5Viewer.
+Empty slots remain visible in the launcher. The selected slot and scroll position are remembered until the radio restarts. The launcher and compatible apps are mirrored in UV Studio.
 
 Some apps can also advertise one of the normal programmable actions: `FM RADIO`, `FOX HUNT`, `BEACON`, or `BEAM`. When the matching app is installed and valid, that action can launch it directly from an assigned key or the side-key action picker. If more than one installed app advertises the same action, the lowest-numbered compatible slot is used.
+
+Immediately before an app starts, the loader pins both reception and transmission to the VFO selected by the user. This prevents dual watch from leaving a radio app on the other VFO. The previous receive, transmit, and dual-watch state is restored after the app exits.
 
 ## Compatibility messages
 
@@ -52,7 +56,7 @@ Some apps can also advertise one of the normal programmable actions: `FM RADIO`,
 | --- | --- |
 | `UPDATE APP` | the app format, ABI, size, or link address is older or incompatible; install a matching app build |
 | `UPDATE FIRMWARE` | the app requires a newer app API; update the Labs firmware |
-| `REINSTALL APP` | the write is incomplete or the code CRC is wrong; install the `.app` file again |
+| `REINSTALL APP` | the write is incomplete or an asset/code integrity check failed; install the `.app` file again |
 | `NOT SUPPORTED` | the app needs a resident capability that this Labs build does not include |
 | `NO APP` | the selected slot is empty or has no valid app header |
 
@@ -73,7 +77,7 @@ Generated `.app` files are placed in `build/Apps/`. Each app is linked at the fi
 ## Related pages
 
 * [Overlay applications](./Overlay-applications)
-* [UV Studio](./UV-Studio#overlay-apps-labs)
+* [UV Studio](./UV-Studio#apps-labs)
 * [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
 * [Button functions](./Button-functions)
 * [Recent changes](./Recent-changes)

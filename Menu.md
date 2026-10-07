@@ -8,7 +8,7 @@ The menu can be accessed with the `M` button _(short press)_.
 > [!NOTE]
 > Navigation uses `UP` / `DOWN` on UV-K5, or `LEFT` / `RIGHT` on UV-K1. The active layout follows the hidden-menu option `SetNav`.
 
-In Fusion `v5.9.0`, the menu opens on a category browser. Select a category with `UP` / `DOWN`, then press `M` to open its item list. The selected item is displayed on the left-hand side of the screen and its current value is shown on the right.
+Introduced in Fusion `v5.9.0`, the category browser is used throughout the official `v6.0.0` and `v6.1.0` editions. Select a category with `UP` / `DOWN`, then press `M` to open its item list. The selected item is displayed on the left-hand side of the screen and its current value is shown on the right.
 
 To find a menu item, browse its category or select `All` to use the original flat menu. You can also enter the **global menu item number** from the category screen; for instance, enter `52` to access `SysInf`. Direct number entry switches to `All`. Fusion `v5.9.0` uses `01` to `77`; Multiboot-capable `v6.0.0` adds `SetCfg` and extends the complete list to `78`.
 
@@ -94,7 +94,12 @@ The number in front of each menu item description is the **_menu item number_** 
    * When "Sure?" pops up, press `M` button to save, or Exit to cancel
    * Short-press `EXIT` to move back one character; from the first character position, it exits name editing
    * Long-press `EXIT` to cancel the edit and return to the main menu.
-1. `ScList` - selects the scan list used for channel scanning.
+1. `ScList` - selects the scan list used for channel scanning: `01` to `24`, `ALL`, and, starting with `v6.1.0`, `MIX`.
+   * `MIX` combines a saved selection of numbered lists without changing the list assigned to each channel.
+   * Select `MIX` and press `M` to open its editor.
+   * Use the navigation keys or enter `01` to `24` to select a list, then press `M` to toggle it.
+   * Press `EXIT` to save. At least one list must remain selected.
+   * See [MIX scan list](./Scanning#mix-scan-list-v610) for complete behavior.
 1. `ScPri` - enables/disables priority-channel support during scanning.
 1. `PriCh1` - sets priority channel 1️⃣
 1. `PriCh2` - sets priority channel 2️⃣
@@ -119,7 +124,7 @@ The number in front of each menu item description is the **_menu item number_** 
    * `SOUND`: keep the normal startup sound behavior with no welcome screen
    * `MESSAGE`: show the configured welcome message only
    * `VOLTAGE`: show the battery voltage and estimated percentage
-   * `LOGO`: show the custom 128x64 boot logo uploaded with [UV Studio](./UV-Studio#custom-boot-logo)
+   * `LOGO`: show the custom 128x64 boot logo uploaded with [UV Studio](./UV-Studio#boot-logo)
    * `NONE`: skip the startup display
 1. `BLTime` - backlight duration
 1. `BLMin` - minimal backlight brightness, when the screen backlight turns OFF it will go dim to this value
@@ -148,6 +153,10 @@ The number in front of each menu item description is the **_menu item number_** 
    * DUAL RX RESPOND - listens to both frequencies, if signal is received on the secondary frequency it locks to it for a couple of seconds so you can respond to the call (`DWR`)
    * CROSS BAND - always transmits on the primary and listens on the secondary frequency (`XB`)
    * MAIN TX DUAL RX - always transmits on the primary, listens to both (`DW`)
+   * FULL RX RESPOND - starting with `v6.1.0`, watches both displayed VFOs plus the valid channels configured in `PriCh1` and `PriCh2`. A received priority channel is promoted to the display so you can respond on it (`FR`)
+   * MAIN TX FULL RX - starting with `v6.1.0`, watches the same VFOs and priority channels, but transmission remains fixed on the selected main VFO (`FW`)
+
+   The two Full Watch modes show `TRIPLE WATCH` with one usable priority channel or `QUAD WATCH` with two. A priority channel is ignored when it is unset, invalid, duplicated, or already displayed on a VFO. See [Full Watch: FR and FW](./Radio-operation#full-watch-fr-and-fw).
 1. `Sql` - squelch sensitivity level
 1. `SetPwr` - sets USER Power
    * LOW 1 (< ~20 mW)
@@ -215,11 +224,11 @@ The number in front of each menu item description is the **_menu item number_** 
    * `MATRIX`: show a matrix-style animated idle screen
 
    `SetSav` is active only when `BLTime` uses a timed backlight duration. It is suspended during RX, TX, PTT, BEAM, and active FM scanning.
-1. `SetCfg` - selects the configuration bank used by the running firmware in Multiboot-capable `v6.0.0` builds.
+1. `SetCfg` - selects the configuration bank used by the running firmware in Multiboot-capable builds.
    * `CFG M`: Main configuration bank
    * `CFG 1` to `CFG 4`: configuration banks associated with firmware slots 1 to 4
 
-   Press `M` twice to confirm a different bank. The radio restarts so the bank is mapped before any channels or settings are loaded. The firmware slot does not change. Confirming the bank already in use is a no-op. See [Multiboot and Multiconfig](./Multiboot-and-Multiconfig#using-setcfg).
+   Press `M`, then press `M` again at `SURE?` to confirm a different bank. Current builds stop any active scan or broadcast-FM session, load the selected bank immediately, reconfigure the display and VFOs, and return to the main screen without restarting. The running firmware slot does not change. Confirming the bank already in use is a no-op. See [Multiboot and Multiconfig](./Multiboot-and-Multiconfig#using-setcfg).
 
 ## Hidden menu
 

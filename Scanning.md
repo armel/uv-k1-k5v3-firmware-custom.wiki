@@ -11,6 +11,7 @@ For day-to-day VFO/channel operation, see [Radio operation](./Radio-operation). 
 
 * [Frequency scanning](#frequency-scanning)
 * [Memory channels scanning](#memory-channels-scanning)
+* [MIX scan list](#mix-scan-list-v610)
 * [Scan engine mode: NORMAL vs FAST](#scan-engine-mode-normal-vs-fast)
 * [Scan indicators and detection](#scan-indicators-and-detection)
 * [Frequency copy and DCS / CTCSS scanning](#frequency-copy-and-dcs--ctcss-scanning)
@@ -36,7 +37,7 @@ To start a frequency scan, switch a VFO to frequency mode. Set a start frequency
 
 The `ScnRng` function is also supported by the spectrum analyzer. If you have already enabled `ScnRng`, just start the [spectrum analyzer](./Spectrum-analyzer).
 
-If you use [Air Copy](./Advanced-features#air-copy) and transfer `Settings`, the VFO area is included. This also copies the source radio's current `ScnRng` boundary frequencies to the target radio.
+If you use [AirCopy](./AirCopy) and transfer `Settings`, the VFO area is included. This also copies the source radio's current `ScnRng` boundary frequencies to the target radio.
 
 ### Excluding frequencies in ScnRng
 
@@ -61,6 +62,8 @@ The radio provides **24 scan lists**. Each memory channel can be assigned to:
 * `ALL`: the channel is included in all scan lists
 
 A memory channel can belong to only one of these states at a time.
+
+`MIX` is an active scan mode, not another per-channel assignment. It combines several of the numbered lists; see [MIX scan list](#mix-scan-list-v610).
 
 ### Assigning a Channel to a Scan List
 
@@ -96,6 +99,7 @@ Memory scan always uses one **active scan list**.
 The currently active list is shown at the top-left of the screen while scanning:
 
 * `01` to `24` for a numbered list
+* `MIX` for the saved combination of selected lists, starting with `v6.1.0`
 * `ALL` for all listed channels
 
 If the selected list has a name, that short name is displayed instead of the number.
@@ -119,6 +123,7 @@ The active scan list can be changed without stopping the scan.
 * `F + navigation key`: browse through scan lists while scanning (`UP` / `DOWN` on UV-K5, `LEFT` / `RIGHT` on UV-K1)
 * keypad direct entry:
   * `01` to `24`: select that scan list directly
+  * `25`: select `MIX`, starting with `v6.1.0`
   * `00`: select `ALL`
 
 If the requested list is empty, the radio beeps and jumps to the next valid, non-empty list.
@@ -126,6 +131,29 @@ If the requested list is empty, the radio beeps and jumps to the next valid, non
 When a memory scan switches lists, the list name temporarily replaces the progress gauge. In `v5.9.0`, scan resumption is held while that name is actually visible, so the hidden gauge and the current scan position cannot drift apart and then jump forward when the gauge returns.
 
 This short hold applies only to memory scan. Frequency scan and `ScnRng` may still arm the same overlay countdown through their controls, but they do not display a scan-list name and therefore continue without an unexplained pause.
+
+### MIX scan list (v6.1.0)
+
+`MIX` scans several numbered lists as one combined set without changing the list assigned to any channel. A channel is included when:
+
+* it belongs to one of the numbered lists enabled in the `MIX` editor, or
+* its channel assignment is `ALL`
+
+Channels assigned to `OFF` remain excluded. A channel still has only one assignment (`OFF`, `01` to `24`, or `ALL`); `MIX` stores a separate selection mask describing which numbered lists should be combined.
+
+To configure `MIX`:
+
+1. Open `ScList`.
+1. Select `MIX` and press `M`.
+1. Use the navigation keys to move through lists `01` to `24`, or enter a two-digit list number to jump directly to it.
+1. Press `M` to toggle the highlighted list `ON` or off.
+1. Press `EXIT` to save the selection and make `MIX` the active scan mode.
+
+The editor shows the selected-list count as `NN/24`. At least one list must remain enabled; attempting to disable the last selected list produces an error beep.
+
+The normal scan-list sequence becomes `01` through `24`, then `MIX`, then `ALL`. During an active memory scan, enter `25` to select `MIX` directly or `00` to select `ALL`. If the resulting `MIX` contains no valid scannable channel, the radio beeps and advances to the next valid mode.
+
+The saved `MIX` mask is part of the radio settings and is included in an [AirCopy](./AirCopy) `Settings` transfer.
 
 ### Changing Scan Direction
 
@@ -235,6 +263,7 @@ Current fast-scan builds can show a small RSSI sparkline while scanning. It is a
 During memory scan, the scan-list indicator keeps showing the active list:
 
 * `01` to `24`
+* `MIX`, starting with `v6.1.0`
 * `ALL`
 * the 3-character scan-list name, when the list has one
 
@@ -268,4 +297,5 @@ There is another way to scan for a DCS / CTCSS code. Choose the desired frequenc
 * [Button functions](./Button-functions)
 * [Spectrum analyzer](./Spectrum-analyzer)
 * [Advanced features](./Advanced-features)
+* [AirCopy](./AirCopy)
 * [Troubleshooting](./Troubleshooting)

@@ -15,7 +15,7 @@ In many cases, the long press duplicates the `F+` action, but some buttons have 
 * `F+` means: press `F #`, then press the target button
 * navigation labels may be `UP` / `DOWN` or `LEFT` / `RIGHT`, depending on the model and `SetNav`
 * the programmable shortcuts are listed in [Custom button functions](#custom-button-functions)
-* in Fusion `v5.9.0`, pressing `F` and then **holding** a side button opens the [side-key action picker](#side-key-action-picker)
+* introduced in Fusion `v5.9.0` and available in the current v6 editions, pressing `F` and then **holding** a side button opens the [side-key action picker](#side-key-action-picker)
 
 ## Front keypad
 
@@ -103,14 +103,14 @@ The keypad lock always disables the front keypad, except that long-pressing `F #
 * short press - user programmable in the menu: `F1Shrt`
 * long press - user programmable in the menu: `F1Long`
 * `F` then short press - increases the Step value in VFO mode
-* `F` then hold - opens the side-key action picker in Fusion `v5.9.0`
+* `F` then hold - opens the side-key action picker
 
 ### `Side button 2️⃣`
 * short press - user programmable in the menu: `F2Shrt`
 * long press - user programmable in the menu: `F2Long`
 * this button can also be used to send the `1750 Hz` tone by holding it together with the `PTT` button
 * `F` then short press - decreases the Step value in VFO mode
-* `F` then hold - opens the side-key action picker in Fusion `v5.9.0`
+* `F` then hold - opens the side-key action picker
 
 ### Side-key action picker
 
@@ -160,8 +160,8 @@ Available functions:
 * VFO A VFO B - change main VFO to upper/lower
 * VFO MEM - change current VFO mode, frequency mode or memory channel mode
 * MODE - switch to the next demodulation mode between [FM / AM / USB]
-* RX MODE - switch display mode between [DW / DWR / XB / MO]
-* MAIN ONLY - switch display mode between [DW / DWR / XB] and MO
+* RX MODE - cycle the receive mode through [MO / DWR / XB / DW / FR / FW] in builds with Full Watch; see [Full Watch: FR and FW](./Radio-operation#full-watch-fr-and-fw)
+* MAIN ONLY - toggle between MO and the previously selected receive mode, including FR or FW
 * PTT - switch PTT mode CLASSIC / ONEPUSH
 * WIDE NARROW - switch between WIDE and NARROW
 * MUTE - mutes speaker volume
@@ -169,7 +169,8 @@ Available functions:
 * POWER HIGH - temporarily switch to the maximum power of `5 W`
 * REMOVE OFFSET - temporarily remove the offset of a memory channel, if present
 * BEAM - opens BEAM transfer mode, when enabled in the build. BEAM can send the current VFO/memory-channel settings to another radio or receive settings from another radio.
-* FOX HUNT / BEACON - opens the radio-direction-finding screen, with a second mode that periodically transmits a Morse identification beacon.
+* FOX HUNT - opens the receive-only direction-finding application, when resident or available as an installed Labs app.
+* BEACON - opens the independent Morse beacon application, when resident or available as an installed Labs app.
 * RF LOG - opens the RX/TX history log, when enabled in the build. The log shows recent receive, monitor, and transmit sessions stored in external flash.
 
 ### BEAM action
@@ -186,9 +187,9 @@ In BEAM mode:
 
 `BEAM RX` waits for a BEAM packet from another radio. When a valid packet is received, the radio saves it to the first free memory channel. If memory is full, the status shows `MEM FULL`. Pressing `EXIT` after a successful receive switches to the newly saved channel; otherwise it restores the previous VFO/channel state.
 
-### FOX HUNT / BEACON action
+### FOX HUNT action
 
-Assign `FOX HUNT / BEACON` to one of the customizable shortcuts (`F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, or `M Long`), then trigger that shortcut to open Fox Hunt on the selected VFO.
+Assign `FOX HUNT` to one of the customizable shortcuts (`F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, or `M Long`), then trigger that shortcut to open FoxHunt on the selected VFO.
 
 In Fox Hunt mode:
 
@@ -197,13 +198,18 @@ In Fox Hunt mode:
 * `3` cycles through `ATT 0`, `ATT 6`, `ATT 15`, `ATT 27`, `BYP`, and `BYP+`
 * `UP` / `DOWN` changes the receiver attenuation directly
 * `M` resets the peak, minimum, and signal-trend references
-* holding `F` for approximately 0.5 seconds locks or unlocks the Fox Hunt / Beacon controls; attenuation arrows remain available while Fox Hunt is locked
-* either side button switches to Beacon
-* `EXIT` leaves the feature
+* holding `F` for approximately 0.5 seconds locks or unlocks the FoxHunt controls; attenuation arrows remain available while locked
+* `EXIT` leaves FoxHunt
 
-In Beacon mode, keys `1`, `2`, `3`, and `4` adjust the TX window, silent interval, fox identifier, and keying mode (`TONE` / `CARR`). Either side button returns to Fox Hunt, while `EXIT` leaves the feature. Switching to Beacon starts the first transmission immediately. The same long `F` gesture locks or unlocks all Beacon controls, including during an active transmission.
+See [FoxHunt](./Fox-Hunt) for the screen readings, gain settings, controls, and direction-finding guidance.
 
-See [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon) for the screen readings, Beacon identification, transmit protections, saved settings, and safety information.
+### BEACON action
+
+Assign `BEACON` to one of the customizable shortcuts, then trigger that shortcut to start the independent Beacon application. Beacon starts its first transmission immediately.
+
+Keys `1`, `2`, `3`, and `4` adjust the TX window, silent interval, fox identifier, and keying mode (`TONE` / `CARR`). Holding `F` for approximately 0.5 seconds locks or unlocks all Beacon controls, including during an active transmission. `M` stops the current transmission and starts a fresh idle interval; `EXIT` stops safely and leaves Beacon.
+
+See [Beacon](./Beacon) for identification, timing, transmit protections, saved settings, and safety information.
 
 ### RF LOG action
 
@@ -234,7 +240,8 @@ The radio keeps up to 512 traffic entries visible in the log view. Session separ
 * [Menu](./Menu)
 * [Radio operation](./Radio-operation)
 * [Scanning](./Scanning)
-* [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon)
+* [FoxHunt](./Fox-Hunt)
+* [Beacon](./Beacon)
 * [Advanced features](./Advanced-features)
 * [Overlay apps](./Overlay-apps)
 * [Overlay applications](./Overlay-applications)

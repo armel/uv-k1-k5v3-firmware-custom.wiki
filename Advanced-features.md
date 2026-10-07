@@ -3,7 +3,7 @@
 
 # Advanced features
 
-This page covers specialized or optional features that are not needed for basic radio operation: Air Copy, BEAM, Fox Hunt / Beacon, RF log, RescueOps, UV Studio, the standalone K5Viewer and UVTools2 tools, Resume Mode, the built-in game, and the research-oriented TX unlock procedure. Multiboot and overlay apps now have their own detailed pages.
+This page covers specialized or optional features that are not needed for basic radio operation: BEAM, RF log, RescueOps, UV Studio, Resume Mode, the built-in game, and the research-oriented TX unlock procedure. AirCopy, FoxHunt, Beacon, Multiboot, and overlay apps have their own detailed pages.
 
 For day-to-day radio usage, see [Radio operation](./Radio-operation). For scan-related features, see [Scanning](./Scanning).
 
@@ -12,76 +12,24 @@ For day-to-day radio usage, see [Radio operation](./Radio-operation). For scan-r
 
 ## On this page
 
-* [Air Copy](#air-copy)
+* [AirCopy](#aircopy)
 * [Multiboot, Multiconfig, and overlay apps](#multiboot-multiconfig-and-overlay-apps)
 * [BEAM transfer mode](#beam-transfer-mode)
-* [Fox Hunt / Beacon](#fox-hunt--beacon)
+* [FoxHunt](#foxhunt)
+* [Beacon](#beacon)
 * [RF log](#rf-log)
 * [RescueOps](#rescueops)
 * [Game](#game)
 * [UV Studio](#uv-studio)
-* [Standalone K5Viewer and UVTools2](#standalone-k5viewer-and-uvtools2)
 * [Resume Mode](#resume-mode)
 * [TX on all bands](#tx-on-all-bands)
 * [Related pages](#related-pages)
 
-## Air Copy
+## AirCopy
 
-Air Copy is activated by holding `PTT` + `SIDE BUTTON 2️⃣` while turning on the radio, then releasing all keys.
+AirCopy transfers memory banks and settings between compatible radios. `v6.0.0` added acknowledged blocks, retries, duplicate handling, and `All (Mem+Set)`. `v6.1.0` adds multi-block frames, comparison and skipping of identical blocks, cable transport, and protected external-Flash cloning in the Transfer edition.
 
-This feature allows you to copy part of the radio memory, or the radio settings, from one radio (source) to another (target) using FSK modulation. By default, transmission takes place on the LPD band (`434.000 MHz`) at very low power (a few milliwatts).
-
-Use `UP` / `DOWN` to select one section:
-
-* `MEM 001 - 128`
-* `MEM 129 - 256`
-* `MEM 257 - 384`
-* `MEM 385 - 512`
-* `MEM 513 - 640`
-* `MEM 641 - 768`
-* `MEM 769 - 896`
-* `MEM 897 - 1024`
-* `Settings`
-* `All (Mem+Set)`
-
-Then:
-
-1. Decide which section you want to transfer, then select that same section on both radios.
-1. On the target radio, press `EXIT` to start receiving first.
-1. Only after that, on the source radio, press `M` to start sending.
-
-The receiving radio must be placed in reception before the sending radio starts transmitting.
-
-Each memory section transfers one bank of `128` memory channels, including the related channel data, names, and attributes. The `Settings` entry transfers radio settings, scan-list names, and the VFO area used by features such as `ScnRng` and Fox Hunt / Beacon. This means the source radio's scan-range boundary frequencies and saved Fox Hunt / Beacon preferences are also replicated when you copy `Settings`.
-
-`All (Mem+Set)` copies all eight memory banks and `Settings` in one continuous transfer. During this mode, the title changes to show the memory bank or settings section currently being copied.
-
-### Reliable transfers in v6.0.0
-
-Air Copy in `v6.0.0` uses an acknowledged block protocol:
-
-* the source sends one `64-byte` data block and waits for an `ACK` before advancing
-* the target checks the packet framing, offset, and CRC before writing it
-* the target requests `RESEND` after a damaged or unexpected block
-* the source automatically retries an unacknowledged or explicitly rejected block up to three times
-* duplicate packets are acknowledged again without being written twice, which also recovers from a lost ACK
-
-This makes isolated RF errors recoverable during the same transfer instead of forcing an immediate restart of the complete section. Both radios should use `v6.0.0` or another compatible ACK/RESEND Air Copy build.
-
-Because the receiving radio now transmits ACK/RESEND control packets, both radios transmit briefly on the selected Air Copy frequency. Make sure that frequency and its use are permitted in your location.
-
-The Air Copy screen shows a progress gauge and detailed status:
-
-* `TX` and `RT` while sending: transfer percentage and retry count
-* `RX` and `ER` while receiving: transfer percentage and receive-error count
-* `AIR COPY OK` when every selected block has been acknowledged
-* `AIR COPY FAIL` if the retry or receive timeout is exhausted
-
-For a memory bank, the transfer is done in `68` Air Copy blocks of `64` bytes. For `Settings`, it now uses `12` blocks because the VFO area is included.
-
-If the transfer still fails after automatic recovery, leave both radios on the same selection, start the target again with `EXIT`, and repeat from the source with `M`. Reducing the distance or moving away from interference may help.
-
-![Air Copy](https://github.com/user-attachments/assets/93307d28-c2e2-4fe3-8bae-fad7f6e817ad)
+See [AirCopy](./AirCopy) for edition availability, controls, protocol compatibility, radio transfers, `CABLE COPY`, and `Flash 2M` safety information.
 
 ## Multiboot, Multiconfig, and overlay apps
 
@@ -92,7 +40,7 @@ If the transfer still fails after automatic recovery, leave both radios on the s
 
 ## BEAM transfer mode
 
-BEAM is an optional direct transfer mode for one VFO or memory channel. Unlike Air Copy, which transfers memory banks or settings sections, BEAM is meant for quickly sharing the currently selected setup with another compatible radio.
+BEAM is an optional direct transfer mode for one VFO or memory channel. Unlike [AirCopy](./AirCopy), which transfers memory banks or settings sections, BEAM is meant for quickly sharing the currently selected setup with another compatible radio.
 
 Assign `BEAM` to one of the customizable shortcuts (`F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, or `M Long`), then trigger that shortcut to open BEAM mode.
 
@@ -108,13 +56,13 @@ In BEAM mode:
 
 See [Button functions](./Button-functions#beam-action) for the shortcut-level details.
 
-## Fox Hunt / Beacon
+## FoxHunt
 
-`FOX HUNT / BEACON` is an optional programmable action for radio-direction-finding activities. Fox Hunt provides a dedicated receive screen with calibrated `dBm`, S-meter and peak readings, signal trend, selectable attenuation, two gauge styles, and optional audio guidance. Beacon periodically transmits the configured identification message in Morse on the active TX VFO.
+[FoxHunt](./Fox-Hunt) is a receive-only signal-strength and direction-finding application. Since `v6.0.0`, it has its own `FOX HUNT` shortcut action. It is resident in FieldOps and available as an installable overlay app in Labs.
 
-Beacon begins transmitting as soon as that sub-mode is selected, so the frequency, power, antenna, transmit permissions, and applicable regulations must be checked first.
+## Beacon
 
-See [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon) for setup, controls, transmission safeguards, saved settings, and the full safety notice.
+[Beacon](./Beacon) is a separate ARDF-style Morse transmitting application with its own `BEACON` shortcut action and safety requirements. It is resident in FieldOps and available as a separate installable overlay app in Labs.
 
 ## RF log
 
@@ -156,7 +104,11 @@ I would like to clarify that I am not an expert in emergency services; however, 
 
 ### Overview
 
-The RescueOps feature has been specifically developed to integrate into a communication system designed for first responders (firefighters, etc.). It does not include the bandscope or FM broadcast reception, which are likely unnecessary in this context. However, it includes support for Air Copy (potentially useful in the field, away from a PC), NOAA weather broadcasts (for North America), and enhanced Flashlight functionality, which can be set to fixed, blinking, or SOS modes. Additionally, a new menu has been added: `SetKey`. This menu allows users to select which key activates RescueOps mode when the transceiver starts. By default the key is `MENU`, but it can also be `UP`, `DOWN`, `EXIT`, or `* SCAN`.
+The RescueOps feature has been specifically developed to integrate into a communication system designed for first responders (firefighters, etc.). It adds restricted field controls and enhanced Flashlight behavior, which can be set to fixed, blinking, or SOS modes. The `SetKey` menu selects the startup key used with `PTT` to enter or leave RescueOps mode. By default the key is `MENU`, but it can also be `UP`, `DOWN`, `EXIT`, or `* SCAN`.
+
+The RescueOps flashlight action cycles through off, fixed, blinking, and SOS behavior when pressed repeatedly. Starting with `v6.1.0`, if the flashlight has remained active for at least approximately `2.5 seconds` since the previous press, the next press turns it off directly instead of continuing to the next pattern. This makes a later single press a predictable off control while preserving rapid pattern selection.
+
+In the official `v6.0.0` family, RescueOps is included in `FieldOps` and `Labs`. AirCopy is a separate capability provided by `Transfer` and `Labs`; enabling RescueOps does not by itself enable AirCopy.
 
 ### Usage
 
@@ -203,39 +155,23 @@ This game has no ambition beyond fun. The idea was simply to explore what is pos
 
 [https://armel.github.io/uvstudio/](https://armel.github.io/uvstudio/)
 
-It combines the capabilities previously split between K5Viewer and UVTools2:
+It provides the radio's browser-based viewing, control, maintenance, and recovery workflows:
 
 * live `128x64` screen mirroring
 * virtual UV-K1 and UV-K5 keypads with supported short and long presses
 * compatible RF-log streaming, analytics, and CSV export
-* firmware flashing
+* firmware flashing from stable edition catalogs, the rolling development build, or a local file
+* Multiboot firmware-slot and Labs overlay-app management
 * calibration backup and restore
 * custom boot-logo upload and download
+* in `v1.6.0`, Labs-only external-Flash backup/restore and guided factory-software recovery
 
 It uses `Web Serial` and runs locally in a compatible desktop browser without an installation, server, or account.
 
 > [!IMPORTANT]
 > Viewer key control does not provide remote TX. UV Studio cannot start a transmission, and its on-screen `PTT` does not transmit.
 
-See [UV Studio](./UV-Studio) for requirements, radio modes, safety information, and the complete workflows.
-
-## Standalone K5Viewer and UVTools2
-
-UV Studio is intended to become the main browser-based companion for the firmware. The standalone tools remain available during the transition and can still be used for existing workflows.
-
-### K5 Viewer
-
-[K5Viewer](https://armel.github.io/k5viewer/) mirrors the live radio display and sends supported non-TX key presses from the computer keyboard or virtual keypad. It works through either the radio `USB-C` connection or a compatible Baofeng/Kenwood-style `double-jack` USB-to-Serial cable.
-
-Current firmware builds keep K5Viewer synchronized with `SetSav` screen-saver frames. Builds that enable the optional RX/TX-log bridge can also stream recent RF-log rows to compatible viewer tooling.
-
-[Demo video](https://github.com/user-attachments/assets/62f67980-6f86-4b6f-b900-c293655a919c)
-
-### UVTools2
-
-[UVTools2](https://armel.github.io/uvtools2/) provides the original standalone firmware flashing, calibration backup/restore, and custom boot-logo tools.
-
-See [UVTools2 web tool](./UVTools2-web-tool) for its existing documentation.
+See [UV Studio](./UV-Studio) for version status, edition requirements, radio modes, safety information, and the complete workflows.
 
 ## Resume Mode
 
@@ -277,11 +213,12 @@ Credits: [Tunas1337 / UV-K5-Modded-Firmwares](https://github.com/Tunas1337/UV-K5
 * [Getting started](./Getting-started)
 * [Radio operation](./Radio-operation)
 * [Scanning](./Scanning)
-* [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon)
+* [FoxHunt](./Fox-Hunt)
+* [Beacon](./Beacon)
+* [AirCopy](./AirCopy)
 * [Menu](./Menu)
 * [UV Studio](./UV-Studio)
 * [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
 * [Overlay apps](./Overlay-apps)
-* [UVTools2 web tool](./UVTools2-web-tool)
 * [Button functions](./Button-functions)
 * [Troubleshooting](./Troubleshooting)

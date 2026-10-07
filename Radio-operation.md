@@ -5,7 +5,7 @@
 
 This page covers the day-to-day operation of the transceiver: switching between VFO and memory mode, reading the status bar, understanding TX restrictions, and managing sleep behavior.
 
-For scan-related features, see [Scanning](./Scanning). For browser-based live viewing and maintenance, see [UV Studio](./UV-Studio). For Air Copy, RescueOps, the standalone K5Viewer and UVTools2 tools, Resume Mode, the built-in game, and the research-oriented TX unlock procedure, see [Advanced features](./Advanced-features).
+For scan-related features, see [Scanning](./Scanning). For browser-based live viewing and maintenance, see [UV Studio](./UV-Studio). For radio-to-radio copying, see [AirCopy](./AirCopy). For RescueOps, Resume Mode, the built-in game, and the research-oriented TX unlock procedure, see [Advanced features](./Advanced-features).
 
 > [!WARNING]
 > Do not use Quansheng CPS. It overwrites custom settings.
@@ -40,7 +40,7 @@ Each VFO can operate independently in either frequency mode or channel mode. To 
 
 In `frequency mode`, you manually enter the frequency with the keypad. You can also change different options for that VFO in the menu (the first 13 menu entries). Once the VFO is set up, the settings can be saved to a memory channel by going into the `ChSave` menu and choosing the target memory channel.
 
-In `channel mode`, you can switch between saved memory channels. Memory channels can be added manually as mentioned above or programmed from a computer with the `CHIRP` driver provided with each firmware release. See [Programming with CHIRP](./Programming-with-CHIRP) for the dedicated `Fusion` workflow.
+In `channel mode`, you can switch between saved memory channels. Memory channels can be added manually as mentioned above or programmed from a computer with the `CHIRP` driver provided with each firmware release. See [Programming with CHIRP](./Programming-with-CHIRP) for the dedicated F4HWN workflow.
 
 For frequency scan, memory scan, `ScnRng`, and DCS / CTCSS scanning, see [Scanning](./Scanning).
 
@@ -59,7 +59,20 @@ At the top of the screen, on the first line, is the status bar. It displays a lo
 |![7](https://github.com/user-attachments/assets/5abe40a1-4092-449b-b5e1-7074d5111d86) | The `ALL` icon and `><` mean you are currently scanning all listed channels, OP means PTT is set to ONEPUSH, the Light icon means the manual Backlight control is activated, and you see the battery percentage. |
 
 > [!NOTE]
-> About `RxMode`, `MO` means MAIN ONLY, `DW` means MAIN TX / DUAL RX, `DWR` means DUAL RX RESPOND, and `XB` means CROSS BAND.
+> About `RxMode`, `MO` means MAIN ONLY, `DW` means MAIN TX / DUAL RX, `DWR` means DUAL RX RESPOND, `XB` means CROSS BAND, `FR` means FULL RX RESPOND, and `FW` means MAIN TX / FULL RX.
+
+On Multiconfig builds with hot bank switching, the left side of the status bar normally shows the active configuration bank: `CM` for `CFG M`, or `C1` to `C4`. This replaces the `PS` indicator shown in some older screenshots. The label is temporarily hidden when that status-bar area is used for scan or NOAA information, an active RX/TX timer, or the RF Log filter. You can always verify the independent firmware-slot and configuration-bank values on the `SysInf` identity page.
+
+## Full Watch: FR and FW
+
+Available starting with `v6.1.0`, Full Watch extends ordinary dual watch beyond the upper and lower VFO. It also watches the memory channels selected in `PriCh1` and `PriCh2`:
+
+* `FULL RX RESPOND` (`FR`) watches all available entries. When a signal is received on a priority channel, that channel is promoted to the display and the displaced VFO continues in the background. PTT can therefore respond on the promoted channel.
+* `MAIN TX FULL RX` (`FW`) performs the same receive watch, but PTT remains fixed on the VFO selected as main.
+
+With one usable priority channel, the radio displays `TRIPLE WATCH`; with two, it displays `QUAD WATCH`, followed by the watched channel numbers. A priority channel is skipped when it is unset, invalid, the same as the other priority channel, or already loaded in either displayed VFO. Full Watch does not require `ScPri` to be enabled: it uses the channels configured in `PriCh1` and `PriCh2` directly.
+
+Choose either mode in `RxMode`, or cycle through the available receive modes with a shortcut assigned to `RX MODE`. Scanning temporarily takes over the receiver, so the `FR` / `FW` indicator and Full Watch cycle resume after the scan ends.
 
 ## Battery display, type, and calibration
 
@@ -141,7 +154,7 @@ Available modes are:
 * `LOGO+`: show the custom boot logo with a scrolling effect
 * `MATRIX`: show a matrix-style animated idle screen
 
-The logo modes use the same `128x64` logo uploaded with [UV Studio](./UV-Studio#custom-boot-logo).
+The logo modes use the same `128x64` logo uploaded with [UV Studio](./UV-Studio#boot-logo).
 
 The screen saver is intentionally suspended during active radio work: RX, TX, PTT, BEAM, and active FM scanning. It can display on the main radio screen and FM broadcast screen when the radio is idle. Pressing a key wakes the normal screen.
 
@@ -161,7 +174,7 @@ then your radio will automatically enter sleep mode. You will be notified 10 sec
 
 Note that sleep mode will be activated even if you are scanning, as long as no reception occurs.
 
-Fox Hunt and Beacon are deliberate exceptions in `v5.9.0`: while either mode is active, the radio ignores `SetOff` and remains in that mode until you explicitly leave it. The normal backlight timeout still operates. See [Fox Hunt and Beacon](./Fox-Hunt-and-Beacon#transmission-protections).
+FoxHunt and Beacon are deliberate exceptions: while either application is active, the radio ignores `SetOff` until you explicitly leave it. The normal backlight timeout still operates. See [FoxHunt](./Fox-Hunt) and [Beacon](./Beacon).
 
 Once in sleep mode:
 

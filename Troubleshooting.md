@@ -34,7 +34,7 @@ See also: [Programming with CHIRP](./Programming-with-CHIRP), [Getting started](
 Check these points:
 
 1. make sure your firmware build includes logo support
-1. upload the logo with [UV Studio](./UV-Studio#custom-boot-logo) while the radio is started normally
+1. upload the logo with [UV Studio](./UV-Studio#boot-logo) while the radio is started normally
 1. open menu `POnMsg` and select `LOGO`
 1. restart the radio after changing the setting
 
@@ -188,7 +188,7 @@ Check these menus:
 
 If `SetOff` is not `OFF`, the radio can enter sleep mode after inactivity even while scanning, as long as no reception occurs.
 
-In `v5.9.0`, Fox Hunt and Beacon intentionally ignore `SetOff`. If the radio remains awake in either of those modes, leave Fox Hunt / Beacon with `EXIT` before diagnosing the inactivity timer.
+FoxHunt and Beacon intentionally ignore `SetOff`. If the radio remains awake in either application, leave it with `EXIT` before diagnosing the inactivity timer. Since `v6.0.0`, they are independent applications.
 
 See also: [Radio operation](./Radio-operation#about-the-setoff-menu).
 
@@ -215,9 +215,9 @@ Check these possibilities:
 1. `SetLck` may also lock the programmable side-button / `M Long` actions, the `PTT`, or both
 1. RescueOps mode disables most long presses and `F` key combinations
 1. some actions differ between `F+` and long press
-1. in Fusion `v5.9.0`, `F` followed by a short side-button press still adjusts Step, while `F` followed by holding that side button opens the action picker
+1. `F` followed by a short side-button press adjusts Step, while `F` followed by holding that side button opens the action picker in current v6 editions
 
-See also: [Button functions](./Button-functions) and [Advanced features](./Advanced-features#rescueops).
+See also: [Button functions](./Button-functions), [FoxHunt](./Fox-Hunt), [Beacon](./Beacon), and [Advanced features](./Advanced-features#rescueops).
 
 ## Understanding Power and SetPwr: Per-Channel vs Global TX Power
 
@@ -234,7 +234,6 @@ This mechanism makes it possible to change the effective power of multiple chann
 * [Getting started](./Getting-started)
 * [Programming with CHIRP](./Programming-with-CHIRP)
 * [UV Studio](./UV-Studio)
-* [UVTools2 web tool](./UVTools2-web-tool)
 * [Radio operation](./Radio-operation)
 * [Scanning](./Scanning)
 * [Advanced features](./Advanced-features)
