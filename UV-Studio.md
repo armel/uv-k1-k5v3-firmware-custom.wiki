@@ -16,12 +16,14 @@ UV Studio communicates directly with the radio through the `Web Serial` API. Rad
 
 ## Version status
 
-UV Studio `v1.6.0` accompanies the stable firmware `v6.1.0`. In addition to the v6 firmware catalog, Multiboot slot management, and versioned official overlay-app catalog, it adds:
+UV Studio `v1.7.0` accompanies the stable firmware `v6.1.0`. In addition to the v6 firmware catalog, Multiboot slot management, and versioned official overlay-app catalog, it provides:
 
 * a reorganized interface that groups calibration backup/restore and boot-logo download/upload
 * full `2 MiB` external-Flash backup and restore for compatible Labs builds
 * CRC32 comparison and verification for faster, safer external-Flash restoration
 * guided restoration of the reconstructed factory external Flash followed by the correct stock firmware for UV-K1 or UV-K5 V3
+* version checks for installed Multiboot firmware and Labs apps, with an `Up to date` indicator or a one-click update when a newer compatible catalog build is available
+* explicit reporting when an installed app does not match the detected Labs firmware version
 
 ## Requirements
 
@@ -59,8 +61,8 @@ UV Studio provides:
 * export of stored RF Log activity to CSV
 * firmware installation from the official catalog, the rolling development build, or a local `.bin` file
 * direct download of the matching CHIRP driver for stable versioned F4HWN firmware
-* installation, validation, naming, erasure, and configuration reset of Multiboot firmware slots
-* installation and removal of Labs overlay apps from a versioned official catalog or local `.app` files
+* installation, validation, naming, updating, erasure, and configuration reset of Multiboot firmware slots
+* installation, updating, and removal of Labs overlay apps from a versioned official catalog or local `.app` files
 * calibration backup and restore
 * custom boot-logo download, preview, conversion, and upload
 * external-Flash backup, restore, and guided factory-software recovery in `v1.6.0`
@@ -131,6 +133,8 @@ Each populated slot has two independent maintenance actions:
 * `Erase FW` removes the stored firmware image but does not reset that slot's configuration bank.
 * `Reset config` erases the channels and settings bank associated with that slot but leaves its firmware image installed.
 
+After the table is refreshed, UV Studio compares each recognized F4HWN slot with the latest stable catalog build for the same edition. The `Update` column shows `Up to date` when the versions match, or offers `Update to v…` when a newer build is available. Updating downloads that catalog image and runs the normal confirmed erase, write, and full-CRC verification flow; it does not reset the slot's configuration bank.
+
 See [Multiboot and Multiconfig](./Multiboot-and-Multiconfig) for `Main`, slot selection, configuration banks, `SetCfg`, and recovery behavior.
 
 ## Apps (Labs)
@@ -143,7 +147,7 @@ The `Apps` view manages the 16 experimental overlay-app slots in the Labs editio
 1. Select the target slot and choose `Install app`.
 1. On the radio, use `F + 7`, select the app, and press `M`.
 
-UV Studio shows the app name, version, size, and validation status. Deleting an app erases only that app slot.
+UV Studio shows the app name, version, size, and validation status. It detects the running Labs version and compares installed apps with the matching versioned catalog. The `Update` column shows `Up to date` for a current compatible app, or offers `Update to …` when a newer build is available; selecting it downloads and installs the replacement through the normal verified installation flow. An app built for another Labs firmware version is reported as incompatible instead of being presented as current. Deleting an app erases only that app slot.
 
 > [!IMPORTANT]
 > Overlay apps are tied to the firmware ABI, API level, RAM address, and capabilities. Select the app catalog version matching the installed firmware. Reinstall compatible apps after a firmware update when required.

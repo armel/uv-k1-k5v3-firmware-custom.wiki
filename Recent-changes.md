@@ -16,10 +16,10 @@ For the official release archive, see the [GitHub releases page](https://github.
 The `v6.1.0` Labs catalog adds six radio and diagnostic tools:
 
 * `APRS TX` sends an editable APRS position frame using Bell 202 AFSK at `1200 baud`.
-* `APRS RX` continuously decodes valid APRS frames and keeps the five most recent packets for browsing.
+* `APRS RX` continuously decodes valid APRS frames, keeps the five most recent packets for browsing, and lets the normal squelch gate optional speaker audio without gating the decoder.
 * `CW Decode` receives keyed-carrier Morse (A1A) from the RSSI envelope, with adaptive speed estimation, adjustable detection threshold, and optional receiver AGC.
 * `SSTV` receives 14 common modes and transmits the custom boot logo in the selected mode.
-* `EPIRB 406` receives and decodes first-generation Cospas-Sarsat distress-beacon messages without transmitting.
+* `EPIRB 406` receives and decodes first-generation Cospas-Sarsat distress-beacon messages without transmitting, including every location format defined by C/S T.001 Issue 4 Revision 11.
 * `SystemInfo` provides a scrolling, read-only report covering firmware, hardware, battery, memory, channel statistics, device identity, and project links.
 
 See [Overlay applications](./Overlay-applications) for setup, controls, saved settings, and transmission warnings.
@@ -65,6 +65,12 @@ This is a new protocol: both radios must run the same compatible firmware. See [
 The new `MIX` mode scans a saved selection of lists `01` to `24` as one combined set. Select `MIX` in `ScList`, press `M` to open the editor, toggle lists with `M`, and save with `EXIT`. The editor displays the number of selected lists, and at least one list must remain enabled.
 
 During an active memory scan, entering `25` selects `MIX`; `00` continues to select `ALL`. See [Scanning](./Scanning#mix-scan-list-v610).
+
+### UV Studio v1.7.0
+
+UV Studio `v1.7.0` checks the firmware and app versions already installed in the radio against the official catalogs. In the `Firmware Slots` and `Apps` tables, matching builds are marked `Up to date`; when a newer compatible catalog build exists, `Update to …` downloads it and runs the normal verified write flow in one operation.
+
+For Labs apps, UV Studio selects compatibility information from the detected running firmware version and explicitly identifies an app built for another Labs version. App updates keep the existing tagged per-app settings, while firmware-slot updates leave the associated configuration bank unchanged. See [Firmware Slots](./UV-Studio#firmware-slots) and [Apps (Labs)](./UV-Studio#apps-labs).
 
 ### UV Studio v1.6.0
 

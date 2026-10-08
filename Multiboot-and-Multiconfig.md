@@ -34,6 +34,8 @@ The four user slots live only in external Flash until selected. Installing or er
 
 Each slot accepts an application image up to `118 KiB`. UV Studio writes the image to external Flash, stores its size and CRC, then asks the radio to verify the complete image.
 
+After refreshing the table, UV Studio compares each recognized F4HWN slot with the latest stable catalog build for the same edition. The `Update` column marks an equal version `Up to date` or offers `Update to v…` for an older one. Selecting the update downloads the catalog image and runs the same confirmed erase, write, and full-CRC verification flow. The slot's associated configuration bank is not reset.
+
 `Erase FW` removes the external firmware image from that user slot. It does not erase the slot's configuration bank and does not affect a copy of that firmware already running in internal Flash.
 
 ## Selecting a firmware at startup

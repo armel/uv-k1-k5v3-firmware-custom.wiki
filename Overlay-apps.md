@@ -31,9 +31,9 @@ The `v6.1.0` catalog contains nineteen apps: radio and diagnostic tools such as 
 1. Choose the target app slot.
 1. Select `Install app` and wait for writing and verification to complete.
 
-UV Studio can refresh the slot table, show each app's name, version, size, and status, and delete an app without touching the rest of the radio.
+UV Studio can refresh the slot table, show each app's name, version, size, and status, and delete an app without touching the rest of the radio. It detects the running Labs version and checks installed apps against that version's official catalog. The `Update` column marks matching apps `Up to date`, offers `Update to …` for an older catalog build, and reports an app built for another Labs firmware version as incompatible.
 
-When an app is updated in place, its small per-app settings block is preserved and returned only to an app with the same name. Deleting an app also leaves this tagged settings block available for a later reinstallation of that app. Installing a different app in the slot does not expose the retained settings and starts the replacement app with its own defaults.
+Selecting `Update to …` downloads the compatible catalog file and runs the normal verified installation flow. When an app is updated in place, its small per-app settings block is preserved and returned only to an app with the same name. Deleting an app also leaves this tagged settings block available for a later reinstallation of that app. Installing a different app in the slot does not expose the retained settings and starts the replacement app with its own defaults.
 
 The app slots are numbered `1` to `16` in UV Studio and in the on-radio `F + 7` launcher.
 

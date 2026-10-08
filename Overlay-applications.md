@@ -117,11 +117,11 @@ The display reports `SENT`, `RECEIVED`, `MEM FULL`, or `ERROR` as appropriate. O
 
 ## EPIRB 406
 
-`EPIRB 406` is a receive-only decoder for first-generation Cospas-Sarsat 406 MHz distress-beacon messages. It displays the beacon's 15-hexadecimal identifier, country code, protocol, position when available, self-test/long/short status, internal or external position source, `121.5 MHz` homing flag, BCH validation results, burst RSSI, and decoder counters.
+`EPIRB 406` is a receive-only decoder for first-generation Cospas-Sarsat 406 MHz distress-beacon messages. It decodes every location format defined by C/S T.001 Issue 4 Revision 11, including standard, national, RLS, ELT(DT), and user-location messages. It displays the beacon's 15-hexadecimal identifier, country code, protocol, position when available, self-test/long/short status, internal or external position source, `121.5 MHz` homing flag, BCH validation results, burst RSSI, and decoder counters.
 
 Before launching the app, select FM with wide bandwidth on the receive VFO. `406.031 MHz` covers the first-generation channels from approximately `406.025` to `406.040 MHz`. Launch the app while no burst is in progress so that it can measure the noise floor. It detects a burst about `10 dB` above that floor and samples it for up to `900 ms`.
 
-The five most recent decoded messages are kept in RAM, newest first. The fixed heading shows the 15-hexadecimal identifier and, when the history contains several messages, the selected position such as `2/5`. Scrollable details show the country and protocol, coordinates, message type, BCH results, position source and flags, frame number, and burst RSSI. The two fixed bottom rows show the current receive frequency and tuning offset, live RSSI and noise floor, complete-frame and failed-capture counters, and the most recent `NOSYNC` or `CUT` error. Before the first frame, `WAITING...` blinks on screen.
+The five most recent decoded messages are kept in RAM, newest first. The fixed heading shows the 15-hexadecimal identifier and, when the history contains several messages, the selected position such as `2/5`. Scrollable details show the country and protocol, coordinates, position source and flags, message type, frame number, and burst RSSI. `RAW ID` identifies a spare location code and `CANCEL` an ELT(DT) cancellation message. The two fixed bottom rows show the current receive frequency and tuning offset, live RSSI and noise floor, compact complete-frame and failed-capture counters (`FR` and `ER`), the most recent `NS` or `CUT` error, and the selected message's BCH result. Before the first frame, `WAITING...` blinks on screen.
 
 | Key | Action |
 | --- | --- |
@@ -176,7 +176,7 @@ Mic-E and standard uncompressed positions are decoded into readable coordinates 
 | `2` | Clear the frame history and counters |
 | `EXIT` | Exit the application |
 
-The speaker is not needed for decoding and is off on first use. The speaker setting and frame view are saved; received frames are not retained after leaving the app. Packet sampling continues while the app is open, so key and screen updates can be briefly deferred during an incoming frame.
+The speaker is not needed for decoding and is off on first use. When enabled, it follows the radio's normal squelch setting, so received packets can be heard without leaving the speaker open on noise; `SQL 0` keeps it open. Squelch never gates the decoder itself. The speaker setting and frame view are saved; received frames are not retained after leaving the app. Packet sampling continues while the app is open, so key and screen updates can be briefly deferred during an incoming frame.
 
 ## CW Decode
 
