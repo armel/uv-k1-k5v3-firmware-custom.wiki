@@ -11,12 +11,13 @@ For the official release archive, see the [GitHub releases page](https://github.
 
 `v6.1.0` focuses on faster and safer data transfer, the new `MIX` scan-list mode, expanded Labs maintenance through UV Studio, new receive modes, and a substantially larger overlay-app catalog.
 
-### APRS, SSTV, EPIRB 406, and SystemInfo overlay apps
+### APRS, CW Decode, SSTV, EPIRB 406, and SystemInfo overlay apps
 
-`v6.1.0` Labs adds five radio and diagnostic tools:
+The `v6.1.0` Labs catalog adds six radio and diagnostic tools:
 
 * `APRS TX` sends an editable APRS position frame using Bell 202 AFSK at `1200 baud`.
 * `APRS RX` continuously decodes valid APRS frames and keeps the five most recent packets for browsing.
+* `CW Decode` receives keyed-carrier Morse (A1A) from the RSSI envelope, with adaptive speed estimation, adjustable detection threshold, and optional receiver AGC.
 * `SSTV` receives 14 common modes and transmits the custom boot logo in the selected mode.
 * `EPIRB 406` receives and decodes first-generation Cospas-Sarsat distress-beacon messages without transmitting.
 * `SystemInfo` provides a scrolling, read-only report covering firmware, hardware, battery, memory, channel statistics, device identity, and project links.

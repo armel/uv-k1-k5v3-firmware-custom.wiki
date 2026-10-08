@@ -3,7 +3,7 @@
 
 # Overlay applications
 
-This page describes the eighteen applications available for the `Labs` edition in `v6.1.0`: what they do and how to control them. For installation, compatibility, and developer information, see [Overlay apps](./Overlay-apps).
+This page describes the nineteen applications available for the `Labs` edition in `v6.1.0`: what they do and how to control them. For installation, compatibility, and developer information, see [Overlay apps](./Overlay-apps).
 
 > [!NOTE]
 > Navigation keys depend on the radio and the `SetNav` setting: `UP` / `DOWN` on UV-K5, or `LEFT` / `RIGHT` on UV-K1. In the tables below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
@@ -28,6 +28,7 @@ In most applications, `EXIT` closes the application and returns to the launcher 
 | `EPIRB 406` | Receive and decode first-generation Cospas-Sarsat 406 MHz beacon messages |
 | `APRS TX` | Send an APRS position packet from the selected transmit VFO |
 | `APRS RX` | Receive, decode, and browse APRS packets on the selected receive VFO |
+| `CW Decode` | Decode keyed-carrier Morse (A1A) from the selected receive VFO |
 | `SSTV` | Send the boot logo and receive monochrome SSTV pictures in 14 modes |
 | `SystemInfo` | Inspect firmware, hardware, battery, memory, and channel statistics |
 | `Breakout` | Brick-breaking game |
@@ -176,6 +177,30 @@ Mic-E and standard uncompressed positions are decoded into readable coordinates 
 | `EXIT` | Exit the application |
 
 The speaker is not needed for decoding and is off on first use. The speaker setting and frame view are saved; received frames are not retained after leaving the app. Packet sampling continues while the app is open, so key and screen updates can be briefly deferred during an incoming frame.
+
+## CW Decode
+
+`CW Decode` is a receive-only Morse decoder for keyed RF carriers (A1A). Because the BK4829 receiver has no CW/SSB beat-frequency oscillator, the app detects the carrier from the RSSI envelope instead of decoding an audio tone. The speaker and audio path remain muted. An audio-frequency Morse tone carried by a continuous FM or AM signal does not change the RSSI envelope and therefore is not what this app is designed to decode.
+
+Before launching the app, select the intended receive VFO and frequency. Keep the channel quiet during the approximately `1.2-second` `KEEP CHANNEL QUIET` calibration. Sending `VVV` first gives the adaptive timing estimator a clean pattern from which to settle. Its automatic start-up range is approximately `8` to `22 WPM`; key `2` can bias the initial estimate toward faster sending, or `F`, then `2` toward slower sending.
+
+The upper status row shows the live `RSSI`, adaptive `WPM` estimate, and detection threshold (`THR`). The bottom row shows the Morse pattern currently being assembled and the receive frequency. Scroll marks indicate text outside the visible area, a boxed `F` means that the next adjustable control will run in reverse, and `AGC` indicates that automatic receiver gain is enabled.
+
+| Key | Action |
+| --- | --- |
+| `UP/LEFT` or `DOWN/RIGHT` | Scroll the decoded-text history smoothly, one pixel at a time |
+| `*` | Switch between normal and compact decoded-text fonts |
+| `1` / `F`, then `1` | Increase/decrease the detection-threshold margin |
+| `2` / `F`, then `2` | Bias the current speed estimate toward faster/slower Morse |
+| `3` | Enable or disable receiver AGC, then repeat quiet-channel calibration |
+| `0` | Clear the decoded-text history |
+| `M` | Repeat quiet-channel calibration |
+| `F` | Arm or cancel the reverse direction for the next adjustable control |
+| `EXIT` | Save the settings and exit |
+
+The app recognizes letters `A`–`Z`, digits `0`–`9`, and the symbols `+`, `=`, and `/`; malformed or unsupported patterns appear as `?`. A normal word gap inserts a space when the next carrier starts. A silence of `15` dot units prepares a new line, also inserted when the next carrier starts. New input resumes automatic following after manual scrolling. The history holds up to `256` characters and discards the oldest complete display row when full.
+
+The font, threshold margin, and AGC mode are saved. The decoded text and learned timing are not retained after exit; timing is relearned on every launch. For transmitter tests, use the lowest practical power or attenuated/dummy-load coupling, choose a lawful quiet frequency, and avoid overloading the receiver.
 
 ## SSTV
 

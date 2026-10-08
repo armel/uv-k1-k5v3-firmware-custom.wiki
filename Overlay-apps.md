@@ -20,7 +20,7 @@ The radio provides `16` external-Flash app slots. Each `8 KiB` slot contains a h
 
 The internal firmware Flash is never rewritten when an app is installed, launched, or deleted. A bad or incompatible app is refused cleanly instead of being executed.
 
-The `v6.1.0` catalog contains eighteen apps: radio and diagnostic tools such as `Broadcast FM`, `FoxHunt`, `Beacon`, `Beam`, `EPIRB 406`, `APRS TX`, `APRS RX`, `SSTV`, `SystemInfo`, and `Spectrum3D`, plus `Breakout`, `Tetris`, `Cube3D`, `Plasma`, `Minesweeper`, `Snake`, `Rapid Roll`, and `Space Impact`. See [Overlay applications](./Overlay-applications) for their purpose and controls. Availability depends on the app binaries distributed for the selected firmware version and on the capabilities compiled into the running Labs firmware.
+The `v6.1.0` catalog contains nineteen apps: radio and diagnostic tools such as `Broadcast FM`, `FoxHunt`, `Beacon`, `Beam`, `EPIRB 406`, `APRS TX`, `APRS RX`, `CW Decode`, `SSTV`, `SystemInfo`, and `Spectrum3D`, plus `Breakout`, `Tetris`, `Cube3D`, `Plasma`, `Minesweeper`, `Snake`, `Rapid Roll`, and `Space Impact`. See [Overlay applications](./Overlay-applications) for their purpose and controls. Availability depends on the app binaries distributed for the selected firmware version and on the capabilities compiled into the running Labs firmware.
 
 ## Installing an app with UV Studio
 
