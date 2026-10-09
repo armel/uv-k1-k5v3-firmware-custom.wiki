@@ -112,13 +112,15 @@ When you are ready:
 > [!WARNING]
 > Leave calibration-related or advanced items alone unless you know exactly what they do.
 
-## Beacon identification
+## Callsign for APRS TX and Beacon
 
-The independent Beacon application uses the CHIRP `Message Line 1` setting as its callsign. The dedicated driver accepts up to `12 characters` in this field.
+`APRS TX` and the independent Beacon application both use the CHIRP `Message Line 1` setting as their callsign. The dedicated driver accepts up to `12 characters` in this field. After changing it, upload the settings to the radio before starting either application.
+
+For `APRS TX`, enter a plain callsign of one to six letters or digits. Spaces are ignored. An empty, longer, or invalid callsign produces `No boot callsign`, and transmission is refused. The APRS SSID is configured separately inside the application. See [Overlay applications](./Overlay-applications#aprs-tx) for the other APRS settings and controls.
 
 When Beacon transmits in `CALL` mode, the firmware converts letters to uppercase, keeps letters, digits, and `/`, removes unsupported characters, and appends ` MOE`. If the resulting callsign is empty, it transmits `MOE`.
 
-After changing `Message Line 1`, upload the settings to the radio before starting Beacon. See [Beacon](./Beacon) for transmission behavior and safety information.
+See [Beacon](./Beacon) for transmission behavior and safety information.
 
 ## Good practice
 

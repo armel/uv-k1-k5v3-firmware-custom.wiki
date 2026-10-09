@@ -85,6 +85,8 @@ The graph, audio mode, and attenuation setting are saved for the next launch. Th
 
 `Beacon` repeatedly transmits an ARDF-style Morse identifier on the selected transmit VFO. It alternates between a configurable transmit window and idle period. Available identifiers are `MOE`, `MOI`, `MOS`, `MOH`, `MO5`, `MO`, and `CALL`; `CALL` sends the configured callsign followed by `MOE`.
 
+For `CALL`, the callsign comes from CHIRP `Message Line 1`, the same setting used by `APRS TX`. After changing it in CHIRP, upload the settings to the radio before launching the app. See [Programming with CHIRP](./Programming-with-CHIRP#callsign-for-aprs-tx-and-beacon).
+
 | Key | Action |
 | --- | --- |
 | `1` | Increase the transmit duration in 5-second steps (`5`–`60` seconds) |
@@ -140,9 +142,9 @@ The speaker is off by default and is not required for decoding: the app continue
 
 ## APRS TX
 
-`APRS TX` sends one APRS position packet on the selected transmit VFO whenever `PTT` or `M` is pressed. It uses an AX.25 UI frame with Bell 202 AFSK at `1200 baud`. The source callsign comes from boot-message line 1; the position, SSID, path, and symbol can be edited on the radio. The destination and comment are supplied by the app build.
+`APRS TX` sends one APRS position packet on the selected transmit VFO whenever `PTT` or `M` is pressed. It uses an AX.25 UI frame with Bell 202 AFSK at `1200 baud`. The source callsign comes from CHIRP `Message Line 1`, the same setting used by `Beacon`; the position, SSID, path, and symbol can be edited on the radio. The destination and comment are supplied by the app build.
 
-Before launching the app, select the desired frequency, FM modulation, power, and transmit VFO. Boot-message line 1 must contain a plain callsign of one to six letters or digits. Spaces are ignored; an empty, longer, or invalid callsign produces `No boot callsign` and transmission is refused.
+Before launching the app, select the desired frequency, FM modulation, power, and transmit VFO. In CHIRP, set `Message Line 1` to a plain callsign of one to six letters or digits, then upload the settings to the radio. Spaces are ignored; an empty, longer, or invalid callsign produces `No boot callsign` and transmission is refused. See [Programming with CHIRP](./Programming-with-CHIRP#callsign-for-aprs-tx-and-beacon).
 
 | Key | Action |
 | --- | --- |

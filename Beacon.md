@@ -26,7 +26,7 @@ Assign `BEACON` to `F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, or `M Long`, then tri
 | `MO` | `MO` | finish/home identifier |
 | `CALL` | configured callsign followed by `MOE` | identified amateur-band beacon |
 
-The callsign comes from CHIRP `Message Line 1`. Letters are converted to uppercase; letters, digits, and `/` are supported. See [Programming with CHIRP](./Programming-with-CHIRP#beacon-identification).
+The callsign comes from CHIRP `Message Line 1`, the same setting used by `APRS TX`. Letters are converted to uppercase; letters, digits, and `/` are supported. After changing it in CHIRP, upload the settings to the radio before starting Beacon. See [Programming with CHIRP](./Programming-with-CHIRP#callsign-for-aprs-tx-and-beacon).
 
 The identifier uses a `1000 Hz` tone at approximately `12 WPM`.
 
@@ -68,7 +68,7 @@ Beacon saves its identifier, `TX` duration, `IDLE` duration, and `TONE` / `CARR`
 
 * [FoxHunt](./Fox-Hunt)
 * [Button functions](./Button-functions#beacon-action)
-* [Programming with CHIRP](./Programming-with-CHIRP#beacon-identification)
+* [Programming with CHIRP](./Programming-with-CHIRP#callsign-for-aprs-tx-and-beacon)
 * [Overlay apps](./Overlay-apps)
 * [Overlay applications](./Overlay-applications#beacon)
 * [AirCopy](./AirCopy)
