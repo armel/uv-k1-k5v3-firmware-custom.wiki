@@ -3,7 +3,7 @@
 
 # Overlay applications
 
-This page describes the nineteen applications available for the `Labs` edition in `v6.1.0`: what they do and how to control them. For installation, compatibility, and developer information, see [Overlay apps](./Overlay-apps).
+This page describes the applications available for the `Labs` edition in `v6.1.0`: what they do and how to control them. For installation, compatibility, and developer information, see [Overlay apps](./Overlay-apps).
 
 > [!NOTE]
 > Navigation keys depend on the radio and the `SetNav` setting: `UP` / `DOWN` on UV-K5, or `LEFT` / `RIGHT` on UV-K1. In the tables below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
@@ -29,6 +29,7 @@ In most applications, `EXIT` closes the application and returns to the launcher 
 | `APRS TX` | Send an APRS position packet from the selected transmit VFO |
 | `APRS RX` | Receive, decode, and browse APRS packets on the selected receive VFO |
 | `CW Decode` | Decode keyed-carrier Morse (A1A) from the selected receive VFO |
+| `CW Keyer` | Send manually keyed carrier Morse from the selected transmit VFO |
 | `SSTV` | Send the boot logo and receive monochrome SSTV pictures in 14 modes |
 | `SystemInfo` | Inspect firmware, hardware, battery, memory, and channel statistics |
 | `Breakout` | Brick-breaking game |
@@ -182,27 +183,59 @@ The speaker is not needed for decoding and is off on first use. When enabled, it
 
 ## CW Decode
 
-`CW Decode` is a receive-only Morse decoder for keyed RF carriers (A1A). Because the BK4829 receiver has no CW/SSB beat-frequency oscillator, the app detects the carrier from the RSSI envelope instead of decoding an audio tone. The speaker and audio path remain muted. An audio-frequency Morse tone carried by a continuous FM or AM signal does not change the RSSI envelope and therefore is not what this app is designed to decode.
+`CW Decode` is a receive-only Morse decoder for keyed RF carriers (A1A). It detects the carrier from the RSSI envelope and uses the BK4829 USB baseband output as a product detector so the signal can also be heard. The receiver is internally tuned `700 Hz` below the frequency shown on screen; this audio path does not affect RSSI-based decoding. An audio-frequency Morse tone carried by a continuous FM or AM signal does not change the RSSI envelope and therefore is not what this app is designed to decode.
 
-Before launching the app, select the intended receive VFO and frequency. Keep the channel quiet during the approximately `1.2-second` `KEEP CHANNEL QUIET` calibration. Sending `VVV` first gives the adaptive timing estimator a clean pattern from which to settle. Its automatic start-up range is approximately `8` to `22 WPM`; key `2` can bias the initial estimate toward faster sending, or `F`, then `2` toward slower sending.
+Before launching the app, select the intended receive VFO and frequency. Keep the channel quiet during the approximately `1.2-second` `KEEP CHANNEL QUIET` calibration. The initial detection threshold is `4 dB` above the measured quiet-channel level. Sending `VVV` first gives the adaptive timing estimator a clean pattern from which to settle. Its automatic start-up range is approximately `8` to `22 WPM`; key `2` can bias the initial estimate toward faster sending, or `F`, then `2` toward slower sending.
 
-The upper status row shows the live `RSSI`, adaptive `WPM` estimate, and detection threshold (`THR`). The bottom row shows the Morse pattern currently being assembled and the receive frequency. Scroll marks indicate text outside the visible area, a boxed `F` means that the next adjustable control will run in reverse, and `AGC` indicates that automatic receiver gain is enabled.
+The upper status row shows the detection threshold (`THR`), adaptive `WPM` estimate, and live `RSSI`; threshold and signal values are in dBm. The bottom row shows the Morse pattern currently being assembled and the receive frequency. Scroll marks indicate text outside the visible area, the speaker icon means that receive audio is enabled, a boxed `F` means that the next adjustable control will run in reverse, and `AGC` indicates that automatic receiver gain is enabled.
 
 | Key | Action |
 | --- | --- |
 | `UP/LEFT` or `DOWN/RIGHT` | Scroll the decoded-text history smoothly, one pixel at a time |
+| `0` | Enable or mute the continuously open CW receive audio path |
 | `*` | Switch between normal and compact decoded-text fonts |
 | `1` / `F`, then `1` | Increase/decrease the detection-threshold margin |
 | `2` / `F`, then `2` | Bias the current speed estimate toward faster/slower Morse |
 | `3` | Enable or disable receiver AGC, then repeat quiet-channel calibration |
-| `0` | Clear the decoded-text history |
-| `M` | Repeat quiet-channel calibration |
+| `4` | Repeat quiet-channel calibration |
+| `5` | Clear the decoded-text history |
+| `M` | Open the help page; press `M` or `EXIT` to return |
 | `F` | Arm or cancel the reverse direction for the next adjustable control |
 | `EXIT` | Save the settings and exit |
 
-The app recognizes letters `A`–`Z`, digits `0`–`9`, and the symbols `+`, `=`, and `/`; malformed or unsupported patterns appear as `?`. A normal word gap inserts a space when the next carrier starts. A silence of `15` dot units prepares a new line, also inserted when the next carrier starts. New input resumes automatic following after manual scrolling. The history holds up to `256` characters and discards the oldest complete display row when full.
+Decoding and audio continue while the help page is open, but the setting and scrolling controls are inactive until you return. The app recognizes letters `A`–`Z`, digits `0`–`9`, and the symbols `+`, `=`, and `/`; malformed or unsupported patterns appear as `?`. A normal word gap inserts a space when the next carrier starts. A silence of `15` dot units ends the sequence without creating an empty line; any pending space or line break is inserted when the next carrier begins. New input resumes automatic following after manual scrolling. The history holds up to `256` characters and discards the oldest complete display row when full.
 
-The font, threshold margin, and AGC mode are saved. The decoded text and learned timing are not retained after exit; timing is relearned on every launch. For transmitter tests, use the lowest practical power or attenuated/dummy-load coupling, choose a lawful quiet frequency, and avoid overloading the receiver.
+The font, threshold margin, AGC mode, and speaker state are saved. The decoded text and learned timing are not retained after exit; timing is relearned on every launch. For transmitter tests, use the lowest practical power or attenuated/dummy-load coupling, choose a lawful quiet frequency, and avoid overloading the receiver.
+
+## CW Keyer
+
+`CW Keyer` sends manually keyed A1A-style carrier Morse on the selected transmit VFO. It supports a straight key and a single-paddle-at-a-time automatic keyer. `PTT` is always a straight key; the two side keys can either act as additional straight keys or send automatic dits and dahs with opposite-element memory.
+
+The main screen shows the operating frequency and six settings: `STRAIGHT` / `PADDLE`, `WPM`, receive `TONE`, semi-break-in delay (`BK`), `DIT-DAH` / `DAH-DIT` side-key order, and crystal correction (`XTAL`). The speaker icon means that the receive CW audio path is enabled. A boxed `F` means that the next setting adjustment will run in reverse.
+
+| Key | Action |
+| --- | --- |
+| `PTT` | Key a straight carrier in either mode |
+| `SIDE1` or `SIDE2` in `STRAIGHT` mode | Key a straight carrier |
+| `SIDE1` or `SIDE2` in `PADDLE` mode | Send automatic dits or dahs with element memory |
+| `UP/LEFT` or `DOWN/RIGHT` | Tune the app frequency in `100 Hz` steps; hold to repeat |
+| `0` | Enable or mute the continuously open CW receive audio path |
+| `1` | Switch between `STRAIGHT` and `PADDLE` modes |
+| `2` | Increase keyer speed from `5` to `40 WPM` |
+| `3` | Increase the receive CW tone from `300` to `900 Hz` in `50 Hz` steps |
+| `4` | Increase the semi-break-in delay from `250` to `1500 ms` in `50 ms` steps |
+| `5` | Swap the `SIDE1` / `SIDE2` dit and dah assignments |
+| `6` | Increase crystal correction in `0.01 ppm` steps |
+| `F`, then `1`–`6` | Apply the corresponding setting in reverse; two-state settings toggle |
+| `M` | Stop transmitting and open the help page; press `M` or `EXIT` to return |
+| `EXIT` | Stop safely, save the settings, and exit |
+
+The frequency adjustment is local to the app, is applied equally to CW receive and transmit, and resets when the app exits; it does not alter the resident VFO. The receive path uses USB and tunes below the carrier by the selected tone frequency. When the speaker is enabled it remains open during reception so the start of a dit is not clipped by FM squelch.
+
+The default settings are `18 WPM`, a `700 Hz` receive tone, a `300 ms` semi-break-in delay, and `+2.77 ppm` crystal correction. A positive correction means that the uncorrected carrier was high, so the app lowers the programmed transmit frequency proportionally. Speed, mode, side-key order, crystal correction, receive tone, break-in delay, and speaker state are saved. A continuous mark is limited to ten seconds; release the key before transmitting again. Paddle mode is not true iambic A/B squeeze keying because the app can read only one key at a time, and no transmit sidetone is generated because that would modulate the carrier and turn the signal into MCW.
+
+> [!WARNING]
+> CW Keyer transmits whenever `PTT` or an active side key is pressed. Check the selected VFO, frequency, power, antenna, crystal correction, and local regulations before keying. The first transmitter setup can produce a brief RF transient before the app removes PA drive; verify the signal with a spectrum analyzer or SDR before assuming that the shaped keying envelope is clean on every band and power level.
 
 ## SSTV
 

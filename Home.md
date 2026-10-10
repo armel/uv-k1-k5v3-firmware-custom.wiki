@@ -30,6 +30,7 @@ If you are upgrading from an earlier build, see [Recent changes](./Recent-change
 * Want to find a transmitter: [FoxHunt](./Fox-Hunt)
 * Want to run a Morse beacon: [Beacon](./Beacon)
 * Want to decode keyed-carrier Morse: [CW Decode](./Overlay-applications#cw-decode)
+* Want to send manually keyed carrier Morse: [CW Keyer](./Overlay-applications#cw-keyer)
 * Want to copy channels, settings, or compatible radio data: [AirCopy](./AirCopy)
 * Want to keep several firmware editions and separate configurations on one radio: [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
 * Want to install experimental Labs apps: [Overlay apps](./Overlay-apps)
