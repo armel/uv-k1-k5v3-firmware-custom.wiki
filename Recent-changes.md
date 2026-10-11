@@ -3,9 +3,18 @@
 
 # Recent changes
 
-This page summarizes the latest stable `v6.1.0` release and the main user-visible changes in earlier versions.
+This page summarizes current development changes, the latest stable `v6.1.0` release, and the main user-visible changes in earlier versions.
 
 For the official release archive, see the [GitHub releases page](https://github.com/armel/uv-k1-k5v3-firmware-custom/releases).
+
+## Current development changes
+
+The development catalog after `v6.1.0` adds two experimental data applications:
+
+* `ACARS RX` receives the `2400 bit/s` VHF AM-MSK aircraft data link, validates parity and checksum, and keeps a three-message history with decoded and raw views.
+* `APRS DIGI` acts as a limited `WIDE1-1` or `WIDE2-1` fill-in digipeater, with duplicate suppression, loop prevention, and channel-busy protection.
+
+See [Overlay applications](./Overlay-applications#acars-rx) for ACARS setup and controls, and [APRS DIGI](./Overlay-applications#aprs-digi) for digipeater requirements, behavior, and transmission warnings. Development apps require matching development firmware and app binaries; they are not part of the published `v6.1.0` catalog.
 
 ## v6.1.0 highlights
 

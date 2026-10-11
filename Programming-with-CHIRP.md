@@ -112,11 +112,13 @@ When you are ready:
 > [!WARNING]
 > Leave calibration-related or advanced items alone unless you know exactly what they do.
 
-## Callsign for APRS TX and Beacon
+<a id="callsign-for-aprs-tx-and-beacon"></a>
 
-`APRS TX` and the independent Beacon application both use the CHIRP `Message Line 1` setting as their callsign. The dedicated driver accepts up to `12 characters` in this field. After changing it, upload the settings to the radio before starting either application.
+## Callsign for APRS TX, APRS DIGI, and Beacon
 
-For `APRS TX`, enter a plain callsign of one to six letters or digits. Spaces are ignored. An empty, longer, or invalid callsign produces `No boot callsign`, and transmission is refused. The APRS SSID is configured separately inside the application. See [Overlay applications](./Overlay-applications#aprs-tx) for the other APRS settings and controls.
+`APRS TX`, `APRS DIGI`, and the independent Beacon application use the CHIRP `Message Line 1` setting as their callsign. The dedicated driver accepts up to `12 characters` in this field. After changing it, upload the settings to the radio before starting one of these applications.
+
+For `APRS TX` or `APRS DIGI`, enter a plain callsign of one to six letters or digits. Spaces are ignored by `APRS TX`; `APRS DIGI` requires the value itself to contain no spaces. An empty, longer, or invalid callsign prevents transmission. `APRS TX` configures its SSID separately inside the application; `APRS DIGI` always identifies with SSID `-3`. See [Overlay applications](./Overlay-applications#aprs-tx) for APRS TX settings and [APRS DIGI](./Overlay-applications#aprs-digi) for digipeater behavior and safety information.
 
 When Beacon transmits in `CALL` mode, the firmware converts letters to uppercase, keeps letters, digits, and `/`, removes unsupported characters, and appends ` MOE`. If the resulting callsign is empty, it transmits `MOE`.
 

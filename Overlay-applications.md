@@ -3,7 +3,7 @@
 
 # Overlay applications
 
-This page describes the applications available for the `Labs` edition in `v6.1.0`: what they do and how to control them. For installation, compatibility, and developer information, see [Overlay apps](./Overlay-apps).
+This page describes the applications in the current `Labs` catalog: what they do and how to control them. Availability in a stable release depends on the app files published for that firmware version. For installation, compatibility, and developer information, see [Overlay apps](./Overlay-apps).
 
 > [!NOTE]
 > Navigation keys depend on the radio and the `SetNav` setting: `UP` / `DOWN` on UV-K5, or `LEFT` / `RIGHT` on UV-K1. In the tables below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
@@ -26,8 +26,10 @@ In most applications, `EXIT` closes the application and returns to the launcher 
 | `Beacon` | Repeating ARDF-style Morse beacon using the selected transmit VFO |
 | `Beam` | Transfer one channel configuration between compatible radios over the air |
 | `EPIRB 406` | Receive and decode first-generation Cospas-Sarsat 406 MHz beacon messages |
+| `ACARS RX` | Receive and browse VHF ACARS aircraft data-link messages |
 | `APRS TX` | Send an APRS position packet from the selected transmit VFO |
 | `APRS RX` | Receive, decode, and browse APRS packets on the selected receive VFO |
+| `APRS DIGI` | Repeat eligible `WIDE1-1` or `WIDE2-1` APRS packets as a fill-in digipeater |
 | `CW Decode` | Decode keyed-carrier Morse (A1A) from the selected receive VFO |
 | `CW Keyer` | Send manually keyed carrier Morse from the selected transmit VFO |
 | `SSTV` | Send the boot logo and receive monochrome SSTV pictures in 14 modes |
@@ -86,7 +88,7 @@ The graph, audio mode, and attenuation setting are saved for the next launch. Th
 
 `Beacon` repeatedly transmits an ARDF-style Morse identifier on the selected transmit VFO. It alternates between a configurable transmit window and idle period. Available identifiers are `MOE`, `MOI`, `MOS`, `MOH`, `MO5`, `MO`, and `CALL`; `CALL` sends the configured callsign followed by `MOE`.
 
-For `CALL`, the callsign comes from CHIRP `Message Line 1`, the same setting used by `APRS TX`. After changing it in CHIRP, upload the settings to the radio before launching the app. See [Programming with CHIRP](./Programming-with-CHIRP#callsign-for-aprs-tx-and-beacon).
+For `CALL`, the callsign comes from CHIRP `Message Line 1`, the same setting used by `APRS TX` and `APRS DIGI`. After changing it in CHIRP, upload the settings to the radio before launching the app. See [Programming with CHIRP](./Programming-with-CHIRP#callsign-for-aprs-tx-aprs-digi-and-beacon).
 
 | Key | Action |
 | --- | --- |
@@ -141,11 +143,33 @@ The speaker is off by default and is not required for decoding: the app continue
 > [!CAUTION]
 > `406.0–406.1 MHz` is reserved internationally for satellite distress beacons. Never transmit test frames, activate a real beacon, or perform on-air experiments in this band except under the control of the competent rescue authorities. Use only lawful shielded or alternative-frequency bench tests. The `EPIRB 406` app itself is receive-only.
 
+## ACARS RX
+
+`ACARS RX` is a receive-only decoder for the VHF ACARS aircraft data link. It samples the radio's AM audio, demodulates the `2400 bit/s` MSK signal, checks odd character parity and the complete 16-bit block check sequence, and keeps the three most recent valid messages in RAM. Select an active local ACARS frequency in AM before launching the app; reception depends strongly on nearby air traffic, antenna, and obstructions.
+
+The heading shows the aircraft address and, when present, the flight identifier. The body contains the message label and printable application text. Decoded view recognizes link-test (`Q0`), Media Advisory (`SA`), MIAM (`MA`), and ARINC 622 ATS (`A6`, `AA`, `B6`, `BA`) messages; for `H1`, it also extracts the sublabel and optional Message Function Identifier. Unknown or proprietary content remains available in raw view.
+
+| Key | Action |
+| --- | --- |
+| `UP/LEFT` or `DOWN/RIGHT` | Scroll within the selected message; at an end, press again to select the newer or older message |
+| `*` | Switch between the normal three-row view and compact four-row view |
+| `1` | Enable or mute received audio |
+| `F` | Switch between decoded and raw payload views |
+| `2` | Clear the three-message history and all decoder counters |
+| `EXIT` | Exit the application |
+
+The speaker is not required for decoding. When enabled, it opens only after a complete ACARS header has been recognized, which avoids continuous noise while waiting. The selected font size and speaker state are saved; messages and counters are discarded on exit.
+
+After a valid message, the bottom line shows its RSSI, the total valid-frame count (`RX`), and the number repaired before passing the checksum (`FIX`). Before the first valid message, it instead shows audio level (`ADC`), detected headers (`SYN`), checksum failures (`CRC`), and parity failures (`PAR`). A changing `ADC` value with `SYN 0` means that audio reaches the app but the modem has not locked.
+
+> [!NOTE]
+> ACARS messages are terse operational data, and many payload fields are airline-specific. The app deliberately does not claim to decode proprietary fields or the complete ASN.1 ARINC 622 payload.
+
 ## APRS TX
 
-`APRS TX` sends one APRS position packet on the selected transmit VFO whenever `PTT` or `M` is pressed. It uses an AX.25 UI frame with Bell 202 AFSK at `1200 baud`. The source callsign comes from CHIRP `Message Line 1`, the same setting used by `Beacon`; the position, SSID, path, and symbol can be edited on the radio. The destination and comment are supplied by the app build.
+`APRS TX` sends one APRS position packet on the selected transmit VFO whenever `PTT` or `M` is pressed. It uses an AX.25 UI frame with Bell 202 AFSK at `1200 baud`. The source callsign comes from CHIRP `Message Line 1`, the same setting used by `APRS DIGI` and `Beacon`; the position, SSID, path, and symbol can be edited on the radio. The destination and comment are supplied by the app build.
 
-Before launching the app, select the desired frequency, FM modulation, power, and transmit VFO. In CHIRP, set `Message Line 1` to a plain callsign of one to six letters or digits, then upload the settings to the radio. Spaces are ignored; an empty, longer, or invalid callsign produces `No boot callsign` and transmission is refused. See [Programming with CHIRP](./Programming-with-CHIRP#callsign-for-aprs-tx-and-beacon).
+Before launching the app, select the desired frequency, FM modulation, power, and transmit VFO. In CHIRP, set `Message Line 1` to a plain callsign of one to six letters or digits, then upload the settings to the radio. Spaces are ignored; an empty, longer, or invalid callsign produces `No boot callsign` and transmission is refused. See [Programming with CHIRP](./Programming-with-CHIRP#callsign-for-aprs-tx-aprs-digi-and-beacon).
 
 | Key | Action |
 | --- | --- |
@@ -180,6 +204,26 @@ Mic-E and standard uncompressed positions are decoded into readable coordinates 
 | `EXIT` | Exit the application |
 
 The speaker is not needed for decoding and is off on first use. When enabled, it follows the radio's normal squelch setting, so received packets can be heard without leaving the speaker open on noise; `SQL 0` keeps it open. Squelch never gates the decoder itself. The speaker setting and frame view are saved; received frames are not retained after leaving the app. Packet sampling continues while the app is open, so key and screen updates can be briefly deferred during an incoming frame.
+
+## APRS DIGI
+
+`APRS DIGI` is a deliberately limited fill-in digipeater. It receives valid AX.25 UI frames using Bell 202 AFSK at `1200 baud`, replaces the first eligible unused path address with its own callsign and SSID `-3`, recalculates the FCS, and retransmits the frame. The source, destination, information field, and remaining path are preserved.
+
+Before launching the app, select the desired APRS frequency in FM, choose the transmit power, and set a non-zero squelch level. Set CHIRP `Message Line 1` to a plain callsign of one to six letters or digits and upload the settings to the radio. An empty or invalid callsign leaves the app in `NO CALL` state and prevents operation. See [Programming with CHIRP](./Programming-with-CHIRP#callsign-for-aprs-tx-aprs-digi-and-beacon).
+
+| Key | Action |
+| --- | --- |
+| `1` | Toggle between `W1` and `W12` modes |
+| `EXIT` | Stop the digipeater and exit |
+
+In the default `W1` mode, the first unused path address must be exactly `WIDE1-1`. In `W12` mode, either `WIDE1-1` or `WIDE2-1` is accepted. `WIDE2-2` and larger hop counts are not supported. The selected mode is saved when the app exits.
+
+The app suppresses the eight most recent logical packets for up to `30 seconds`, ignoring path and FCS, and drops a frame that already contains its own used callsign to prevent loops. Only one frame can wait for transmission. After accepting a packet, the app waits for the squelch to remain closed for a randomized `100–227 ms`; if the channel does not become available within `3 seconds`, the packet is dropped. Hearing the same logical packet from another digipeater during that wait cancels the queued copy.
+
+The display reports valid frames (`RX`), retransmissions (`DIGI`), logical duplicates (`DUP`), and all other rejected or expired frames (`DROP`). It also shows the current state, selected `W1`/`W12` mode, receive frequency, and RSSI of the most recently decoded frame.
+
+> [!WARNING]
+> `APRS DIGI` transmits automatically. Check the frequency, modulation, power, antenna, callsign, squelch, coverage, local APRS coordination, and regulations before launching it. For bench tests, use minimum power and a lawful simplex test frequency rather than the live APRS channel.
 
 ## CW Decode
 
