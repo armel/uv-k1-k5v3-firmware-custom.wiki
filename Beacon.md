@@ -70,6 +70,6 @@ Beacon saves its identifier, `TX` duration, `IDLE` duration, and `TONE` / `CARR`
 * [Button functions](./Button-functions#beacon-action)
 * [Programming with CHIRP](./Programming-with-CHIRP#callsign-for-aprs-tx-aprs-digi-and-beacon)
 * [Overlay apps](./Overlay-apps)
-* [Overlay applications](./Overlay-applications#beacon)
+* [Application catalog](./Overlay-applications)
 * [AirCopy](./AirCopy)
 * [Radio operation](./Radio-operation)

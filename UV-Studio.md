@@ -156,7 +156,7 @@ You can reorder apps or renumber their slots to change the radio launcher's orde
 > [!IMPORTANT]
 > Overlay apps are tied to the firmware ABI, API level, RAM address, and capabilities. Select the app catalog version matching the installed firmware. Reinstall compatible apps after a firmware update when required.
 
-See [Overlay apps](./Overlay-apps) for loader compatibility and [Overlay applications](./Overlay-applications) for each app's purpose and controls.
+See [Overlay apps](./Overlay-apps) for loader compatibility and use the [application catalog](./Overlay-applications) to open each app's purpose and controls.
 
 ## Choosing the right backup or copy
 
@@ -275,7 +275,7 @@ The expandable `Console` records protocol and operation details that can help id
 * [Programming with CHIRP](./Programming-with-CHIRP)
 * [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
 * [Overlay apps](./Overlay-apps)
-* [Overlay applications](./Overlay-applications)
+* [Application catalog](./Overlay-applications)
 * [AirCopy](./AirCopy)
 * [Menu](./Menu)
 * [Advanced features](./Advanced-features)

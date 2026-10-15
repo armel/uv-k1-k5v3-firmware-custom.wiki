@@ -194,7 +194,7 @@ Starting with `v6.2.0`, install a compatible `ToneCall` app in Labs, assign `TON
 
 The saved action ID is shared by every `v6.2.0` edition, even though only Labs can run the overlay app. If a configuration bank containing `TONE CALL` is selected while Fusion, FieldOps, or Transfer is running, the menu keeps and displays `TONE CALL` with the `N/A` badge; it must not replace the saved value with `NONE`. Returning to Labs therefore restores the same shortcut assignment. This is the same cross-edition behavior used by the other edition-specific actions.
 
-ToneCall stores four user-defined presets of up to eight digits in `ZVEI-1`, `ZVEI-2`, `CCIR-1`, or `CCIR-2`. Select a preset and press `M` or `PTT` to send it with the current channel's normal TX frequency, power, and CTCSS/DCS setting. The app then listens on that channel for an acknowledgement. See [ToneCall](./Overlay-applications#tonecall) for setup, editing, operating rules, and warnings.
+ToneCall stores four user-defined presets of up to eight digits in `ZVEI-1`, `ZVEI-2`, `CCIR-1`, or `CCIR-2`. Select a preset and press `M` or `PTT` to send it with the current channel's normal TX frequency, power, and CTCSS/DCS setting. The app then listens on that channel for an acknowledgement. See [ToneCall](./App-ToneCall) for setup, editing, operating rules, and warnings.
 
 ### FOX HUNT action
 
@@ -253,5 +253,5 @@ The radio keeps up to 512 traffic entries visible in the log view. Session separ
 * [Beacon](./Beacon)
 * [Advanced features](./Advanced-features)
 * [Overlay apps](./Overlay-apps)
-* [Overlay applications](./Overlay-applications)
+* [Application catalog](./Overlay-applications)
 * [Troubleshooting](./Troubleshooting)

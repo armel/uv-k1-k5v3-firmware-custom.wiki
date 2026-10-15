@@ -116,9 +116,9 @@ When you are ready:
 
 ## Callsign for APRS TX, APRS DIGI, and Beacon
 
-`APRS DIGI` and the independent Beacon application use the CHIRP `Message Line 1` setting as their callsign. `APRS TX` also uses it when the callsign in its [APRS Edit](./Overlay-applications#aprs-edit) profile is left as `AUTO`. The dedicated driver accepts up to `12 characters` in this field. After changing it, upload the settings to the radio before starting one of these applications.
+`APRS DIGI` and the independent Beacon application use the CHIRP `Message Line 1` setting as their callsign. `APRS TX` also uses it when the callsign in its [APRS Edit](./App-APRS-Edit) profile is left as `AUTO`. The dedicated driver accepts up to `12 characters` in this field. After changing it, upload the settings to the radio before starting one of these applications.
 
-For `APRS TX` or `APRS DIGI`, enter a plain callsign of one to six letters or digits. Spaces are ignored by the APRS TX fallback; `APRS DIGI` requires the value itself to contain no spaces. An empty, longer, or invalid callsign prevents transmission unless APRS TX has a valid callsign in its editable profile. APRS TX configures its SSID in APRS Edit; APRS DIGI always identifies with SSID `-3`. See [APRS TX](./Overlay-applications#aprs-tx), [APRS Edit](./Overlay-applications#aprs-edit), and [APRS DIGI](./Overlay-applications#aprs-digi) for the corresponding setup and safety information.
+For `APRS TX` or `APRS DIGI`, enter a plain callsign of one to six letters or digits. Spaces are ignored by the APRS TX fallback; `APRS DIGI` requires the value itself to contain no spaces. An empty, longer, or invalid callsign prevents transmission unless APRS TX has a valid callsign in its editable profile. APRS TX configures its SSID in APRS Edit; APRS DIGI always identifies with SSID `-3`. See [APRS TX](./App-APRS-TX), [APRS Edit](./App-APRS-Edit), and [APRS DIGI](./App-APRS-DIGI) for the corresponding setup and safety information.
 
 When Beacon transmits in `CALL` mode, the firmware converts letters to uppercase, keeps letters, digits, and `/`, removes unsupported characters, and appends ` MOE`. If the resulting callsign is empty, it transmits `MOE`.
 

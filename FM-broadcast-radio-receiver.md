@@ -5,6 +5,8 @@
 
 The radio can receive broadcast FM from `76` to `108 MHz`. It uses a separate chip (`BK1080`) for this. RDS is not supported.
 
+The same receiver is available as the `Broadcast FM` overlay application in Labs. The resident and overlay versions use the same `48` memories and operating model; launch the overlay from `F + 7` after installing it with UV Studio.
+
 _During normal broadcast listening, the active VFO still has priority. Reception on the active VFO temporarily disables broadcast audio; at the end of VFO reception, the radio switches back to broadcast. While a manual or automatic FM station scan is actively running, `v5.9.0` temporarily ignores main-channel reception so the station scan can finish without being interrupted._
 
 > [!NOTE]
@@ -80,5 +82,7 @@ The same temporary main-channel exception applies during manual scan. Once the s
 
 * [Getting started](./Getting-started)
 * [Button functions](./Button-functions)
+* [Application catalog](./Overlay-applications)
+* [Overlay apps](./Overlay-apps)
 * [Radio operation](./Radio-operation)
 * [Troubleshooting](./Troubleshooting)

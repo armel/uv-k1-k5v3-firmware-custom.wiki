@@ -20,7 +20,7 @@ The stable `v6.2.0` Labs firmware provides `48` external-Flash app slots, up fro
 
 The internal firmware Flash is never rewritten when an app is installed, launched, or deleted. A bad or incompatible app is refused cleanly instead of being executed.
 
-The stable `v6.2.0` catalog contains `30` applications. Its radio, data, and diagnostic tools include `Broadcast FM`, `FoxHunt`, `Beacon`, `Beam`, `Sig Finder`, `EPIRB 406`, `ACARS RX`, `ATIS RX`, `POCSAG RX`, `Sonde M20`, `APRS TX`, `APRS Edit`, `APRS RX`, `APRS DIGI`, `ToneCall`, `CW Decode`, `CW Keyer`, `SSTV`, `SystemInfo`, `Flash Map`, and `Spectrum3D`, plus games and visual demos. See [Overlay applications](./Overlay-applications) for their purpose and controls. Availability depends on the app binaries distributed for the selected firmware version and on the capabilities compiled into the running Labs firmware.
+The stable `v6.2.0` catalog contains `30` applications. Its radio, data, and diagnostic tools include `Broadcast FM`, `FoxHunt`, `Beacon`, `Beam`, `Sig Finder`, `EPIRB 406`, `ACARS RX`, `ATIS RX`, `POCSAG RX`, `Sonde M20`, `APRS TX`, `APRS Edit`, `APRS RX`, `APRS DIGI`, `ToneCall`, `CW Decode`, `CW Keyer`, `SSTV`, `SystemInfo`, `Flash Map`, and `Spectrum3D`, plus games and visual demos. Use the [application catalog](./Overlay-applications) to find an app and open its purpose and controls. Availability depends on the app binaries distributed for the selected firmware version and on the capabilities compiled into the running Labs firmware.
 
 ## Installing an app with UV Studio
 
@@ -76,7 +76,7 @@ Generated `.app` files are placed in `build/Apps/`. Each app is linked at the fi
 
 ## Related pages
 
-* [Overlay applications](./Overlay-applications)
+* [Application catalog](./Overlay-applications)
 * [UV Studio](./UV-Studio#apps-labs)
 * [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
 * [Button functions](./Button-functions)

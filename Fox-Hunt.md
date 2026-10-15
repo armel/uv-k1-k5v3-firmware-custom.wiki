@@ -54,6 +54,6 @@ FoxHunt saves its attenuation, gauge, and audio mode. These settings are restore
 * [Beacon](./Beacon)
 * [Button functions](./Button-functions#fox-hunt-action)
 * [Overlay apps](./Overlay-apps)
-* [Overlay applications](./Overlay-applications#foxhunt)
+* [Application catalog](./Overlay-applications)
 * [AirCopy](./AirCopy)
 * [Advanced features](./Advanced-features)

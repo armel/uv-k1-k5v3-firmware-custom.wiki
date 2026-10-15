@@ -41,7 +41,7 @@ The stable catalog grows from `18` to `30` apps:
 * `ToneCall` sends four editable ZVEI or CCIR sequential-call presets and advertises the new `TONE CALL` programmable action. Every edition preserves that saved action; without a compatible Labs app it is shown as `N/A` rather than replaced by `NONE`.
 * `Flash Map` provides a read-only view of the external-Flash map, firmware and app slots, active Multiboot state, and raw data through a hexadecimal viewer.
 
-See [Overlay applications](./Overlay-applications) for setup, controls, and transmission warnings, and [Overlay apps](./Overlay-apps) for installation and compatibility.
+Use the [application catalog](./Overlay-applications) to open each app's setup, controls, and transmission warnings, and see [Overlay apps](./Overlay-apps) for installation and compatibility.
 
 ### Existing app improvements
 
@@ -73,7 +73,7 @@ The `v6.1.0` Labs catalog adds these radio and diagnostic tools:
 * `EPIRB 406` receives and decodes first-generation Cospas-Sarsat distress-beacon messages without transmitting; `v6.2.0` later expands it to every supported T.001 location format.
 * `SystemInfo` provides a scrolling, read-only report covering firmware, hardware, battery, memory, channel statistics, device identity, and project links.
 
-See [Overlay applications](./Overlay-applications) for setup, controls, saved settings, and transmission warnings.
+Use the [application catalog](./Overlay-applications) to open each app's setup, controls, saved settings, and transmission warnings.
 
 ### Full Watch receive modes: FR and FW
 
@@ -133,7 +133,7 @@ These external-Flash tools require `v6.1.0` Labs. See [UV Studio](./UV-Studio#ve
 
 ### Other v6.1.0 changes
 
-The release also adds the [`Snake`](./Overlay-applications#snake), [`Rapid Roll`](./Overlay-applications#rapid-roll), and [`Space Impact`](./Overlay-applications#space-impact) overlay games. Overlay apps now retain their tagged settings across updates, and radio apps start with RX and TX pinned to the user-selected VFO. Breakout pauses safely during the screen saver, while RescueOps gains a predictable direct-off flashlight action after a pause between presses.
+The release also adds the [`Snake`](./App-Snake), [`Rapid Roll`](./App-Rapid-Roll), and [`Space Impact`](./App-Space-Impact) overlay games. Overlay apps now retain their tagged settings across updates, and radio apps start with RX and TX pinned to the user-selected VFO. Breakout pauses safely during the screen saver, while RescueOps gains a predictable direct-off flashlight action after a pause between presses.
 
 Additional fixes cover RF Log across configuration banks, overlay-app storage, wiped calibration, and DCS squelch tail handling.
 
@@ -188,7 +188,7 @@ The experimental `Labs` edition can install small `.app` programs in external Fl
 
 The loader validates the app format, ABI/API compatibility, required capabilities, RAM address, size, and code CRC before execution. Available apps include radio tools such as Broadcast FM, FoxHunt, Beacon, and Beam, plus Breakout, Tetris, Cube3D, and Plasma.
 
-See [Overlay apps](./Overlay-apps) for installation and compatibility, and [Overlay applications](./Overlay-applications) for the purpose and controls of each app.
+See [Overlay apps](./Overlay-apps) for installation and compatibility, and use the [application catalog](./Overlay-applications) to open the purpose and controls of each app.
 
 ### Beacon keying mode (TONE / CARR)
 
@@ -462,7 +462,7 @@ See [Menu](./Menu), [Scanning](./Scanning), [Radio operation](./Radio-operation)
 * [UV Studio](./UV-Studio)
 * [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
 * [Overlay apps](./Overlay-apps)
-* [Overlay applications](./Overlay-applications)
+* [Application catalog](./Overlay-applications)
 * [Scanning](./Scanning)
 * [FoxHunt](./Fox-Hunt)
 * [Beacon](./Beacon)

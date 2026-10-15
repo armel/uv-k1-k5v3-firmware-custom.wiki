@@ -21,7 +21,7 @@
 * [AirCopy](./AirCopy)
 * [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
 * [Overlay apps](./Overlay-apps)
-  * [Overlay applications](./Overlay-applications)
+  * [Application catalog](./Overlay-applications)
 
 ## Reference
 
