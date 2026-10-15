@@ -10,7 +10,7 @@ Overlay apps are small `.app` programs stored in external Flash and loaded into 
 
 ## How the platform works
 
-The radio provides `16` external-Flash app slots. Each `8 KiB` slot contains a header sector with up to `3.75 KiB` of read-only assets, plus app code of at most `4 KiB`. Before an app runs, the loader checks:
+The current `v6.2.0` development firmware provides `48` external-Flash app slots; the published `v6.1.0` Labs release provides `16`. Each `8 KiB` slot contains a header sector with up to `3.75 KiB` of read-only assets, plus app code of at most `4 KiB`. Before an app runs, the loader checks:
 
 * the app file/header format and committed state
 * the required ABI and minimum API level
@@ -20,7 +20,7 @@ The radio provides `16` external-Flash app slots. Each `8 KiB` slot contains a h
 
 The internal firmware Flash is never rewritten when an app is installed, launched, or deleted. A bad or incompatible app is refused cleanly instead of being executed.
 
-The current catalog includes radio and diagnostic tools such as `Broadcast FM`, `FoxHunt`, `Beacon`, `Beam`, `EPIRB 406`, `ACARS RX`, `APRS TX`, `APRS RX`, `APRS DIGI`, `CW Decode`, `CW Keyer`, `SSTV`, `SystemInfo`, and `Spectrum3D`, plus games and visual demos. See [Overlay applications](./Overlay-applications) for their purpose and controls. Availability depends on the app binaries distributed for the selected firmware version and on the capabilities compiled into the running Labs firmware; development apps may not be present in the latest stable catalog.
+The current development collection includes radio, data, and diagnostic tools such as `Broadcast FM`, `FoxHunt`, `Beacon`, `Beam`, `Sig Finder`, `EPIRB 406`, `ACARS RX`, `ATIS RX`, `POCSAG RX`, `Sonde M20`, `APRS TX`, `APRS Edit`, `APRS RX`, `APRS DIGI`, `ToneCall`, `CW Decode`, `CW Keyer`, `SSTV`, `SystemInfo`, `Flash Map`, and `Spectrum3D`, plus games and visual demos. See [Overlay applications](./Overlay-applications) for their purpose and controls. Availability depends on the app binaries distributed for the selected firmware version and on the capabilities compiled into the running Labs firmware; development apps may not be present in the latest stable catalog.
 
 ## Installing an app with UV Studio
 
@@ -35,18 +35,18 @@ UV Studio can refresh the slot table, show each app's name, version, size, and s
 
 Selecting `Update to …` downloads the compatible catalog file and runs the normal verified installation flow. When an app is updated in place, its small per-app settings block is preserved and returned only to an app with the same name. Deleting an app also leaves this tagged settings block available for a later reinstallation of that app. Installing a different app in the slot does not expose the retained settings and starts the replacement app with its own defaults.
 
-The app slots are numbered `1` to `16` in UV Studio and in the on-radio `F + 7` launcher.
+The current development slots are numbered `1` to `48` in UV Studio; older firmware reports its smaller slot table. The on-radio development launcher hides empty slots and lists the installed apps in slot order.
 
 ## Launching an app
 
 1. From the normal radio screen, press `F`, then `7 VOX`.
-1. Use `UP` / `DOWN` on UV-K5, or `LEFT` / `RIGHT` on UV-K1, to select one of the 16 slots. The active layout follows `SetNav`.
+1. Use `UP` / `DOWN` on UV-K5, or `LEFT` / `RIGHT` on UV-K1, to select an installed app. The active layout follows `SetNav`; hold the key to repeat.
 1. Press `M` to run the selected app.
 1. Use the controls shown by that app; in most apps, `EXIT` returns to the app launcher or normal radio screen.
 
-Empty slots remain visible in the launcher. The selected slot and scroll position are remembered until the radio restarts. The launcher and compatible apps are mirrored in UV Studio.
+Press `*` in the launcher to switch its secondary column between app version and app size. Empty slots are hidden. The selected app and scroll position are remembered until the radio restarts. The launcher and compatible apps are mirrored in UV Studio.
 
-Some apps can also advertise one of the normal programmable actions: `FM RADIO`, `FOX HUNT`, `BEACON`, or `BEAM`. When the matching app is installed and valid, that action can launch it directly from an assigned key or the side-key action picker. If more than one installed app advertises the same action, the lowest-numbered compatible slot is used.
+Some apps can also advertise one of the normal programmable actions: `FM RADIO`, `FOX HUNT`, `BEACON`, `BEAM`, or `TONE CALL`. When the matching app is installed and valid, that action can launch it directly from an assigned key or the side-key action picker. If more than one installed app advertises the same action, the lowest-numbered compatible slot is used. `TONE CALL` appears as `N/A` in Labs until a compatible ToneCall app is installed. In another edition, a `TONE CALL` assignment loaded from a shared configuration bank remains selected and is shown as `N/A`; it is not converted to `NONE`.
 
 Immediately before an app starts, the loader pins both reception and transmission to the VFO selected by the user. This prevents dual watch from leaving a radio app on the other VFO. The previous receive, transmit, and dual-watch state is restored after the app exits.
 

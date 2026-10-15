@@ -171,6 +171,7 @@ Available functions:
 * BEAM - opens BEAM transfer mode, when enabled in the build. BEAM can send the current VFO/memory-channel settings to another radio or receive settings from another radio.
 * FOX HUNT - opens the receive-only direction-finding application, when resident or available as an installed Labs app.
 * BEACON - opens the independent Morse beacon application, when resident or available as an installed Labs app.
+* TONE CALL - launches the compatible installed ToneCall overlay app. It appears as `N/A` until the app is installed.
 * RF LOG - opens the RX/TX history log, when enabled in the build. The log shows recent receive, monitor, and transmit sessions stored in external flash.
 
 ### BEAM action
@@ -186,6 +187,14 @@ In BEAM mode:
 `BEAM TX` sends the current VFO or memory-channel configuration. The packet includes the RX frequency, TX offset, RX/TX DCS or CTCSS settings, modulation, bandwidth, output power, scan-list assignment, compander, DTMF-related settings when enabled, and the channel name.
 
 `BEAM RX` waits for a BEAM packet from another radio. When a valid packet is received, the radio saves it to the first free memory channel. If memory is full, the status shows `MEM FULL`. Pressing `EXIT` after a successful receive switches to the newly saved channel; otherwise it restores the previous VFO/channel state.
+
+### TONE CALL action
+
+On current `v6.2.0` development firmware, install a compatible `ToneCall` app in Labs, assign `TONE CALL` to one of the customizable shortcuts, then trigger that shortcut to open the app directly. The action is marked `N/A` while no compatible app advertises it, and triggering it then gives the normal double error beep. ToneCall also remains available from the `F + 7` app launcher; on older Labs firmware that does not know the action, use the launcher.
+
+The saved action ID is shared by every `v6.2.0` edition, even though only Labs can run the overlay app. If a configuration bank containing `TONE CALL` is selected while Fusion, FieldOps, or Transfer is running, the menu keeps and displays `TONE CALL` with the `N/A` badge; it must not replace the saved value with `NONE`. Returning to Labs therefore restores the same shortcut assignment. This is the same cross-edition behavior used by the other edition-specific actions.
+
+ToneCall stores four user-defined presets of up to eight digits in `ZVEI-1`, `ZVEI-2`, `CCIR-1`, or `CCIR-2`. Select a preset and press `M` or `PTT` to send it with the current channel's normal TX frequency, power, and CTCSS/DCS setting. The app then listens on that channel for an acknowledgement. See [ToneCall](./Overlay-applications#tonecall) for setup, editing, operating rules, and warnings.
 
 ### FOX HUNT action
 

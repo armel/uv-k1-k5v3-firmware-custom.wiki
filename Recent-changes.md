@@ -9,12 +9,22 @@ For the official release archive, see the [GitHub releases page](https://github.
 
 ## Current development changes
 
-The development catalog after `v6.1.0` adds two experimental data applications:
+The development catalog after `v6.1.0` expands Labs to `48` app slots and adds these experimental applications:
 
 * `ACARS RX` receives the `2400 bit/s` VHF AM-MSK aircraft data link, validates parity and checksum, and keeps a three-message history with decoded and raw views.
 * `APRS DIGI` acts as a limited `WIDE1-1` or `WIDE2-1` fill-in digipeater, with duplicate suppression, loop prevention, and channel-busy protection.
+* `APRS Edit` edits the callsign, SSID, position, digipeater path, symbol, and comment stored in a compatible APRS TX profile. APRS TX also gains an optional `1` to `60-minute` beacon timer.
+* `ATIS RX` decodes the station identity sent after an inland-waterway VHF transmission and keeps the eight most recently heard stations.
+* `POCSAG RX` receives `1200 baud` pager traffic, corrects recoverable BCH errors, and keeps five numeric or text pages.
+* `Sig Finder` provides relative direction-finding feedback and detects the downward swept tone of a `121.5 / 243 MHz` distress-beacon homer.
+* `Sonde M20` decodes Meteomodem M20 radiosonde identity, position, altitude, temperature, and pressure.
+* `ToneCall` sends four editable ZVEI or CCIR sequential-call presets and advertises the new `TONE CALL` programmable action. The persistent action ID is known by every edition: outside Labs, or without the app installed, the assignment remains `TONE CALL` and is shown as `N/A` rather than being replaced by `NONE`.
+* `Flash Map` provides a scrolling, read-only ribbon of the external Flash, with inclusive address ranges, sizes, fixed zones, and the names stored in recognized firmware and app-slot headers.
+* `Sokoban` adds 24 push-box puzzles with undo and a saved current level.
 
-See [Overlay applications](./Overlay-applications#acars-rx) for ACARS setup and controls, and [APRS DIGI](./Overlay-applications#aprs-digi) for digipeater requirements, behavior, and transmission warnings. Development apps require matching development firmware and app binaries; they are not part of the published `v6.1.0` catalog.
+SSTV now preserves the last received picture across launches, can reacquire a lost line-sync sequence, and sends a one-second `1900 Hz` lead-in before VIS so receiving equipment has time to open. The on-radio launcher now hides empty slots, repeats navigation while a direction key is held, and uses `*` to switch between app version and app size.
+
+See [Overlay applications](./Overlay-applications) for setup, controls, and transmission warnings, and [Overlay apps](./Overlay-apps) for the updated launcher. These changes require matching `v6.2.0` development firmware and app binaries; they are not part of the published `v6.1.0` catalog.
 
 ## v6.1.0 highlights
 

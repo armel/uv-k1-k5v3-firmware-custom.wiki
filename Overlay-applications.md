@@ -25,21 +25,29 @@ In most applications, `EXIT` closes the application and returns to the launcher 
 | `FoxHunt` | Signal-strength and direction-finding aid with history, attenuation, and audio guidance |
 | `Beacon` | Repeating ARDF-style Morse beacon using the selected transmit VFO |
 | `Beam` | Transfer one channel configuration between compatible radios over the air |
+| `Sig Finder` | Direction-finding aid with relative signal feedback and distress-homer detection |
 | `EPIRB 406` | Receive and decode first-generation Cospas-Sarsat 406 MHz beacon messages |
 | `ACARS RX` | Receive and browse VHF ACARS aircraft data-link messages |
+| `ATIS RX` | Decode inland-waterway ATIS station identities at the end of transmissions |
+| `POCSAG RX` | Receive and browse 1200-baud POCSAG pager messages |
+| `Sonde M20` | Decode Meteomodem M20 radiosonde telemetry and position |
 | `APRS TX` | Send an APRS position packet from the selected transmit VFO |
+| `APRS Edit` | Edit the callsign, position, path, symbol, and comment used by APRS TX |
 | `APRS RX` | Receive, decode, and browse APRS packets on the selected receive VFO |
 | `APRS DIGI` | Repeat eligible `WIDE1-1` or `WIDE2-1` APRS packets as a fill-in digipeater |
+| `ToneCall` | Send editable ZVEI or CCIR sequential selective calls |
 | `CW Decode` | Decode keyed-carrier Morse (A1A) from the selected receive VFO |
 | `CW Keyer` | Send manually keyed carrier Morse from the selected transmit VFO |
 | `SSTV` | Send the boot logo and receive monochrome SSTV pictures in 14 modes |
 | `SystemInfo` | Inspect firmware, hardware, battery, memory, and channel statistics |
+| `Flash Map` | Inspect the external-Flash layout and the names stored in firmware and app slots |
 | `Breakout` | Brick-breaking game |
 | `Tetris` | Falling-block game with scoring, levels, and a saved best score |
 | `Cube3D` | Animated 3D shape viewer with solid/wire rendering and adjustable zoom |
 | `Plasma` | Nine animated demoscene-style scenes with three rendering modes |
 | `Spectrum3D` | Live radio spectrum displayed as a scrolling 3D ridge-line landscape |
 | `Minesweeper` | Minesweeper game with a first move that is always safe |
+| `Sokoban` | Push-box puzzle game with 24 levels and undo |
 | `Snake` | Classic grid-based snake game with a saved best score |
 | `Rapid Roll` | Platform game where a rolling ball must keep descending past hazards |
 | `Space Impact` | Side-scrolling space shooter with automatic fire, missiles, and bosses |
@@ -120,6 +128,30 @@ The first transmission starts immediately. Duration, idle time, identifier, and 
 
 The display reports `SENT`, `RECEIVED`, `MEM FULL`, or `ERROR` as appropriate. Only one received channel is committed per launch; exit and reopen Beam before receiving another.
 
+## Sig Finder
+
+`Sig Finder` is a direction-finding aid for any carrier, including a fox, interferer, or the `121.5 / 243 MHz` homing signal of a distress beacon. Unlike FoxHunt's absolute signal display, its main indication is the number of decibels below the strongest recent level. It can also recognize the downward swept audio tone of an ELT or beacon homer and display `ELT`.
+
+Select the signal on the receive VFO before launching the app: use AM for a `121.5 / 243 MHz` homer and the appropriate modulation for other signals. `FOLLOW` mode lets the peak decay at a selectable rate while moving toward a source; `SWEEP` holds the peak until `M` resets it for a new fixed-position bearing. The automatic attenuator adds attenuation before a strong signal saturates the receiver and removes it again as the signal weakens.
+
+| Key | Action |
+| --- | --- |
+| `1` | Toggle `FOLLOW` / `SWEEP` and reset the peak |
+| `2` / `F`, then `2` | Select the next/previous audio mode: off, proximity beeps, normal listen, or USB listen |
+| `3`, `UP/LEFT`, or `DOWN/RIGHT` | Change the attenuation step and enter manual attenuation |
+| `F`, then `3` | Select the previous attenuation step |
+| `4` | Toggle automatic attenuation |
+| `5` / `F`, then `5` | Change the FOLLOW peak-decay rate (`0.5`, `1`, `2`, or `4 dB/s`) |
+| `6` | Keep the backlight on or restore its normal timeout |
+| `M` | Reset the peak; in SWEEP mode, start a new sweep |
+| Hold `F` | Lock or unlock the application keypad |
+| `EXIT` | Exit while the keypad is unlocked |
+
+Audio off and listen modes can detect a distress-homer sweep; proximity-beep mode cannot because it mutes the received audio between beeps. Mode, audio, attenuation, automatic attenuation, decay rate, and backlight setting are saved.
+
+> [!CAUTION]
+> Never transmit a test homer on `121.5`, `243`, or `406 MHz`. These are monitored distress frequencies. Sig Finder is receive-only.
+
 ## EPIRB 406
 
 `EPIRB 406` is a receive-only decoder for first-generation Cospas-Sarsat 406 MHz distress-beacon messages. It decodes every location format defined by C/S T.001 Issue 4 Revision 11, including standard, national, RLS, ELT(DT), and user-location messages. It displays the beacon's 15-hexadecimal identifier, country code, protocol, position when available, self-test/long/short status, internal or external position source, `121.5 MHz` homing flag, BCH validation results, burst RSSI, and decoder counters.
@@ -165,11 +197,55 @@ After a valid message, the bottom line shows its RSSI, the total valid-frame cou
 > [!NOTE]
 > ACARS messages are terse operational data, and many payload fields are airline-specific. The app deliberately does not claim to decode proprietary fields or the complete ASN.1 ARINC 622 payload.
 
+## ATIS RX
+
+`ATIS RX` receives the Automatic Transmitter Identification System burst sent when an inland-waterway VHF station releases PTT. It decodes the ten-digit identity and, when possible, reconstructs the callsign and country. This is the inland-waterway ATIS system, not an airport's spoken Automatic Terminal Information Service.
+
+Select an inland-waterway working channel in FM before launching the app. A received station moves to the front of an eight-entry in-memory list. The display shows its callsign or identity, country, receive level, number of times heard, age of the last burst, frequency, and recognized marine-channel number.
+
+| Key | Action |
+| --- | --- |
+| `UP/LEFT` or `DOWN/RIGHT` | Select the newer or older station |
+| `1` | Turn squelch-gated speaker audio on/off |
+| `2` | Clear the station list and counters |
+| `EXIT` | Exit the application |
+
+The speaker is off by default and is not required for decoding. The speaker setting is saved; the station list exists only while the app is open. The country and callsign reconstruction is provided as a convenience—the decoded ten-digit identity is the authoritative value.
+
+## POCSAG RX
+
+`POCSAG RX` receives `1200 baud` POCSAG pager transmissions, including amateur DAPNET traffic. It checks and corrects the BCH-protected codewords, keeps five text or numeric pages in RAM, and shows their address (RIC), function, signal level, and age. Select FM with wide bandwidth on the pager frequency before launching it.
+
+| Key | Action |
+| --- | --- |
+| `UP/LEFT` or `DOWN/RIGHT` | Scroll an overflowing page; at an end, select the newer or older page |
+| `*` | Switch between normal and compact page views |
+| `1` | Turn raw received audio on/off |
+| `2` | Clear pages and decoder counters |
+| `3` | Switch the bottom row between page details and decoder statistics |
+| `EXIT` | Exit the application |
+
+The app supports `1200 baud` only. Function 0 is interpreted as numeric and functions 1–3 as text. A `?` marks characters from a codeword that could not be recovered. Tone-only pages and pages without text are not shown. Pages are discarded when the app exits; view and speaker settings are saved.
+
+## Sonde M20
+
+`Sonde M20` decodes Meteomodem M20 radiosonde frames. It shows the serial number, latitude, longitude, altitude, temperature, and pressure when the frame contains those fields. Set the receive VFO to the sonde frequency in FM with wide bandwidth before launching the app.
+
+| Key | Action |
+| --- | --- |
+| `1` | Turn the speaker on/off |
+| `2` / `F`, then `2` | Tune `+5 kHz` / `−5 kHz` from the selected VFO, up to `±50 kHz` |
+| `3` / `F`, then `3` | Select the next/previous attenuation step (`0`, `6`, `15`, `27 dB`, `BYP`, `BYP+`) |
+| `4` | Return to the selected VFO frequency |
+| `EXIT` | Restore the selected VFO frequency and exit |
+
+The speaker is not required for decoding and is off by default. The default attenuation is `27 dB`; increase it when a nearby sonde overloads the receiver, and avoid `BYP+` on a strong signal. Speaker state is saved, while the temporary tuning offset is not.
+
 ## APRS TX
 
-`APRS TX` sends one APRS position packet on the selected transmit VFO whenever `PTT` or `M` is pressed. It uses an AX.25 UI frame with Bell 202 AFSK at `1200 baud`. The source callsign comes from CHIRP `Message Line 1`, the same setting used by `APRS DIGI` and `Beacon`; the position, SSID, path, and symbol can be edited on the radio. The destination and comment are supplied by the app build.
+`APRS TX` sends an APRS position packet on the selected transmit VFO using an AX.25 UI frame with Bell 202 AFSK at `1200 baud`. Press `PTT` or `M` for one packet, or enable a `1`, `5`, `15`, `30`, or `60-minute` beacon interval while the app remains open. An interval never transmits immediately at launch; its countdown restarts after every manual or automatic send.
 
-Before launching the app, select the desired frequency, FM modulation, power, and transmit VFO. In CHIRP, set `Message Line 1` to a plain callsign of one to six letters or digits, then upload the settings to the radio. Spaces are ignored; an empty, longer, or invalid callsign produces `No boot callsign` and transmission is refused. See [Programming with CHIRP](./Programming-with-CHIRP#callsign-for-aprs-tx-aprs-digi-and-beacon).
+Before launching the app, select the desired frequency, FM modulation, power, and transmit VFO. The companion [APRS Edit](#aprs-edit) app configures the callsign, SSID, position, path, symbol, and comment. When its callsign is `AUTO`, APRS TX uses CHIRP `Message Line 1`; it must resolve to one to six letters or digits or transmission is refused. See [Programming with CHIRP](./Programming-with-CHIRP#callsign-for-aprs-tx-aprs-digi-and-beacon).
 
 | Key | Action |
 | --- | --- |
@@ -177,17 +253,28 @@ Before launching the app, select the desired frequency, FM modulation, power, an
 | `UP/LEFT` or `DOWN/RIGHT` | Scroll the displayed frame; hold to continue scrolling |
 | `1` / `F`, then `1` | Increase/decrease the AFSK tone level (deviation) |
 | `2` / `F`, then `2` | Increase/decrease the `2200 Hz` tone twist |
-| `3` | Open the position, SSID, path, and symbol editor |
+| `3` / `F`, then `3` | Select the next beacon interval / turn the beacon off |
 | `*` | Switch between scroll and compact frame views |
 | `F` | Arm or cancel the reverse direction for the next adjustable control |
 | `EXIT` | Save the settings and exit |
 
-In the editor, use `UP/LEFT` and `DOWN/RIGHT` to move between the latitude digits, `N/S`, longitude digits, `E/W`, SSID, path, and symbol. Number keys replace a selected coordinate digit. Press `*` to change the hemisphere or advance the selected SSID, path, or symbol; use `F`, then `*` for the previous value. Press `M` to validate and keep the changes, or `EXIT` to cancel them. Coordinates use APRS degrees and minutes (`DDMM.hhN` and `DDDMM.hhE`). Available paths are `DIRECT`, `WIDE1-1`, and `WIDE1-1,WIDE2-1`.
-
-The app saves the tone level, twist, position, SSID, path, symbol, and view. It temporarily removes any CTCSS/DCS tone from the transmitted AFSK and restores normal radio operation when it exits.
+The app saves tone level, twist, frame view, and beacon interval. The beacon profile itself belongs to APRS TX's assets and is changed safely by APRS Edit after the editor exits. Reinstalling APRS TX restores the profile bundled with that app build. APRS TX temporarily removes any CTCSS/DCS tone from the transmitted AFSK and restores normal radio operation when it exits.
 
 > [!WARNING]
 > APRS TX transmits your configured position and callsign. Check the frequency, VFO, power, path, location, antenna, and local regulations before sending. Use a suitable simplex test frequency rather than an APRS channel while adjusting the tone level or twist.
+
+## APRS Edit
+
+`APRS Edit` is the companion profile editor for compatible APRS TX builds. It changes the source callsign, SSID, latitude, longitude, digipeater path, APRS symbol, and comment without containing a second transmitter. The configuration-proxy service requires `v6.2.0` or later. Install a matching APRS TX before launching the editor; if the target app or firmware does not support profile updates, APRS Edit remains read-only and reports the mismatch.
+
+| Key | Action |
+| --- | --- |
+| `UP/LEFT` or `DOWN/RIGHT` | Select a profile field; hold to repeat |
+| `M` | Open the selected editor; validate the draft and return to the field list |
+| `EXIT` in an editor | Discard that field's draft |
+| `EXIT` in the field list | Save a changed profile to APRS TX and exit |
+
+The callsign and comment use multi-tap text entry. `*` changes the input mode, a long number-key press inserts its digit, `F` deletes, and the navigation keys move the cursor. An empty callsign displays `AUTO` and falls back to CHIRP `Message Line 1`. Coordinates use number keys and `*` for the hemisphere; paths are `DIRECT`, `WIDE1-1`, and `WIDE1-1,WIDE2-1`; the symbol editor includes 48 graphical choices. The comment editor accepts up to 64 displayed characters and `PTT` opens the custom and predefined-message choices.
 
 ## APRS RX
 
@@ -224,6 +311,28 @@ The display reports valid frames (`RX`), retransmissions (`DIGI`), logical dupli
 
 > [!WARNING]
 > `APRS DIGI` transmits automatically. Check the frequency, modulation, power, antenna, callsign, squelch, coverage, local APRS coordination, and regulations before launching it. For bench tests, use minimum power and a lawful simplex test frequency rather than the live APRS channel.
+
+## ToneCall
+
+`ToneCall` sends an editable sequential selective call of up to eight digits using `ZVEI-1`, `ZVEI-2`, `CCIR-1`, or `CCIR-2`. Four presets are stored in the app. The call uses the selected channel's normal transmit frequency, power, and CTCSS/DCS setting, then the app returns to receive so that an acknowledgement can be heard.
+
+One intended use is Canal E, the Alpine emergency channel, where the locally specified five-tone code is sent once before voice communication. Other ZVEI and CCIR systems have different purposes and rules; the app contains no fixed code and does not determine whether a transmission is authorized.
+
+| Screen | Key | Action |
+| --- | --- | --- |
+| Preset list | `UP/LEFT` or `DOWN/RIGHT` | Select one of the four presets |
+| Preset list | `M` or `PTT` | Send the selected call |
+| Preset list | `F` | Edit the selected preset |
+| Listen | `M` or `PTT` | Send the same preset again |
+| Listen | `UP/LEFT` or `DOWN/RIGHT` | Return to the preset list |
+| Either | `EXIT` | Exit the application |
+
+In the preset editor, number keys append up to eight digits, `F` deletes the last digit, `*` selects the tone standard, `M` keeps the preset, and `EXIT` discards the draft. The app stores changed presets when it exits and remembers the last selected preset.
+
+Assign the programmable `TONE CALL` action to `F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, or `M Long` to launch the installed app directly. The action shows `N/A` until a compatible ToneCall app is installed; triggering it without the app gives the normal error beep. See [Button functions](./Button-functions#tone-call-action).
+
+> [!WARNING]
+> ToneCall transmits as soon as `M` or `PTT` is pressed. Verify the selected channel, code, tone standard, power, antenna, and applicable operating rules. Sequential calls used by emergency or professional networks must not be sent without authorization.
 
 ## CW Decode
 
@@ -297,7 +406,7 @@ Set the receive/transmit VFO to FM before launching the app. It begins listening
 | `F` | Arm or cancel the reverse direction for the next mode change |
 | `EXIT` | Abort an active TX/RX or leave the picture view; from the information screen, exit the app |
 
-The information screen shows the transmit mode, rendering method, receive frequency, speaker state, and reception/transmission status. The transmit mode, rendering method, and speaker state are saved. If no boot logo has been uploaded, the transmitted image is blank/black.
+The information screen shows the transmit mode, rendering method, receive frequency, speaker state, and reception/transmission status. The transmit mode, rendering method, speaker state, and last received picture—even a partial one—are saved. Updating or reinstalling SSTV clears the saved picture. Transmission begins with an additional one-second `1900 Hz` lead-in before the VIS sequence, giving a receiver, repeater, squelch, or tone decoder time to open. If no boot logo has been uploaded, the transmitted image is blank/black.
 
 > [!WARNING]
 > Some SSTV modes keep the transmitter active for several minutes—up to about 289 seconds for PD290. Use an appropriate frequency and power level, respect the radio's duty cycle, and comply with local regulations. For announced ARISS SSTV events, receive only on the published frequency and schedule unless you are separately authorized to transmit.
@@ -322,6 +431,49 @@ The information screen shows the transmit mode, rendering method, receive freque
 | `EXIT` | Exit the application |
 
 Battery, uptime, temperature, and live memory values refresh while they are visible. Other keys have no action. `SystemInfo` does not modify radio settings. It is separate from the resident `SysInf` menu item, which provides a smaller firmware/build overview without installing an overlay app.
+
+## Flash Map
+
+`Flash Map` is a read-only view of the radio's physical `2 MiB` external-Flash layout. A vertical ribbon links each region in address order, including configuration banks, the `512 B` calibration window, the unused remainder of its sector, the separate boot-logo sector, free space, the RX/TX log, redundant multiboot state sectors, firmware slots, app slots, expansion space, and the Sonic 4K interoperability reserve.
+
+Each ribbon card uses three lines: the zone or stored slot name, a short explanation or slot details, then its inclusive hexadecimal range (`0x000000-0x00FFFF`) and size. A compact inverse-video capsule at the right of the title identifies the broad type: `CONF`, `CAL`, `LOGO`, `FREE`, `LOG`, `FW`, `MB`, `APP`, or `4K`. The firmware slot, configuration bank, and multiboot state sector selected by the active multiboot record use a `LIVE` capsule instead. State cards report whether their record is erased, corrupt, legacy, or valid; a valid record also shows its generation and selected firmware/configuration pair.
+
+For a committed firmware or app slot with a recognized header, the title shows its stored name, for example `FW1 Fusion` or `A03 SystemInfo`. A firmware card shows its version and occupied space against the `118 KB` image limit. An app card shows its version, rounded-up code size, and asset size when present. Erased slots are marked `EMPTY`; malformed or incomplete headers are marked `BAD HEADER`. A narrow solid band identifies the unallocated `CAL RESERVE`, `FREE`, and `APP RESERVE` regions. The coordinated Sonic 4K allocation covers `0x1DE000-0x1FFFFF` (`136 KB`).
+
+### Map controls
+
+| Key | Action |
+| --- | --- |
+| `UP/LEFT` or `DOWN/RIGHT` | Scroll one region; hold to repeat |
+| `F`, then `UP/LEFT` | Jump directly to the first region |
+| `F`, then `DOWN/RIGHT` | Jump directly to the last region |
+| `1` | Jump to `CONFIG 0` |
+| `2` | Jump to `CALIBRATION` |
+| `3` | Jump to `BOOT LOGO` |
+| `4` | Jump to `RX/TX LOG` |
+| `5` | Jump to the first firmware slot (`FW0`) |
+| `6` | Jump to the first additional configuration bank (`CONFIG 1`) |
+| `7` | Jump to the first multiboot state sector (`STATE A`) |
+| `8` | Jump to the first overlay-app slot (`A01`) |
+| `9` | Jump to `APP RESERVE` |
+| `0` | Jump to `SONIC 4K` |
+| `M` | Open the read-only dump of the region whose card is at the top |
+| `EXIT` | Exit the application |
+
+### Dump controls
+
+The dump begins in hexadecimal mode with eight bytes per line. Text mode shows sixteen bytes per line and replaces non-printable bytes with a dot. The address at the start of every line is always hexadecimal.
+
+| Key | Action |
+| --- | --- |
+| `UP/LEFT` or `DOWN/RIGHT` | Show the previous or next page; hold to repeat |
+| `F`, then `UP/LEFT` | Jump to the beginning of the region |
+| `F`, then `DOWN/RIGHT` | Jump to the last page of the region |
+| `0`–`9` | Jump to 0–90% of the region in 10% steps |
+| `*` | Toggle between `HEX` and `TEXT` views |
+| `M` or `EXIT` | Return to the map |
+
+`F` arms only the next navigation key and can be pressed again to cancel it. `EXIT` returns from the dump to the map before it can close the application. `Flash Map` requires the Labs `sysinfo` capability because it uses the overlay API's read-only external-Flash service. The map and dump do not modify radio settings or Flash contents.
 
 ## Breakout
 
@@ -423,6 +575,21 @@ The span, landscape speed, yaw, and pitch are saved between launches. Spectrum3D
 | `EXIT` | Exit the application |
 
 The cursor wraps around at the edges, and holding a direction key repeats the movement. Flood opening automatically reveals the safe area around an empty tile. The status line shows the number of flags remaining; after a loss, it also exposes the mines and marks incorrect flags. Game progress is not retained after leaving the application.
+
+## Sokoban
+
+`Sokoban` is a push-box puzzle with 24 levels on a `10 × 6` board. Push every box onto a goal; boxes cannot be pulled or pushed through one another. The current level is saved, but the board position, move count, and undo history are not retained after exit.
+
+| Key | Action |
+| --- | --- |
+| `2` / `4` / `6` / `8` | Move up / left / right / down; hold to repeat |
+| `*` | Undo one move or push; up to 64 actions are retained |
+| `0`, then `0` again within two seconds | Restart the current level |
+| `3` / `9` | Select the previous / next level |
+| `M` after winning | Skip the short win pause and start the next level |
+| `EXIT` or `PTT` | Exit; `PTT` does not transmit |
+
+Press `M` on the title screen to begin. After a solved level, the next one loads automatically after a short pause; undo during the pause cancels that transition.
 
 ## Snake
 

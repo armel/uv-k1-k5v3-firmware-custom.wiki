@@ -139,7 +139,7 @@ See [Multiboot and Multiconfig](./Multiboot-and-Multiconfig) for `Main`, slot se
 
 ## Apps (Labs)
 
-The `Apps` view manages the 16 experimental overlay-app slots in the Labs edition.
+The `Apps` view manages the 48 experimental overlay-app slots in the current Labs development edition. Stable firmware versions can expose fewer slots; UV Studio follows the layout reported by the running firmware.
 
 1. Start Labs normally and open `Apps`.
 1. Refresh the app-slot table.
