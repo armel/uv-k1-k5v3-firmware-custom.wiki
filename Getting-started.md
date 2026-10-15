@@ -18,14 +18,14 @@ If you only want to program a frequency, test the radio, and save it:
 
 If you need to view or control the radio from a browser, inspect RF activity, flash firmware, back up calibration, or upload a custom boot logo, use [UV Studio](./UV-Studio). If you prefer programming memories from a computer, use the dedicated `CHIRP` driver provided with each firmware release. See [Programming with CHIRP](./Programming-with-CHIRP) for the complete workflow.
 
-If you already know the firmware, see [Recent changes](./Recent-changes) for the latest stable `v6.1.0` changes and the earlier `v6.0.0` highlights.
+If you already know the firmware, see [Recent changes](./Recent-changes) for the latest stable `v6.2.0` changes and the earlier `v6.1.0` and `v6.0.0` highlights.
 
 > [!WARNING]
 > Do not use Quansheng CPS. It overwrites custom settings.
 
 ## Choose an edition
 
-The latest stable `v6.1.0` release has four official editions:
+The latest stable `v6.2.0` release has four official editions:
 
 | Edition | Best for | Additional capabilities |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ For the full scan behavior, scan lists, priority scan, and DCS / CTCSS scan, see
 1. Assign channels to a scan list with menu `ScList`, or by long-pressing `5 NOAA`.
 1. Long-press `* SCAN`.
 
-The current `v6.1.0` firmware supports `24` scan lists, `ALL`, and a configurable `MIX` mode that scans several selected lists together.
+Current firmware supports `24` scan lists, `ALL`, and a configurable `MIX` mode that scans several selected lists together.
 
 See [Scanning](./Scanning) for the full scan-list behavior.
 

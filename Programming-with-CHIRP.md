@@ -12,7 +12,7 @@ This page explains how to use `CHIRP` with the dedicated driver included with ea
 
 ## Compatibility
 
-The dedicated `v6.1.0` driver supports every official `v6.1.0` edition on:
+The dedicated `v6.2.0` driver supports every official `v6.2.0` edition on:
 
 * `UV-K1`
 * `UV-K5 V3`
@@ -26,7 +26,7 @@ It is not for:
 
 Because this firmware uses its own memory and settings layout, another driver can read or write the wrong data. Always match the driver version to the firmware version, even when moving between official editions.
 
-Do not assume that the older `v6.0.0` driver is interchangeable with the `v6.1.0` driver.
+Do not assume that a `v6.0.0` or `v6.1.0` driver is interchangeable with the `v6.2.0` driver.
 
 ## Before you start
 
@@ -37,16 +37,16 @@ Do not assume that the older `v6.0.0` driver is interchangeable with the `v6.1.0
 > [!NOTE]
 > `CHIRP` may show this driver as experimental. That is expected.
 
-## Upgrading to v6.1.0
+## Upgrading to v6.2.0
 
 Before updating from an earlier firmware generation:
 
 1. Download the radio with the driver matching the currently installed firmware.
 1. Save that image and optionally export the memory channels to CSV.
 1. Back up the radio calibration with [UV Studio](./UV-Studio#calibration).
-1. Flash the chosen `v6.1.0` edition.
+1. Flash the chosen `v6.2.0` edition.
 1. If required by the version you are migrating from, enter the hidden menu and perform `RESET ALL`.
-1. Load the dedicated `v6.1.0` CHIRP driver and download a fresh image from the updated radio.
+1. Load `f4hwn.chirp.v6.2.0.py` and download a fresh image from the updated radio.
 1. Copy and paste the old channels into that fresh image, then upload it.
 
 > [!WARNING]
@@ -59,11 +59,11 @@ Before updating from an earlier firmware generation:
 
 <img width="406" height="307" alt="Capture d’écran 2026-04-06 à 18 41 46" src="https://github.com/user-attachments/assets/7a82cd02-5368-4b08-ac15-3f0ee210bc75" />
 
-3. Use `File > Load Module...` and select the `f4hwn.fusion.chirp...py` file included with the firmware release.
+3. Use `File > Load Module...` and select `f4hwn.chirp.v6.2.0.py` from the firmware release.
 4. Once the module is loaded, `CHIRP` should offer the `UV-K1 & UV-K5 V3 (F4HWN Fusion)` model entry.
 
 > [!NOTE]
-> The module filename and CHIRP model label retain the historical `Fusion` name. The `v6.1.0` module is nevertheless the shared driver for all four official editions.
+> The CHIRP model label retains the historical `Fusion` name. The `v6.2.0` module is nevertheless the shared driver for all four official editions.
 
 ## Download from the radio
 

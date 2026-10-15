@@ -10,7 +10,7 @@ Overlay apps are small `.app` programs stored in external Flash and loaded into 
 
 ## How the platform works
 
-The current `v6.2.0` development firmware provides `48` external-Flash app slots; the published `v6.1.0` Labs release provides `16`. Each `8 KiB` slot contains a header sector with up to `3.75 KiB` of read-only assets, plus app code of at most `4 KiB`. Before an app runs, the loader checks:
+The stable `v6.2.0` Labs firmware provides `48` external-Flash app slots, up from `16` in `v6.1.0`. Each `8 KiB` slot contains a header sector with up to `3.75 KiB` of read-only assets, plus app code of at most `4 KiB`. Before an app runs, the loader checks:
 
 * the app file/header format and committed state
 * the required ABI and minimum API level
@@ -20,22 +20,22 @@ The current `v6.2.0` development firmware provides `48` external-Flash app slots
 
 The internal firmware Flash is never rewritten when an app is installed, launched, or deleted. A bad or incompatible app is refused cleanly instead of being executed.
 
-The current development collection includes radio, data, and diagnostic tools such as `Broadcast FM`, `FoxHunt`, `Beacon`, `Beam`, `Sig Finder`, `EPIRB 406`, `ACARS RX`, `ATIS RX`, `POCSAG RX`, `Sonde M20`, `APRS TX`, `APRS Edit`, `APRS RX`, `APRS DIGI`, `ToneCall`, `CW Decode`, `CW Keyer`, `SSTV`, `SystemInfo`, `Flash Map`, and `Spectrum3D`, plus games and visual demos. See [Overlay applications](./Overlay-applications) for their purpose and controls. Availability depends on the app binaries distributed for the selected firmware version and on the capabilities compiled into the running Labs firmware; development apps may not be present in the latest stable catalog.
+The stable `v6.2.0` catalog contains `30` applications. Its radio, data, and diagnostic tools include `Broadcast FM`, `FoxHunt`, `Beacon`, `Beam`, `Sig Finder`, `EPIRB 406`, `ACARS RX`, `ATIS RX`, `POCSAG RX`, `Sonde M20`, `APRS TX`, `APRS Edit`, `APRS RX`, `APRS DIGI`, `ToneCall`, `CW Decode`, `CW Keyer`, `SSTV`, `SystemInfo`, `Flash Map`, and `Spectrum3D`, plus games and visual demos. See [Overlay applications](./Overlay-applications) for their purpose and controls. Availability depends on the app binaries distributed for the selected firmware version and on the capabilities compiled into the running Labs firmware.
 
 ## Installing an app with UV Studio
 
 1. Start the radio normally with the `Labs` edition.
 1. Connect it to a desktop browser with a supported USB data connection.
 1. Open [UV Studio](https://armel.github.io/uvstudio/) and select `Apps` (`Labs only`).
-1. Select the firmware version and a compatible app from the official catalog, or choose a local `.app` file.
-1. Choose the target app slot.
-1. Select `Install app` and wait for writing and verification to complete.
+1. Open `Catalog`; UV Studio detects the connected firmware and selects its compatible app catalog automatically.
+1. Search or filter the catalog, then select `Install`. You can also install a local `.app` file.
+1. Wait for writing and verification to complete.
 
-UV Studio can refresh the slot table, show each app's name, version, size, and status, and delete an app without touching the rest of the radio. It detects the running Labs version and checks installed apps against that version's official catalog. The `Update` column marks matching apps `Up to date`, offers `Update to …` for an older catalog build, and reports an app built for another Labs firmware version as incompatible.
+UV Studio v1.9.0 separates the `Installed` and `Catalog` views. It shows the installed-app count and slot-capacity gauge, supports search and category filters, and displays descriptions, authors, versions, code/assets sizes, and compatibility. It detects the running Labs version and checks installed apps against the matching official catalog. The `Installed` view offers direct updates, individual or bulk removal, and app reordering or slot renumbering so the launcher order can be changed without reinstalling every app.
 
-Selecting `Update to …` downloads the compatible catalog file and runs the normal verified installation flow. When an app is updated in place, its small per-app settings block is preserved and returned only to an app with the same name. Deleting an app also leaves this tagged settings block available for a later reinstallation of that app. Installing a different app in the slot does not expose the retained settings and starts the replacement app with its own defaults.
+Selecting an update downloads the compatible catalog file and runs the normal verified installation flow. When an app is updated in place, its small per-app settings block is preserved and returned only to an app with the same name. Deleting an app also leaves this tagged settings block available for a later reinstallation of that app. Installing a different app in the slot does not expose the retained settings and starts the replacement app with its own defaults.
 
-The current development slots are numbered `1` to `48` in UV Studio; older firmware reports its smaller slot table. The on-radio development launcher hides empty slots and lists the installed apps in slot order.
+The `v6.2.0` slots are numbered `1` to `48`; older firmware reports its smaller slot table. The on-radio launcher hides empty slots and lists the installed apps in slot order. It refreshes after UV Studio installs or replaces an app.
 
 ## Launching an app
 

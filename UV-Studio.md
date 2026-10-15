@@ -16,14 +16,16 @@ UV Studio communicates directly with the radio through the `Web Serial` API. Rad
 
 ## Version status
 
-UV Studio `v1.7.0` accompanies the stable firmware `v6.1.0`. In addition to the v6 firmware catalog, Multiboot slot management, and versioned official overlay-app catalog, it provides:
+UV Studio `v1.9.0` accompanies the stable firmware `v6.2.0`. In addition to the v6 firmware catalog, Multiboot slot management, and the external-Flash and recovery tools introduced in earlier releases, it provides:
 
-* a reorganized interface that groups calibration backup/restore and boot-logo download/upload
-* full `2 MiB` external-Flash backup and restore for compatible Labs builds
-* CRC32 comparison and verification for faster, safer external-Flash restoration
-* guided restoration of the reconstructed factory external Flash followed by the correct stock firmware for UV-K1 or UV-K5 V3
-* version checks for installed Multiboot firmware and Labs apps, with an `Up to date` indicator or a one-click update when a newer compatible catalog build is available
-* explicit reporting when an installed app does not match the detected Labs firmware version
+* separate `Installed` and `Catalog` app views with automatic compatible-catalog selection
+* an installed-app counter and capacity gauge for the `48` slots in Labs `v6.2.0`
+* app search, category filters, richer metadata, and clearer compatibility reporting
+* direct install and update actions with inline progress
+* app reordering and slot renumbering without reinstalling every app
+* individual or bulk app removal
+* one-click updates for installed apps and Multiboot firmware slots
+* continued support for local `.app` files, complete external-Flash backup/restore, and guided factory-software recovery
 
 ## Requirements
 
@@ -44,8 +46,8 @@ A downloaded copy of the complete UV Studio source tree can also be opened local
 | Calibration, Boot Logo, RF Log export | normal startup | compatible F4HWN firmware |
 | Firmware Slots | normal startup | Multiboot-capable `v6.0.0` or newer |
 | Apps | normal startup | Labs with overlay-app support |
-| External Flash backup/restore | normal startup | `v6.1.0` Labs with external-Flash access |
-| Factory software restoration | normal Labs startup, then DFU when prompted | `v6.1.0` Labs for the first stage |
+| External Flash backup/restore | normal startup | `v6.1.0` or newer Labs with external-Flash access |
+| Factory software restoration | normal Labs startup, then DFU when prompted | `v6.1.0` or newer Labs for the first stage |
 
 To enter `DFU` mode, switch the radio off, hold `PTT`, and switch it on while continuing to hold `PTT`. Release `PTT`, then connect or reconnect the data cable. No side key is required.
 
@@ -139,15 +141,17 @@ See [Multiboot and Multiconfig](./Multiboot-and-Multiconfig) for `Main`, slot se
 
 ## Apps (Labs)
 
-The `Apps` view manages the 48 experimental overlay-app slots in the current Labs development edition. Stable firmware versions can expose fewer slots; UV Studio follows the layout reported by the running firmware.
+The `Apps` view manages the `48` overlay-app slots in Labs `v6.2.0`. Older firmware versions can expose fewer slots; UV Studio follows the layout reported by the running firmware.
 
 1. Start Labs normally and open `Apps`.
-1. Refresh the app-slot table.
-1. Select the firmware version, then an official app from its versioned catalog; alternatively, load a local `.app` file.
-1. Select the target slot and choose `Install app`.
+1. Let UV Studio refresh the installed-app inventory and detect the compatible catalog.
+1. Open `Catalog`, then search or filter by `Radio`, `Utilities`, `Games`, or `Demos`.
+1. Select `Install` on an app; alternatively, load a local `.app` file.
 1. On the radio, use `F + 7`, select the app, and press `M`.
 
-UV Studio shows the app name, version, size, and validation status. It detects the running Labs version and compares installed apps with the matching versioned catalog. The `Update` column shows `Up to date` for a current compatible app, or offers `Update to …` when a newer build is available; selecting it downloads and installs the replacement through the normal verified installation flow. An app built for another Labs firmware version is reported as incompatible instead of being presented as current. Deleting an app erases only that app slot.
+The `Installed` view shows app names, versions, sizes, validation state, installed count, and remaining capacity. UV Studio compares each app with the detected firmware's catalog and offers a direct update when a newer compatible build exists. An app built for another Labs version is reported as incompatible instead of being presented as current.
+
+You can reorder apps or renumber their slots to change the radio launcher's order, remove one app, or remove all apps. These operations refresh the radio and browser inventories when complete. Deleting an app erases only its app slot; firmware slots and the rest of external Flash are not touched.
 
 > [!IMPORTANT]
 > Overlay apps are tied to the firmware ABI, API level, RAM address, and capabilities. Select the app catalog version matching the installed firmware. Reinstall compatible apps after a firmware update when required.
@@ -203,7 +207,7 @@ For a direct radio-to-radio copy of external Flash, see the separate cable-only 
 
 The `Factory reset` view is a guided two-stage recovery for returning a UV-K1 or UV-K5 V3 to matching Quansheng software:
 
-1. Start `v6.1.0` Labs normally.
+1. Start a compatible `v6.1.0` or newer Labs firmware normally.
 1. Open `Factory reset` and select the exact model: `UV-K1` or `UV-K5 V3`.
 1. Confirm the warning. UV Studio loads the matching reconstructed factory external-Flash image and stock firmware, then verifies their size and SHA-256 before writing anything.
 1. UV Studio restores and verifies the external Flash while preserving the device-specific calibration sector.

@@ -190,7 +190,7 @@ In BEAM mode:
 
 ### TONE CALL action
 
-On current `v6.2.0` development firmware, install a compatible `ToneCall` app in Labs, assign `TONE CALL` to one of the customizable shortcuts, then trigger that shortcut to open the app directly. The action is marked `N/A` while no compatible app advertises it, and triggering it then gives the normal double error beep. ToneCall also remains available from the `F + 7` app launcher; on older Labs firmware that does not know the action, use the launcher.
+Starting with `v6.2.0`, install a compatible `ToneCall` app in Labs, assign `TONE CALL` to one of the customizable shortcuts, then trigger that shortcut to open the app directly. The action is marked `N/A` while no compatible app advertises it, and triggering it then gives the normal double error beep. ToneCall also remains available from the `F + 7` app launcher; on older Labs firmware that does not know the action, use the launcher.
 
 The saved action ID is shared by every `v6.2.0` edition, even though only Labs can run the overlay app. If a configuration bank containing `TONE CALL` is selected while Fusion, FieldOps, or Transfer is running, the menu keeps and displays `TONE CALL` with the `N/A` badge; it must not replace the saved value with `NONE`. Returning to Labs therefore restores the same shortcut assignment. This is the same cross-edition behavior used by the other edition-specific actions.
 

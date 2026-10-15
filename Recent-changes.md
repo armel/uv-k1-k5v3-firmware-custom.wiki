@@ -3,43 +3,74 @@
 
 # Recent changes
 
-This page summarizes current development changes, the latest stable `v6.1.0` release, and the main user-visible changes in earlier versions.
+This page summarizes the latest stable `v6.2.0` release and the main user-visible changes in earlier versions.
 
 For the official release archive, see the [GitHub releases page](https://github.com/armel/uv-k1-k5v3-firmware-custom/releases).
 
-## Current development changes
+## v6.2.0 highlights
 
-The development catalog after `v6.1.0` expands Labs to `48` app slots and adds these experimental applications:
+`v6.2.0` was released on 16 October 2026. It expands Labs into a `48`-slot, `30`-application platform, redesigns app management in UV Studio `v1.9.0`, and fixes keypad-lock timing, S-meter calibration persistence, overlay navigation, and several receive/application issues.
 
-* `ACARS RX` receives the `2400 bit/s` VHF AM-MSK aircraft data link, validates parity and checksum, and keeps a three-message history with decoded and raw views.
-* `APRS DIGI` acts as a limited `WIDE1-1` or `WIDE2-1` fill-in digipeater, with duplicate suppression, loop prevention, and channel-busy protection.
-* `APRS Edit` edits the callsign, SSID, position, digipeater path, symbol, and comment stored in a compatible APRS TX profile. APRS TX also gains an optional `1` to `60-minute` beacon timer.
-* `ATIS RX` decodes the station identity sent after an inland-waterway VHF transmission and keeps the eight most recently heard stations.
+### Release package and upgrade notes
+
+Download the four editions and shared CHIRP driver from the [v6.2.0 release page](https://github.com/armel/uv-k1-k5v3-firmware-custom/releases/tag/v6.2.0). For most users, `Fusion` remains the recommended edition; choose `FieldOps`, `Transfer`, or `Labs` only for their specialized capabilities.
+
+Before upgrading, save a CHIRP image with the driver matching the installed firmware and back up the radio's device-specific calibration in UV Studio. After flashing, load `f4hwn.chirp.v6.2.0.py` and download a fresh image before copying old channel rows into it. Perform `RESET ALL` only when required by the version from which you are migrating. In Labs, install apps from the catalog matching `v6.2.0`; apps are tied to the loader ABI, API, address, and resident capabilities.
+
+The RX/TX log moves from `0x1E0000` to `0x018000`. Existing `v6.1.0` entries are not migrated, so the log starts fresh after the update.
+
+### Larger Labs platform and launcher
+
+Labs now provides `48` external-Flash app slots, up from `16` in `v6.1.0`. The launcher hides empty slots, repeats navigation while a direction key is held, uses `*` to switch the secondary column between app version and size, and refreshes after UV Studio installs or replaces an app. Incompatible apps remain visible and report a clear error.
+
+The loader adds optional saved-screen persistence and a bounded configuration proxy. The proxy lets a companion app update a versioned settings block belonging to another installed app without putting app-specific editing logic into the resident firmware.
+
+### Twelve new overlay applications
+
+The stable catalog grows from `18` to `30` apps:
+
+* `Signal Finder` provides relative direction-finding feedback, automatic attenuation, and detection of the downward swept tone used by `121.5 / 243 MHz` emergency homers.
+* `CW Decode` receives A1A keyed carriers from the RSSI envelope with adaptive threshold and speed tracking; `CW Keyer` provides straight-key and paddle transmission with adjustable timing and crystal correction.
+* `ACARS RX` receives the `2400 bit/s` VHF AM-MSK aircraft data link, validates parity and checksum, and keeps a three-message history.
+* `APRS DIGI` is a limited `WIDE1-1` / `WIDE2-1` fill-in digipeater with duplicate suppression, loop prevention, and channel-busy protection.
+* `APRS Edit` edits the callsign, SSID, position, path, symbol, and comment stored in a compatible APRS TX profile.
+* `ATIS RX` decodes the identity burst sent by European inland-waterway VHF radios and keeps the eight most recently heard stations.
 * `POCSAG RX` receives `1200 baud` pager traffic, corrects recoverable BCH errors, and keeps five numeric or text pages.
-* `Sig Finder` provides relative direction-finding feedback and detects the downward swept tone of a `121.5 / 243 MHz` distress-beacon homer.
-* `Sonde M20` decodes Meteomodem M20 radiosonde identity, position, altitude, temperature, and pressure.
-* `ToneCall` sends four editable ZVEI or CCIR sequential-call presets and advertises the new `TONE CALL` programmable action. The persistent action ID is known by every edition: outside Labs, or without the app installed, the assignment remains `TONE CALL` and is shown as `N/A` rather than being replaced by `NONE`.
-* `Flash Map` provides a scrolling, read-only ribbon of the external Flash, with inclusive address ranges, sizes, fixed zones, and the names stored in recognized firmware and app-slot headers.
 * `Sokoban` adds 24 push-box puzzles with undo and a saved current level.
+* `Sonde M20` decodes Meteomodem M20 radiosonde identity, position, altitude, temperature, and pressure.
+* `ToneCall` sends four editable ZVEI or CCIR sequential-call presets and advertises the new `TONE CALL` programmable action. Every edition preserves that saved action; without a compatible Labs app it is shown as `N/A` rather than replaced by `NONE`.
+* `Flash Map` provides a read-only view of the external-Flash map, firmware and app slots, active Multiboot state, and raw data through a hexadecimal viewer.
 
-SSTV now preserves the last received picture across launches, can reacquire a lost line-sync sequence, and sends a one-second `1900 Hz` lead-in before VIS so receiving equipment has time to open. The on-radio launcher now hides empty slots, repeats navigation while a direction key is held, and uses `*` to switch between app version and app size.
+See [Overlay applications](./Overlay-applications) for setup, controls, and transmission warnings, and [Overlay apps](./Overlay-apps) for installation and compatibility.
 
-See [Overlay applications](./Overlay-applications) for setup, controls, and transmission warnings, and [Overlay apps](./Overlay-apps) for the updated launcher. These changes require matching `v6.2.0` development firmware and app binaries; they are not part of the published `v6.1.0` catalog.
+### Existing app improvements
+
+APRS TX moves its beacon content into a versioned profile editable by APRS Edit and adds automatic intervals of `1`, `5`, `15`, `30`, or `60` minutes. APRS RX follows the configured navigation direction and lets squelch gate optional speaker audio without gating the decoder.
+
+SSTV preserves the last picture across launches, reacquires missed line synchronization, accepts the first line sync anywhere after VIS, and sends a one-second `1900 Hz` lead-in before VIS. EPIRB 406 now covers all supported first-generation Cospas-Sarsat T.001 location formats, with reorganized status pages and expanded validation. SystemInfo reports the UV-K1 battery as `1400 mAh`.
+
+### UV Studio v1.9.0
+
+UV Studio separates `Installed` and `Catalog` app views, detects the connected firmware and compatible catalog automatically, and adds an installed-app counter with a `48`-slot capacity gauge. Search, category filters, richer metadata, inline install/update progress, clearer compatibility reports, app reordering and slot renumbering, individual or bulk removal, and local `.app` installation are available from the redesigned manager.
+
+One-click updates remain available for installed apps and Multiboot firmware slots. See [Apps (Labs)](./UV-Studio#apps-labs) and [Firmware Slots](./UV-Studio#firmware-slots).
+
+### Reliability fixes
+
+The release fixes long auto-keypad-lock delays wrapping around and locking early, preserves S-meter corrections for bands 1 and 2, and repairs those values at startup when a previous build overwrote them. It also corrects overlay scrolling for both keypad layouts, APRS editor navigation, APRS RX speaker noise between frames, several SSTV synchronization edge cases, EPIRB 406 ELT(DT) interpretation, and the UV-K1 battery-capacity label.
 
 ## v6.1.0 highlights
 
 `v6.1.0` focuses on faster and safer data transfer, the new `MIX` scan-list mode, expanded Labs maintenance through UV Studio, new receive modes, and a substantially larger overlay-app catalog.
 
-### APRS, CW Decode, CW Keyer, SSTV, EPIRB 406, and SystemInfo overlay apps
+### APRS, SSTV, EPIRB 406, and SystemInfo overlay apps
 
 The `v6.1.0` Labs catalog adds these radio and diagnostic tools:
 
 * `APRS TX` sends an editable APRS position frame using Bell 202 AFSK at `1200 baud`.
-* `APRS RX` continuously decodes valid APRS frames, keeps the five most recent packets for browsing, and lets the normal squelch gate optional speaker audio without gating the decoder.
-* `CW Decode` receives keyed-carrier Morse (A1A) from the RSSI envelope, with adaptive speed estimation, adjustable detection threshold, optional receiver AGC, and an audible `700 Hz` CW receive path.
-* `CW Keyer` sends manually keyed carrier Morse from `PTT` or the side keys, with straight and paddle modes, adjustable speed and receive tone, semi-break-in, and crystal correction.
+* `APRS RX` continuously decodes valid APRS frames, keeps the five most recent packets for browsing, and displays common position formats and Mic-E data.
 * `SSTV` receives 14 common modes and transmits the custom boot logo in the selected mode.
-* `EPIRB 406` receives and decodes first-generation Cospas-Sarsat distress-beacon messages without transmitting, including every location format defined by C/S T.001 Issue 4 Revision 11.
+* `EPIRB 406` receives and decodes first-generation Cospas-Sarsat distress-beacon messages without transmitting; `v6.2.0` later expands it to every supported T.001 location format.
 * `SystemInfo` provides a scrolling, read-only report covering firmware, hardware, battery, memory, channel statistics, device identity, and project links.
 
 See [Overlay applications](./Overlay-applications) for setup, controls, saved settings, and transmission warnings.

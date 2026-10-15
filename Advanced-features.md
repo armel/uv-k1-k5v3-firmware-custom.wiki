@@ -92,7 +92,7 @@ Controls on the RF log screen:
 * long-press `M`: open the clear confirmation; long-press `M` again on `CLEAR LOG / SURE?` to erase the log
 * `EXIT`: leave the RF log screen, or cancel the clear confirmation
 
-The log is stored in a reserved external-flash area, so it survives normal power cycles. Clearing the log erases that reserved area.
+The log is stored in a reserved external-flash area, so it survives normal power cycles. `v6.2.0` moves that area from `0x1E0000` to `0x018000`; entries created by `v6.1.0` are not migrated, so the log starts fresh after upgrading. Clearing the log erases the current reserved area.
 
 See [Button functions](./Button-functions#rf-log-action) for the shortcut-level details.
 

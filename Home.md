@@ -9,7 +9,7 @@ Starting with `v6.0.0`, the firmware is distributed in four official editions th
 
 If you are new to the firmware, a good reading order is: [Getting started](./Getting-started), [Programming with CHIRP](./Programming-with-CHIRP) if you manage the radio from a computer, [Radio operation](./Radio-operation), [Scanning](./Scanning), [Menu](./Menu), then [Button functions](./Button-functions). If you prefer visual walkthroughs, see [Videos and tutorials](./Videos-and-tutorials).
 
-If you are upgrading from an earlier build, see [Recent changes](./Recent-changes) for the latest stable `v6.1.0` changes and the earlier `v6.0.0` highlights.
+If you are upgrading from an earlier build, see [Recent changes](./Recent-changes) for the latest stable `v6.2.0` changes and the earlier `v6.1.0` and `v6.0.0` highlights.
 
 > [!WARNING]
 > THIS FIRMWARE HAS NO REAL BRAIN. PLEASE USE YOUR OWN.
