@@ -58,6 +58,7 @@ Applications are grouped by their primary purpose below. Availability depends on
 | --- | --- |
 | [`SystemInfo`](./App-SystemInfo) | Inspect firmware, hardware, battery, memory, and channel statistics |
 | [`Flash Map`](./App-Flash-Map) | Inspect the external-Flash layout and the names stored in firmware and app slots |
+| [`Resistor`](./App-Resistor) | Calculate resistance, tolerance, and temperature coefficient from 3–6 colour bands |
 
 ### Games and visual demos
 
@@ -164,6 +165,10 @@ Inspect firmware, hardware, battery, memory, and channel statistics. See [System
 ## Flash Map
 
 Inspect the external-Flash layout and the names stored in firmware and app slots. See [Flash Map documentation](./App-Flash-Map).
+
+## Resistor
+
+Calculate resistance, tolerance, and temperature coefficient from 3–6 colour bands. See [Resistor documentation](./App-Resistor).
 
 ## Breakout
 

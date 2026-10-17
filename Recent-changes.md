@@ -9,7 +9,7 @@ For the official release archive, see the [GitHub releases page](https://github.
 
 ## v6.2.0 highlights
 
-`v6.2.0` was released on 16 October 2026. It expands Labs into a `48`-slot platform, redesigns app management in UV Studio `v1.9.0`, and fixes keypad-lock timing, S-meter calibration persistence, overlay navigation, and several receive/application issues. The release launched with 30 apps; compatible catalog updates published on 17 October expanded it to 32.
+`v6.2.0` was released on 16 October 2026. It expands Labs into a `48`-slot platform, redesigns app management in UV Studio `v1.9.0`, and fixes keypad-lock timing, S-meter calibration persistence, overlay navigation, and several receive/application issues. The release launched with 30 apps; compatible catalog updates published on 17 October expanded it to 33.
 
 ### Release package and upgrade notes
 
@@ -21,10 +21,11 @@ The RX/TX log moves from `0x1E0000` to `0x018000`. Existing `v6.1.0` entries are
 
 ### App catalog updates — 17 October 2026
 
-The compatible `v6.2.0` app catalog now contains `32` applications. Two new receive-only radiosonde decoders were added:
+The compatible `v6.2.0` app catalog now contains `33` applications. Two new receive-only radiosonde decoders and a component-reference tool were added:
 
 * [`Sonde M10`](./App-Sonde-M10) decodes standard Meteomodem M10 identity, GPS position, altitude, and outside temperature. Live reception has been validated with an operational sonde.
 * [`Sonde RS41`](./App-Sonde-RS41) decodes common Vaisala RS41 frames and shows identity, GPS position, altitude, vertical speed, and the number of GPS satellites used. Bench reception in both RF polarities is validated; real-sonde field validation remains pending. Reed–Solomon correction and PTU conversion are not yet included.
+* [`Resistor`](./App-Resistor) calculates resistance, tolerance, and the optional temperature coefficient from IEC 60062 colour bands. It supports 3-, 4-, 5-, and 6-band resistors, direct numeric colour entry, and restores the last resistor on the next launch.
 
 The same catalog update refreshes several existing apps:
 
