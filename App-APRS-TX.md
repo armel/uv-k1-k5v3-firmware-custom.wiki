@@ -25,6 +25,8 @@ Before launching the app, select the desired frequency, FM modulation, power, an
 
 The app saves tone level, twist, frame view, and beacon interval. The beacon profile itself belongs to APRS TX's assets and is changed safely by APRS Edit after the editor exits. Reinstalling APRS TX restores the profile bundled with that app build. APRS TX temporarily removes any CTCSS/DCS tone from the transmitted AFSK and restores normal radio operation when it exits.
 
+The available paths are `DIRECT`, `WIDE1-1`, `WIDE1-1,WIDE2-1`, and `ARISS`. `ARISS` addresses the ISS packet digipeater rather than using the terrestrial `WIDE` aliases. Select the published `145.825 MHz` packet frequency for a pass, allow for roughly `±3.5 kHz` Doppler on 2 m, and check that the digipeater is currently active. The `ARISS` profile option requires APRS TX `v1.6` and APRS Edit `v1.1` or later.
+
 > [!WARNING]
 > APRS TX transmits your configured position and callsign. Check the frequency, VFO, power, path, location, antenna, and local regulations before sending. Use a suitable simplex test frequency rather than an APRS channel while adjusting the tone level or twist.
 

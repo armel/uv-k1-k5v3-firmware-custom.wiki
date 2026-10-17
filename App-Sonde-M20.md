@@ -10,6 +10,8 @@ This page documents the `Sonde M20` overlay application for the experimental `La
 
 `Sonde M20` decodes Meteomodem M20 radiosonde frames. It shows the serial number, latitude, longitude, altitude, temperature, and pressure when the frame contains those fields. Set the receive VFO to the sonde frequency in FM with wide bandwidth before launching the app.
 
+Live M20 reception has been validated on a UV-K1. Each valid frame triggers two short flashes of the green LED, providing a visible confirmation even when the speaker is muted.
+
 | Key | Action |
 | --- | --- |
 | `1` | Turn the speaker on/off |
@@ -18,10 +20,12 @@ This page documents the `Sonde M20` overlay application for the experimental `La
 | `4` | Return to the selected VFO frequency |
 | `EXIT` | Restore the selected VFO frequency and exit |
 
-The speaker is not required for decoding and is off by default. The default attenuation is `27 dB`; increase it when a nearby sonde overloads the receiver, and avoid `BYP+` on a strong signal. Speaker state is saved, while the temporary tuning offset is not.
+The speaker is not required for decoding and is off by default. The default attenuation is `27 dB`; if a nearby sonde overloads the receiver, continue through `BYP` and `BYP+` for progressively deeper front-end attenuation. Speaker and attenuation settings are saved, while the temporary tuning offset is not.
 
 ## Related pages
 
+* [Sonde M10](./App-Sonde-M10)
+* [Sonde RS41](./App-Sonde-RS41)
 * [Application catalog](./Overlay-applications)
 * [Installing and managing overlay apps](./Overlay-apps)
 * [UV Studio](./UV-Studio#apps-labs)

@@ -17,7 +17,9 @@ This page documents the `APRS Edit` overlay application for the experimental `La
 | `EXIT` in an editor | Discard that field's draft |
 | `EXIT` in the field list | Save a changed profile to APRS TX and exit |
 
-The callsign and comment use multi-tap text entry. `*` changes the input mode, a long number-key press inserts its digit, `F` deletes, and the navigation keys move the cursor. An empty callsign displays `AUTO` and falls back to CHIRP `Message Line 1`. Coordinates use number keys and `*` for the hemisphere; paths are `DIRECT`, `WIDE1-1`, and `WIDE1-1,WIDE2-1`; the symbol editor includes 48 graphical choices. The comment editor accepts up to 64 displayed characters and `PTT` opens the custom and predefined-message choices.
+The callsign and comment use multi-tap text entry. `*` changes the input mode, a long number-key press inserts its digit, `F` deletes, and the navigation keys move the cursor. An empty callsign displays `AUTO` and falls back to CHIRP `Message Line 1`. Coordinates use number keys and `*` for the hemisphere; paths are `DIRECT`, `WIDE1-1`, `WIDE1-1,WIDE2-1`, and `ARISS`; the symbol editor includes 48 graphical choices. `ARISS` selects the ISS digipeater path—use it with the published `145.825 MHz` packet frequency during a pass, and remember that the digipeater is not always active. The comment editor accepts up to 64 displayed characters and `PTT` opens the custom and predefined-message choices.
+
+`ARISS` requires APRS Edit `v1.1` paired with APRS TX `v1.6` or later. If the installed APRS TX uses the older profile format, APRS Edit reports `TX/FW MISMATCH` / `UPDATE REQUIRED` instead of saving an incompatible path.
 
 ## Related pages
 

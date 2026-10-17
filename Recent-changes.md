@@ -9,7 +9,7 @@ For the official release archive, see the [GitHub releases page](https://github.
 
 ## v6.2.0 highlights
 
-`v6.2.0` was released on 16 October 2026. It expands Labs into a `48`-slot, `30`-application platform, redesigns app management in UV Studio `v1.9.0`, and fixes keypad-lock timing, S-meter calibration persistence, overlay navigation, and several receive/application issues.
+`v6.2.0` was released on 16 October 2026. It expands Labs into a `48`-slot platform, redesigns app management in UV Studio `v1.9.0`, and fixes keypad-lock timing, S-meter calibration persistence, overlay navigation, and several receive/application issues. The release launched with 30 apps; compatible catalog updates published on 17 October expanded it to 32.
 
 ### Release package and upgrade notes
 
@@ -18,6 +18,23 @@ Download the four editions and shared CHIRP driver from the [v6.2.0 release page
 Before upgrading, save a CHIRP image with the driver matching the installed firmware and back up the radio's device-specific calibration in UV Studio. After flashing, load `f4hwn.chirp.v6.2.0.py` and download a fresh image before copying old channel rows into it. Perform `RESET ALL` only when required by the version from which you are migrating. In Labs, install apps from the catalog matching `v6.2.0`; apps are tied to the loader ABI, API, address, and resident capabilities.
 
 The RX/TX log moves from `0x1E0000` to `0x018000`. Existing `v6.1.0` entries are not migrated, so the log starts fresh after the update.
+
+### App catalog updates — 17 October 2026
+
+The compatible `v6.2.0` app catalog now contains `32` applications. Two new receive-only radiosonde decoders were added:
+
+* [`Sonde M10`](./App-Sonde-M10) decodes standard Meteomodem M10 identity, GPS position, altitude, and outside temperature. Live reception has been validated with an operational sonde.
+* [`Sonde RS41`](./App-Sonde-RS41) decodes common Vaisala RS41 frames and shows identity, GPS position, altitude, vertical speed, and the number of GPS satellites used. Bench reception in both RF polarities is validated; real-sonde field validation remains pending. Reed–Solomon correction and PTU conversion are not yet included.
+
+The same catalog update refreshes several existing apps:
+
+* `Beacon` adds separate `CALL` and `CALL MOE` identifiers, extends `IDLE` to ten minutes, and keys a `600 ms` silent-carrier lead-in before every Morse window so receiving squelch has time to open.
+* `CW Keyer v0.5` raises the range to `60 WPM`, adds a debounced passive USB-C paddle input and local sidetone, supports squeeze alternation on that port, and expresses crystal correction in BK4829 steps. Its automatic paddle keyer deliberately has no paddle memory or claimed iambic A/B mode.
+* `APRS Edit v1.1` and `APRS TX v1.6` add the `ARISS` path for the ISS packet digipeater, with profile-version checks that prevent an incompatible editor/transmitter pairing.
+* `EPIRB 406 v2.7` gives three audible alerts after a decoded burst and now disables the speaker amplifier before returning to RX, eliminating the previous post-beep click.
+* `Sonde M20` and the two new sonde apps flash the green LED twice for every valid frame.
+
+The prior SSTV update remains current: `PTT` is ignored, `M` alone starts transmission, the last picture is preserved, and progressive radio-screen reception continues without K5Viewer interrupting audio sampling.
 
 ### Larger Labs platform and launcher
 
@@ -192,7 +209,7 @@ See [Overlay apps](./Overlay-apps) for installation and compatibility, and use t
 
 ### Beacon keying mode (TONE / CARR)
 
-Beacon gains a keying-mode setting on key `4`. `TONE` (default) is the previous behaviour — a continuous FM carrier with the `1000 Hz` tone keyed for each Morse element (MCW / F2A). `CARR` interrupts the carrier itself for every element, reproducing the carrier-interrupted pattern many ARDF foxes use in the field: the signal disappears between elements, making direction finding harder and letting a plain AM receiver copy it. The setting is saved and included in AirCopy transfers, and is available in both the resident and overlay Beacon. See [Beacon](./Beacon#timing-and-keying).
+Beacon gains a keying-mode setting on key `4`. `TONE` (default) is the previous behaviour — a continuous FM carrier with the `1000 Hz` tone keyed for each Morse element (MCW / F2A). `CARR` interrupts the carrier itself for every element, reproducing the carrier-interrupted pattern many ARDF foxes use in the field: the signal disappears between elements, making direction finding harder and letting a plain AM receiver copy it. The setting is saved by both implementations; the resident FieldOps setting is included in AirCopy transfers, while the Labs overlay keeps it in tagged per-app configuration. See [Beacon](./Beacon#timing-and-keying).
 
 ## v5.9.0 highlights
 

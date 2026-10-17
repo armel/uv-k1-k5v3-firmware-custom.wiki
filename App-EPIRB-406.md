@@ -26,6 +26,8 @@ The five most recent decoded messages are kept in RAM, newest first. The fixed h
 
 The speaker is off by default and is not required for decoding: the app continues sampling the receiver's audio signal internally while the speaker is muted. The message history is lost when the app exits. The tuning offset is also temporary and exists only while the app is running. The display remains lit while waiting for bursts, and frames with invalid BCH data are identified rather than silently presented as valid messages.
 
+Every decoded message plays three `1536 Hz` alert beeps, even when monitoring audio is muted. They occur after the burst and finish within the normal re-arm interval, well before the next transmission from a real first-generation beacon. In `v2.7`, the speaker amplifier is switched off before the receiver is restored after these beeps, removing the loud return-to-RX click heard in the previous build.
+
 > [!CAUTION]
 > `406.0–406.1 MHz` is reserved internationally for satellite distress beacons. Never transmit test frames, activate a real beacon, or perform on-air experiments in this band except under the control of the competent rescue authorities. Use only lawful shielded or alternative-frequency bench tests. The `EPIRB 406` app itself is receive-only.
 

@@ -43,7 +43,9 @@ Applications are grouped by their primary purpose below. Availability depends on
 | [`ACARS RX`](./App-ACARS-RX) | Receive and browse VHF ACARS aircraft data-link messages |
 | [`ATIS RX`](./App-ATIS-RX) | Decode inland-waterway ATIS station identities at the end of transmissions |
 | [`POCSAG RX`](./App-POCSAG-RX) | Receive and browse 1200-baud POCSAG pager messages |
+| [`Sonde M10`](./App-Sonde-M10) | Decode standard Meteomodem M10 identity, position, altitude, and temperature |
 | [`Sonde M20`](./App-Sonde-M20) | Decode Meteomodem M20 radiosonde telemetry and position |
+| [`Sonde RS41`](./App-Sonde-RS41) | Decode Vaisala RS41 identity, position, altitude, vertical speed, and GPS satellite count |
 | [`APRS TX`](./App-APRS-TX) | Send an APRS position packet from the selected transmit VFO |
 | [`APRS Edit`](./App-APRS-Edit) | Edit the callsign, position, path, symbol, and comment used by APRS TX |
 | [`APRS RX`](./App-APRS-RX) | Receive, decode, and browse APRS packets on the selected receive VFO |
@@ -111,9 +113,17 @@ Decode inland-waterway ATIS station identities at the end of transmissions. See 
 
 Receive and browse 1200-baud POCSAG pager messages. See [POCSAG RX documentation](./App-POCSAG-RX).
 
+## Sonde M10
+
+Decode standard Meteomodem M10 identity, position, altitude, and temperature. See [Sonde M10 documentation](./App-Sonde-M10).
+
 ## Sonde M20
 
 Decode Meteomodem M20 radiosonde telemetry and position. See [Sonde M20 documentation](./App-Sonde-M20).
+
+## Sonde RS41
+
+Decode Vaisala RS41 identity, position, altitude, vertical speed, and GPS satellite count. See [Sonde RS41 documentation](./App-Sonde-RS41).
 
 ## APRS TX
 

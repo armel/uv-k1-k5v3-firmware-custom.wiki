@@ -24,7 +24,8 @@ Assign `BEACON` to `F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, or `M Long`, then tri
 | --- | --- | --- |
 | `MOE` to `MO5` | `MOE`, `MOI`, `MOS`, `MOH`, `MO5` | five standard IARU ARDF fox identifiers |
 | `MO` | `MO` | finish/home identifier |
-| `CALL` | configured callsign followed by `MOE` | identified amateur-band beacon |
+| `CALL` | configured callsign alone | station identification |
+| `CALL MOE` | configured callsign followed by `MOE` | identified amateur-band fox beacon |
 
 The callsign comes from CHIRP `Message Line 1`, the same setting used by `APRS TX` and `APRS DIGI`. Letters are converted to uppercase; letters, digits, and `/` are supported. After changing it in CHIRP, upload the settings to the radio before starting Beacon. See [Programming with CHIRP](./Programming-with-CHIRP#callsign-for-aprs-tx-aprs-digi-and-beacon).
 
@@ -33,7 +34,7 @@ The identifier uses a `1000 Hz` tone at approximately `12 WPM`.
 ## Timing and keying
 
 * `TX`: `5` to `60 seconds`, in `5-second` steps; default `30 seconds`
-* `IDLE`: `5` to `240 seconds`, in `5-second` steps; default `30 seconds`
+* `IDLE`: `5` to `600 seconds`, in `5-second` steps; default `30 seconds`
 
 For classic five-fox timing, use `TX = 60 s` and `IDLE = 240 s`.
 
@@ -43,6 +44,8 @@ For classic five-fox timing, use `TX = 60 s` and `IDLE = 240 s`.
 | `CARR` | Keys the carrier and tone together for each Morse element, so the signal disappears in the gaps |
 
 `TONE` is the cleaner default. `CARR` more closely reproduces carrier-interrupted ARDF transmitters, but direct carrier keying can produce small clicks and additional spectral spread.
+
+Every burst now begins with a `600 ms` silent-carrier lead-in before the configured `TX` window starts. This gives a receiving squelch, tone decoder, or repeater time to open without losing the beginning of the identifier. In `CARR` mode, the carrier remains continuous for this lead-in and returns to carrier-interrupted keying for the Morse message.
 
 ## Controls
 
@@ -62,7 +65,7 @@ Before every burst, Beacon checks the normal TX-frequency restrictions, per-chan
 
 ## Saved settings
 
-Beacon saves its identifier, `TX` duration, `IDLE` duration, and `TONE` / `CARR` mode. These settings are restored at the next launch and are included in an AirCopy `Settings` transfer. The temporary application lock is not saved.
+Beacon saves its identifier, `TX` duration, `IDLE` duration, and `TONE` / `CARR` mode. These settings are restored at the next launch. The resident FieldOps settings are included in an AirCopy `Settings` transfer; the Labs overlay uses its tagged per-app configuration, which UV Studio preserves across an in-place app update. The temporary application lock is not saved.
 
 ## Related pages
 

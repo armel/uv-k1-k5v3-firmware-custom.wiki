@@ -32,7 +32,7 @@ If you are upgrading from an earlier build, see [Recent changes](./Recent-change
 * Want to decode keyed-carrier Morse: [CW Decode](./App-CW-Decode)
 * Want to send manually keyed carrier Morse: [CW Keyer](./App-CW-Keyer)
 * Want to send a ZVEI or CCIR sequential call: [ToneCall](./App-ToneCall)
-* Want to receive pager, inland-waterway ATIS, or M20 radiosonde data: [POCSAG RX](./App-POCSAG-RX), [ATIS RX](./App-ATIS-RX), or [Sonde M20](./App-Sonde-M20)
+* Want to receive pager, inland-waterway ATIS, or radiosonde data: [POCSAG RX](./App-POCSAG-RX), [ATIS RX](./App-ATIS-RX), [Sonde M10](./App-Sonde-M10), [Sonde M20](./App-Sonde-M20), or [Sonde RS41](./App-Sonde-RS41)
 * Want to copy channels, settings, or compatible radio data: [AirCopy](./AirCopy)
 * Want to keep several firmware editions and separate configurations on one radio: [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
 * Want to install experimental Labs apps: [Overlay apps](./Overlay-apps)
