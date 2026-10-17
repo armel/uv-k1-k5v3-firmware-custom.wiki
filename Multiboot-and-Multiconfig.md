@@ -81,6 +81,8 @@ The switch reloads the bank's channels, VFOs, scan lists, radio settings, and di
 
 Confirming the bank already in use is a no-op. If the new state cannot be recorded safely, the radio displays `CFG ERROR`, keeps the previous bank mapped, and waits for a key press. The `SysInf` identity page shows separate `SLOT` and `CFG` badges so you can always check the current combination.
 
+A `SetCfg` override survives normal power cycles. It does not permanently redefine the default configuration bank of a firmware slot: selecting a firmware through Multiboot always restores the natural association between the selected slot and its bank (`Main` to `CFG M`, or slot `N` to `CFG N`). Select another bank with `SetCfg` again after switching firmware if required.
+
 > [!CAUTION]
 > `SetCfg` deliberately allows configurations to be shared across firmware editions and versions. Compatibility is your responsibility. Back up important channel/settings data before opening a bank with firmware that may use a different data layout.
 
