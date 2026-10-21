@@ -5,15 +5,19 @@
 
 The radio can receive broadcast FM from `76` to `108 MHz`. It uses a separate chip (`BK1080`) for this. RDS is not supported.
 
-The same receiver is available as the `Broadcast FM` overlay application in Labs. The resident and overlay versions use the same `48` memories and operating model; launch the overlay from `F + 7` after installing it with UV Studio.
+The same receiver is available as the `Broadcast FM` overlay application in Labs. The resident and overlay versions use the same `48` memories and operating model, but they do not have the same main-VFO priority behavior. Launch the overlay from `F + 7` after installing it with UV Studio.
 
-_During normal broadcast listening, the active VFO still has priority. Reception on the active VFO temporarily disables broadcast audio; at the end of VFO reception, the radio switches back to broadcast. While a manual or automatic FM station scan is actively running, `v5.9.0` temporarily ignores main-channel reception so the station scan can finish without being interrupted._
+_In Fusion and other editions using the resident FM receiver, the active VFO has priority during normal broadcast listening. Reception on the active VFO temporarily disables broadcast audio; at the end of VFO reception, the radio switches back to broadcast. While a manual or automatic FM station scan is actively running, `v5.9.0` temporarily ignores main-channel reception so the station scan can finish without being interrupted._
+
+> [!IMPORTANT]
+> In Labs, `Broadcast FM` is a standalone modal overlay application. While it is running, it controls the broadcast receiver and audio path without simultaneously monitoring the main VFO. Main-VFO reception therefore does not interrupt broadcast audio. This is normal behavior by design, not a bug, and no change is planned. Use the Fusion edition if automatic main-VFO priority during broadcast listening is important to you.
 
 > [!NOTE]
 > Where this page mentions `UP` / `DOWN`, use the equivalent `LEFT` / `RIGHT` keys on UV-K1. The active navigation layout follows `SetNav`.
 
 > [!NOTE]
-> - the active VFO has priority during normal broadcast listening, but not during an active FM station scan
+> - in Fusion, the active VFO has priority during normal broadcast listening, but not during an active FM station scan
+> - in the Labs overlay application, the main VFO is not monitored and does not interrupt broadcast listening
 > - auto scan overwrites all `48` FM memories
 
 ![FM](https://github.com/user-attachments/assets/5737c8e4-802d-44e1-a540-da28707eabaa)
@@ -62,13 +66,13 @@ In MR mode, pressing `M` allows you to delete that memory channel.
 Start with `F` + `* Scan` or by long-pressing `* Scan`.
 The radio scans for stations and stores the first `48` stations in memory. Scanning starts at the low side of the band. Starting auto scan deletes previously stored channels. `EXIT` ends auto scan.
 
-While auto scan is running, an incoming signal detected on the main transceiver channel does not interrupt the FM scan. Normal main-channel priority is restored as soon as FM scanning stops.
+In the resident FM implementation, an incoming signal detected on the main transceiver channel does not interrupt an active auto scan. Normal main-channel priority is restored as soon as FM scanning stops. The Labs overlay application does not monitor the main channel at any time while it is running.
 
 ### Manual scan
 
 A short press on `* Scan` starts manual scan. The radio scans upward from the current frequency until a station is received. You can continue scanning in either direction using the arrow keys. `EXIT` stops scan mode.
 
-The same temporary main-channel exception applies during manual scan. Once the scan stops on a station or is cancelled, ordinary broadcast listening again yields to reception on the active VFO.
+The same temporary main-channel exception applies during manual scan in the resident FM implementation. Once the scan stops on a station or is cancelled, ordinary broadcast listening again yields to reception on the active VFO. The Labs overlay application does not yield to main-VFO reception before, during, or after a scan.
 
 ## Button functions
 
