@@ -29,8 +29,9 @@ Applications are grouped by their primary purpose below. Availability depends on
 | [`FoxHunt`](./Fox-Hunt) | Signal-strength and direction-finding aid with history, attenuation, and audio guidance |
 | [`Beacon`](./Beacon) | Repeating ARDF-style Morse beacon using the selected transmit VFO |
 | [`Sig Finder`](./App-Sig-Finder) | Direction-finding aid with relative signal feedback and distress-homer detection |
-| [`CW Decode`](./App-CW-Decode) | Decode keyed-carrier Morse (A1A) from the selected receive VFO |
-| [`CW Keyer`](./App-CW-Keyer) | Send manually keyed carrier Morse from the selected transmit VFO |
+| [`CW Decode`](./App-CW-Decode) | Decode keyed-carrier Morse (A1A) with crystal correction and audible USB reception |
+| [`CW Keyer`](./App-CW-Keyer) | Send manually keyed carrier Morse with PTT or the radio's side keys |
+| [`CW USB`](./App-CW-USB) | Use a passive USB-C straight key or paddle with deliberate transmitter arming |
 | [`SSTV`](./App-SSTV) | Send the boot logo and receive monochrome SSTV pictures in 14 modes |
 | [`Spectrum3D`](./App-Spectrum3D) | Live radio spectrum displayed as a scrolling 3D ridge-line landscape |
 
@@ -41,15 +42,18 @@ Applications are grouped by their primary purpose below. Availability depends on
 | [`Beam`](./App-Beam) | Transfer one channel configuration between compatible radios over the air |
 | [`EPIRB 406`](./App-EPIRB-406) | Receive and decode first-generation Cospas-Sarsat 406 MHz beacon messages |
 | [`ACARS RX`](./App-ACARS-RX) | Receive and browse VHF ACARS aircraft data-link messages |
+| [`AIS RX`](./App-AIS-RX) | Receive AIS 1 or AIS 2 vessel reports and display identity, position, movement, and voyage data |
+| [`ATIS DSC RX`](./App-ATIS-DSC-RX) | Receive marine VHF DSC calls on channel 70, including distress, urgency, safety, routine, and test calls |
 | [`ATIS RX`](./App-ATIS-RX) | Decode inland-waterway ATIS station identities at the end of transmissions |
-| [`POCSAG RX`](./App-POCSAG-RX) | Receive and browse 1200-baud POCSAG pager messages |
-| [`Sonde M10`](./App-Sonde-M10) | Decode standard Meteomodem M10 identity, position, altitude, and temperature |
-| [`Sonde M20`](./App-Sonde-M20) | Decode Meteomodem M20 radiosonde telemetry and position |
-| [`Sonde RS41`](./App-Sonde-RS41) | Decode Vaisala RS41 identity, position, altitude, vertical speed, and GPS satellite count |
+| [`POCSAG RX`](./App-POCSAG-RX) | Receive 512- and 1200-baud POCSAG pages, with optional tone-only-page retention |
+| [`Sonde M10`](./App-Sonde-M10) | Decode Meteomodem M10 position, motion, temperature, and humidity telemetry |
+| [`Sonde M20`](./App-Sonde-M20) | Decode Meteomodem M20 position, motion, temperature, and humidity telemetry |
+| [`Sonde RS41`](./App-Sonde-RS41) | Decode classic and newer multi-GNSS Vaisala RS41 position, motion, and battery data |
 | [`APRS TX`](./App-APRS-TX) | Send an APRS position packet from the selected transmit VFO |
 | [`APRS Edit`](./App-APRS-Edit) | Edit the callsign, position, path, symbol, and comment used by APRS TX |
 | [`APRS RX`](./App-APRS-RX) | Receive, decode, and browse APRS packets on the selected receive VFO |
 | [`APRS DIGI`](./App-APRS-DIGI) | Repeat eligible `WIDE1-1` or `WIDE2-1` APRS packets as a fill-in digipeater |
+| [`KISS TNC`](./App-KISS-TNC) | Connect APRSdroid or another KISS client to a Bell 202 AX.25 radio TNC over USB-C |
 | [`ToneCall`](./App-ToneCall) | Send editable ZVEI or CCIR sequential selective calls |
 
 ### System and diagnostics
@@ -59,6 +63,8 @@ Applications are grouped by their primary purpose below. Availability depends on
 | [`SystemInfo`](./App-SystemInfo) | Inspect firmware, hardware, battery, memory, and channel statistics |
 | [`Flash Map`](./App-Flash-Map) | Inspect the external-Flash layout and the names stored in firmware and app slots |
 | [`Resistor`](./App-Resistor) | Calculate resistance, tolerance, and temperature coefficient from 3–6 colour bands |
+| [`AF Scope`](./App-AF-Scope) | View demodulated receive audio as an oscilloscope or steady-tone tuner |
+| [`AF Spectro`](./App-AF-Spectro) | Analyse demodulated receive audio with a spectrum, sonogram, peak hold, and twist measurement |
 
 ### Games and visual demos
 
@@ -73,6 +79,7 @@ Applications are grouped by their primary purpose below. Availability depends on
 | [`Snake`](./App-Snake) | Classic grid-based snake game with a saved best score |
 | [`Rapid Roll`](./App-Rapid-Roll) | Platform game where a rolling ball must keep descending past hazards |
 | [`Space Impact`](./App-Space-Impact) | Side-scrolling space shooter with automatic fire, missiles, and bosses |
+| [`Hell Maze`](./App-Hell-Maze) | First-person raycasting maze shooter with textured walls, enemies, and sound effects |
 
 ## Compatibility links
 
@@ -106,25 +113,33 @@ Receive and decode first-generation Cospas-Sarsat 406 MHz beacon messages. See [
 
 Receive and browse VHF ACARS aircraft data-link messages. See [ACARS RX documentation](./App-ACARS-RX).
 
+## AIS RX
+
+Receive AIS vessel reports on AIS 1 or AIS 2. See [AIS RX documentation](./App-AIS-RX).
+
+## ATIS DSC RX
+
+Receive VHF Digital Selective Calling on marine channel 70. See [ATIS DSC RX documentation](./App-ATIS-DSC-RX).
+
 ## ATIS RX
 
 Decode inland-waterway ATIS station identities at the end of transmissions. See [ATIS RX documentation](./App-ATIS-RX).
 
 ## POCSAG RX
 
-Receive and browse 1200-baud POCSAG pager messages. See [POCSAG RX documentation](./App-POCSAG-RX).
+Receive and browse 512- and 1200-baud POCSAG pages, with optional tone-only retention. See [POCSAG RX documentation](./App-POCSAG-RX).
 
 ## Sonde M10
 
-Decode standard Meteomodem M10 identity, position, altitude, and temperature. See [Sonde M10 documentation](./App-Sonde-M10).
+Decode Meteomodem M10 position, motion, temperature, and humidity telemetry. See [Sonde M10 documentation](./App-Sonde-M10).
 
 ## Sonde M20
 
-Decode Meteomodem M20 radiosonde telemetry and position. See [Sonde M20 documentation](./App-Sonde-M20).
+Decode Meteomodem M20 position, motion, temperature, and humidity telemetry. See [Sonde M20 documentation](./App-Sonde-M20).
 
 ## Sonde RS41
 
-Decode Vaisala RS41 identity, position, altitude, vertical speed, and GPS satellite count. See [Sonde RS41 documentation](./App-Sonde-RS41).
+Decode classic and newer multi-GNSS Vaisala RS41 position, motion, and battery data. See [Sonde RS41 documentation](./App-Sonde-RS41).
 
 ## APRS TX
 
@@ -142,17 +157,25 @@ Receive, decode, and browse APRS packets on the selected receive VFO. See [APRS 
 
 Repeat eligible `WIDE1-1` or `WIDE2-1` APRS packets as a fill-in digipeater. See [APRS DIGI documentation](./App-APRS-DIGI).
 
+## KISS TNC
+
+Connect APRSdroid or another KISS client through USB-C. See [KISS TNC documentation](./App-KISS-TNC).
+
 ## ToneCall
 
 Send editable ZVEI or CCIR sequential selective calls. See [ToneCall documentation](./App-ToneCall).
 
 ## CW Decode
 
-Decode keyed-carrier Morse (A1A) from the selected receive VFO. See [CW Decode documentation](./App-CW-Decode).
+Decode keyed-carrier Morse (A1A) with crystal correction and audible USB reception. See [CW Decode documentation](./App-CW-Decode).
 
 ## CW Keyer
 
-Send manually keyed carrier Morse from the selected transmit VFO. See [CW Keyer documentation](./App-CW-Keyer).
+Send manually keyed carrier Morse with PTT or the radio's side keys. See [CW Keyer documentation](./App-CW-Keyer).
+
+## CW USB
+
+Send manually keyed carrier Morse with a passive USB-C straight key or paddle. See [CW USB documentation](./App-CW-USB).
 
 ## SSTV
 
@@ -169,6 +192,14 @@ Inspect the external-Flash layout and the names stored in firmware and app slots
 ## Resistor
 
 Calculate resistance, tolerance, and temperature coefficient from 3–6 colour bands. See [Resistor documentation](./App-Resistor).
+
+## AF Scope
+
+Inspect demodulated receive audio in the time domain or tune a steady tone. See [AF Scope documentation](./App-AF-Scope).
+
+## AF Spectro
+
+Inspect demodulated receive audio as a spectrum or sonogram. See [AF Spectro documentation](./App-AF-Spectro).
 
 ## Breakout
 
@@ -209,6 +240,10 @@ Platform game where a rolling ball must keep descending past hazards. See [Rapid
 ## Space Impact
 
 Side-scrolling space shooter with automatic fire, missiles, and bosses. See [Space Impact documentation](./App-Space-Impact).
+
+## Hell Maze
+
+First-person raycasting maze shooter with textured walls and enemies. See [Hell Maze documentation](./App-Hell-Maze).
 
 ## Related pages
 

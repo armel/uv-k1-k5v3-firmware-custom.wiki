@@ -3,9 +3,72 @@
 
 # Recent changes
 
-This page summarizes the latest stable `v6.2.0` release and the main user-visible changes in earlier versions.
+This page summarizes the latest stable `v6.3.0` release and the main user-visible changes in earlier versions.
 
 For the official release archive, see the [GitHub releases page](https://github.com/armel/uv-k1-k5v3-firmware-custom/releases).
+
+## v6.3.0 highlights
+
+`v6.3.0` was released on 22 October 2026. It turns the Labs overlay platform into a broader radio-application environment with overlay API level 3, a 40-application release catalog, USB serial services, direct receive-audio capture, app-to-app hand-off, safer application-controlled transmission setup, and LCD services designed not to interrupt time-sensitive receivers.
+
+### Release package and upgrade notes
+
+Download the four editions, shared CHIRP driver, and compatible overlay apps from the [v6.3.0 release page](https://github.com/armel/uv-k1-k5v3-firmware-custom/releases/tag/v6.3.0). For most users, `Fusion` remains the recommended edition; use `Labs` when you specifically want the experimental overlay-app platform.
+
+Users already running Fusion `v5.x` or an official `v6.x` edition can flash the chosen `v6.3.0` edition normally. Back up the radio's calibration and save a CHIRP image with the old matching driver first. After the update, load `f4hwn.chirp.v6.3.0.py` and download a fresh image before moving old channel rows into it. A migration from factory firmware or a version earlier than Fusion `v5.x` requires the `RESET ALL` procedure described in the release notes.
+
+Labs users should install applications from the catalog matching `v6.3.0`. Earlier apps remain compatible only when their declared ABI, minimum API level, link address, and capability requirements match; an app requiring API level 3 cannot run on `v6.2.0` or earlier.
+
+### Overlay API v3
+
+API level 3 retains ABI major 1 and its append-only compatibility model, then adds:
+
+* direct RX-audio capture from PA4 and a precise `48 MHz` cycle clock for decoders
+* resident integer/frequency formatting and page-level or byte-paced LCD output
+* K5Viewer updates separated from LCD writes so screen mirroring does not block audio sampling
+* app-to-app hand-off with a bounded payload and protection against hand-off loops
+* a quiet transmitter-preparation path for apps that control RF keying themselves
+* USB-C serial-port services, initially used by KISS TNC
+* deferred VFO changes applied safely when an app exits
+* more consistent cleanup of audio capture, serial ownership, hand-off, VFO, and display state
+
+### Ten applications added to the v6.3.0 release catalog
+
+The release package contains `40` apps, compared with `30` in the original `v6.2.0` package. Sonde M10, Sonde RS41, and Resistor had already appeared as compatible catalog updates between the two firmware releases; seven applications are completely new to this wiki:
+
+* [`AIS RX`](./App-AIS-RX) receives `9600 bit/s` AIS on AIS 1 or AIS 2 and combines dynamic and static reports for the four most recent vessels.
+* [`ATIS DSC RX`](./App-ATIS-DSC-RX) receives marine VHF Digital Selective Calling on channel 70 and displays distress, urgency, safety, routine, and test calls.
+* [`KISS TNC`](./App-KISS-TNC) turns the radio into a Bell 202 AX.25 TNC for APRSdroid or another KISS client over USB-C.
+* [`CW USB`](./App-CW-USB) moves passive USB-C straight-key and paddle input out of CW Keyer and adds deliberate arming plus `AUTO`, iambic A, and iambic B keyer modes.
+* [`AF Scope`](./App-AF-Scope) is an oscilloscope and steady-tone tuner for demodulated receive audio.
+* [`AF Spectro`](./App-AF-Spectro) provides an audio spectrum, sonogram, peak hold, two-tone measurements, and Bell 202 twist.
+* [`Hell Maze`](./App-Hell-Maze) is a first-person fixed-point raycasting game with textured walls, enemies, and sound effects.
+
+The three applications first published between releases are now expanded: Sonde M10 adds humidity and GPS-derived motion, Sonde RS41 adds horizontal motion, heading, battery voltage, real classic-RS41 field validation, and newer multi-GNSS position frames, while Resistor remains the 3- to 6-band component-reference tool.
+
+### Existing application improvements
+
+* APRS TX can open APRS Edit with key `0`; saving the profile returns directly to TX, which rebuilds the frame. The `ARISS` path preset remains available for the ISS digipeater.
+* POCSAG RX now decodes `512` and `1200 baud` simultaneously, identifies `2400-baud` preambles, keeps ten pages, and can retain tone-only pages. It distinguishes `Tone Only` from `Text Lost`.
+* Sonde M10, M20, and RS41 now share a consistent four-row telemetry layout, tuning/attenuation controls, and an optional decode beep. M10 and M20 show GPS-derived vertical/horizontal speed and heading; M10 and M20 also show relative humidity when available.
+* CW Decode reaches `v1.0` with a reorganized display, more text space, and the same step-based crystal correction used by CW Keyer.
+* CW Keyer now uses only PTT and the radio side keys. Passive USB-C input belongs to the separate CW USB app. RF preparation, sidetone, timing, protection, receive display, and the first keyed mark were refined.
+* SSTV uses page-level LCD updates during progressive reception so K5Viewer cannot block audio sampling. `PTT` remains ignored; only `M` starts transmission.
+* EPIRB 406 adds a three-beep valid-decode notification and returns to reception without the former amplifier click.
+* ATIS RX uses slicer weights measured against the UV-K1 audio path for much better decoding of realistic sine-FSK signals.
+* Beacon adds a `600 ms` silent-carrier lead-in, `CALL` and `CALL MOE` identification, and idle intervals up to ten minutes.
+* Broadcast FM fixes long-key handling.
+
+### KISS TNC and USB caution
+
+KISS TNC forwards valid AX.25 frames to the USB host and transmits host KISS frames using Bell 202 AFSK 1200. It supports KISS data, `TXDELAY`, and persistence commands, waits for a clear channel, and offers a temporary RX-only mode.
+
+> [!IMPORTANT]
+> RF coupled into the USB cable can reset the link during transmission. Use a short cable, keep the antenna away from the cable and phone, and fit a VHF-suitable clip-on ferrite at the radio end when necessary. If APRSdroid loses the device, replug the cable and restart its connection service.
+
+### Reliability fixes
+
+The release hardens overlay serial reads, writes, timeouts, and link-state reporting; prevents stale deferred-VFO state from leaking into the next app; protects against endless hand-off chains; restores the first-mark sidetone in CW Keyer; removes the post-notification click in EPIRB 406; fixes Broadcast FM long presses; and keeps K5Viewer/LCD activity out of time-critical SSTV and audio-analysis sampling.
 
 ## v6.2.0 highlights
 

@@ -18,14 +18,14 @@ If you only want to program a frequency, test the radio, and save it:
 
 If you need to view or control the radio from a browser, inspect RF activity, flash firmware, back up calibration, or upload a custom boot logo, use [UV Studio](./UV-Studio). If you prefer programming memories from a computer, use the dedicated `CHIRP` driver provided with each firmware release. See [Programming with CHIRP](./Programming-with-CHIRP) for the complete workflow.
 
-If you already know the firmware, see [Recent changes](./Recent-changes) for the latest stable `v6.2.0` changes and the earlier `v6.1.0` and `v6.0.0` highlights.
+If you already know the firmware, see [Recent changes](./Recent-changes) for the latest stable `v6.3.0` changes and the earlier `v6.2.0`, `v6.1.0`, and `v6.0.0` highlights.
 
 > [!WARNING]
 > Do not use Quansheng CPS. It overwrites custom settings.
 
 ## Choose an edition
 
-The latest stable `v6.2.0` release has four official editions:
+The latest stable `v6.3.0` release has four official editions:
 
 | Edition | Best for | Additional capabilities |
 | --- | --- | --- |

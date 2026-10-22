@@ -19,11 +19,12 @@ Before launching the app, select the desired frequency, FM modulation, power, an
 | `1` / `F`, then `1` | Increase/decrease the AFSK tone level (deviation) |
 | `2` / `F`, then `2` | Increase/decrease the `2200 Hz` tone twist |
 | `3` / `F`, then `3` | Select the next beacon interval / turn the beacon off |
+| `0` | Open a compatible APRS Edit app; saving there returns directly to APRS TX |
 | `*` | Switch between scroll and compact frame views |
 | `F` | Arm or cancel the reverse direction for the next adjustable control |
 | `EXIT` | Save the settings and exit |
 
-The app saves tone level, twist, frame view, and beacon interval. The beacon profile itself belongs to APRS TX's assets and is changed safely by APRS Edit after the editor exits. Reinstalling APRS TX restores the profile bundled with that app build. APRS TX temporarily removes any CTCSS/DCS tone from the transmitted AFSK and restores normal radio operation when it exits.
+The app saves tone level, twist, frame view, and beacon interval. The beacon profile itself belongs to APRS TX's assets and is changed safely by APRS Edit after the editor exits. In matched `v6.3.0` builds, key `0` hands off directly to APRS Edit; saving its top-level profile returns to APRS TX, which rebuilds the frame immediately. If APRS Edit is missing or incompatible, TX remains open and reports the problem. Reinstalling APRS TX restores the profile bundled with that app build. APRS TX temporarily removes any CTCSS/DCS tone from the transmitted AFSK and restores normal radio operation when it exits.
 
 The available paths are `DIRECT`, `WIDE1-1`, `WIDE1-1,WIDE2-1`, and `ARISS`. `ARISS` addresses the ISS packet digipeater rather than using the terrestrial `WIDE` aliases. Select the published `145.825 MHz` packet frequency for a pass, allow for roughly `±3.5 kHz` Doppler on 2 m, and check that the digipeater is currently active. The `ARISS` profile option requires APRS TX `v1.6` and APRS Edit `v1.1` or later.
 

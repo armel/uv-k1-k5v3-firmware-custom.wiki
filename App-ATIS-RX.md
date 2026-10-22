@@ -21,9 +21,12 @@ Select an inland-waterway working channel in FM before launching the app. A rece
 
 The speaker is off by default and is not required for decoding. The speaker setting is saved; the station list exists only while the app is open. The country and callsign reconstruction is provided as a convenience—the decoded ten-digit identity is the authoritative value.
 
+The `v6.3.0` build changes the three demodulator slicer weights to values measured from UV-K1 receive-audio captures. This significantly improves realistic sine-FSK decoding compared with the earlier weights while retaining the same display and controls. Live reception from an operational vessel had not yet been validated at release.
+
 ## Related pages
 
 * [Application catalog](./Overlay-applications)
+* [ATIS DSC RX](./App-ATIS-DSC-RX)
 * [Installing and managing overlay apps](./Overlay-apps)
 * [UV Studio](./UV-Studio#apps-labs)
 * [Recent changes](./Recent-changes)

@@ -8,7 +8,7 @@ This page documents the `POCSAG RX` overlay application for the experimental `La
 > [!NOTE]
 > Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1. In the controls below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
 
-`POCSAG RX` receives `1200 baud` POCSAG pager transmissions, including amateur DAPNET traffic. It checks and corrects the BCH-protected codewords, keeps five text or numeric pages in RAM, and shows their address (RIC), function, signal level, and age. Select FM with wide bandwidth on the pager frequency before launching it.
+`POCSAG RX` receives `512` and `1200 baud` POCSAG pager transmissions simultaneously, including amateur DAPNET traffic. It identifies—but does not decode—`2400-baud` preambles. The app checks and corrects BCH-protected codewords, keeps ten pages in RAM, and shows their address (RIC), function, signal level, age, and detected preamble rate. Select FM with wide bandwidth on the pager frequency before launching it.
 
 | Key | Action |
 | --- | --- |
@@ -17,9 +17,12 @@ This page documents the `POCSAG RX` overlay application for the experimental `La
 | `1` | Turn raw received audio on/off |
 | `2` | Clear pages and decoder counters |
 | `3` | Switch the bottom row between page details and decoder statistics |
+| `4` | Keep or discard tone-only pages; saved, off by default |
 | `EXIT` | Exit the application |
 
-The app supports `1200 baud` only. Function 0 is interpreted as numeric and functions 1–3 as text. A `?` marks characters from a codeword that could not be recovered. Tone-only pages and pages without text are not shown. Pages are discarded when the app exits; view and speaker settings are saved.
+Function 0 is interpreted as numeric and functions 1–3 as text. A `?` marks characters from a codeword that could not be recovered. With key `4` enabled, pages containing no message are kept as `Tone Only`; a transmission whose message codewords arrived but could not be recovered is marked `Text Lost`. A bell in the status bar indicates that tone-only retention is enabled. Because corrupted shifted data can resemble an address without text, occasional false tone-only pages are possible.
+
+Key `3` shows the rate of the last preamble (`512`, `1200`, or `2400`) plus decoder-lane counters. The `2400-baud` indication helps identify traffic that exceeds the usable audio bandwidth, but no 2400-baud page is decoded. New pages wake the backlight and flash the green LED twice. Pages are discarded when the app exits; view, speaker, and tone-only settings are saved.
 
 ## Related pages
 

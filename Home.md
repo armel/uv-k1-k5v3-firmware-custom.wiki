@@ -9,7 +9,7 @@ Starting with `v6.0.0`, the firmware is distributed in four official editions th
 
 If you are new to the firmware, a good reading order is: [Getting started](./Getting-started), [Programming with CHIRP](./Programming-with-CHIRP) if you manage the radio from a computer, [Radio operation](./Radio-operation), [Scanning](./Scanning), [Menu](./Menu), then [Button functions](./Button-functions). If you prefer visual walkthroughs, see [Videos and tutorials](./Videos-and-tutorials).
 
-If you are upgrading from an earlier build, see [Recent changes](./Recent-changes) for the latest stable `v6.2.0` changes and the earlier `v6.1.0` and `v6.0.0` highlights.
+If you are upgrading from an earlier build, see [Recent changes](./Recent-changes) for the latest stable `v6.3.0` changes and the earlier `v6.2.0`, `v6.1.0`, and `v6.0.0` highlights.
 
 > [!WARNING]
 > THIS FIRMWARE HAS NO REAL BRAIN. PLEASE USE YOUR OWN.
@@ -31,8 +31,11 @@ If you are upgrading from an earlier build, see [Recent changes](./Recent-change
 * Want to run a Morse beacon: [Beacon](./Beacon)
 * Want to decode keyed-carrier Morse: [CW Decode](./App-CW-Decode)
 * Want to send manually keyed carrier Morse: [CW Keyer](./App-CW-Keyer)
+* Want to connect a passive USB-C straight key or paddle: [CW USB](./App-CW-USB)
 * Want to send a ZVEI or CCIR sequential call: [ToneCall](./App-ToneCall)
-* Want to receive pager, inland-waterway ATIS, or radiosonde data: [POCSAG RX](./App-POCSAG-RX), [ATIS RX](./App-ATIS-RX), [Sonde M10](./App-Sonde-M10), [Sonde M20](./App-Sonde-M20), or [Sonde RS41](./App-Sonde-RS41)
+* Want to receive pager, AIS, marine DSC, inland-waterway ATIS, or radiosonde data: [POCSAG RX](./App-POCSAG-RX), [AIS RX](./App-AIS-RX), [ATIS DSC RX](./App-ATIS-DSC-RX), [ATIS RX](./App-ATIS-RX), [Sonde M10](./App-Sonde-M10), [Sonde M20](./App-Sonde-M20), or [Sonde RS41](./App-Sonde-RS41)
+* Want to use APRSdroid or another KISS client through USB-C: [KISS TNC](./App-KISS-TNC)
+* Want to inspect demodulated receive audio: [AF Scope](./App-AF-Scope) and [AF Spectro](./App-AF-Spectro)
 * Want to copy channels, settings, or compatible radio data: [AirCopy](./AirCopy)
 * Want to keep several firmware editions and separate configurations on one radio: [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
 * Want to install experimental Labs apps: [Overlay apps](./Overlay-apps)

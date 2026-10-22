@@ -8,7 +8,7 @@ This page documents the `Sonde M20` overlay application for the experimental `La
 > [!NOTE]
 > Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1. In the controls below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
 
-`Sonde M20` decodes Meteomodem M20 radiosonde frames. It shows the serial number, latitude, longitude, altitude, temperature, and pressure when the frame contains those fields. Set the receive VFO to the sonde frequency in FM with wide bandwidth before launching the app.
+`Sonde M20` decodes Meteomodem M20 radiosonde frames. It shows the serial number, latitude, longitude, altitude, GPS-derived vertical speed, horizontal speed and heading, temperature, and relative humidity when the frame contains those fields. Set the receive VFO to the sonde frequency in FM with wide bandwidth before launching the app.
 
 Live M20 reception has been validated on a UV-K1. Each valid frame triggers two short flashes of the green LED, providing a visible confirmation even when the speaker is muted.
 
@@ -18,9 +18,12 @@ Live M20 reception has been validated on a UV-K1. Each valid frame triggers two 
 | `2` / `F`, then `2` | Tune `+5 kHz` / `−5 kHz` from the selected VFO, up to `±50 kHz` |
 | `3` / `F`, then `3` | Select the next/previous attenuation step (`0`, `6`, `15`, `27 dB`, `BYP`, `BYP+`) |
 | `4` | Return to the selected VFO frequency |
+| `5` | Turn the valid-frame decode beep on/off; saved |
 | `EXIT` | Restore the selected VFO frequency and exit |
 
-The speaker is not required for decoding and is off by default. The default attenuation is `27 dB`; if a nearby sonde overloads the receiver, continue through `BYP` and `BYP+` for progressively deeper front-end attenuation. Speaker and attenuation settings are saved, while the temporary tuning offset is not.
+The speaker is not required for decoding and is off by default. The default attenuation is `27 dB`; if a nearby sonde overloads the receiver, continue through the remaining attenuation choices. The four telemetry rows match the other sonde apps: position; altitude and vertical speed; horizontal speed and heading; temperature and humidity. Speaker, attenuation, and decode-beep settings are saved, while the temporary tuning offset is not.
+
+Each valid frame triggers two short flashes of the green LED and, when key `5` enables it, one short decode beep. The FoxHunt-style signal icon in the status bar shows that decode notification is enabled.
 
 ## Related pages
 

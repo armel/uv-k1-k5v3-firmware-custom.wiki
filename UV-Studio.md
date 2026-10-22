@@ -16,10 +16,10 @@ UV Studio communicates directly with the radio through the `Web Serial` API. Rad
 
 ## Version status
 
-UV Studio `v1.9.0` accompanies the stable firmware `v6.2.0`. In addition to the v6 firmware catalog, Multiboot slot management, and the external-Flash and recovery tools introduced in earlier releases, it provides:
+UV Studio supports the stable firmware `v6.3.0` and its versioned app catalog. The app-manager features introduced in UV Studio `v1.9.0` include:
 
 * separate `Installed` and `Catalog` app views with automatic compatible-catalog selection
-* an installed-app counter and capacity gauge for the `48` slots in Labs `v6.2.0`
+* an installed-app counter and capacity gauge for the `48` slots in Labs `v6.2.0` and newer
 * app search, category filters, richer metadata, and clearer compatibility reporting
 * direct install and update actions with inline progress
 * app reordering and slot renumbering without reinstalling every app
@@ -141,11 +141,11 @@ See [Multiboot and Multiconfig](./Multiboot-and-Multiconfig) for `Main`, slot se
 
 ## Apps (Labs)
 
-The `Apps` view manages the `48` overlay-app slots in Labs `v6.2.0`. Older firmware versions can expose fewer slots; UV Studio follows the layout reported by the running firmware.
+The `Apps` view manages the `48` overlay-app slots in Labs `v6.2.0` and newer, including the 40-app `v6.3.0` catalog. Older firmware versions can expose fewer slots; UV Studio follows the layout reported by the running firmware.
 
 1. Start Labs normally and open `Apps`.
 1. Let UV Studio refresh the installed-app inventory and detect the compatible catalog.
-1. Open `Catalog`, then search or filter by `Radio`, `Utilities`, `Games`, or `Demos`.
+1. Open `Catalog`, then search or filter by `Radio & signals`, `Tools`, `Games`, `Demos`, or `Other`.
 1. Select `Install` on an app; alternatively, load a local `.app` file.
 1. On the radio, use `F + 7`, select the app, and press `M`.
 
