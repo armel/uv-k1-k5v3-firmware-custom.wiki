@@ -31,7 +31,7 @@ The reorganized display shows detection threshold (`THR`), adaptive `WPM`, live 
 | `F` | Arm or cancel the reverse direction for the next adjustable control |
 | `EXIT` | Save the settings and exit |
 
-Decoding and audio continue while the help page is open, but the setting and scrolling controls are inactive until you return. The app recognizes letters `A`–`Z`, digits `0`–`9`, and the symbols `+`, `=`, and `/`; malformed or unsupported patterns appear as `?`. A normal word gap inserts a space when the next carrier starts. A silence of `15` dot units ends the sequence without creating an empty line; any pending space or line break is inserted when the next carrier begins. New input resumes automatic following after manual scrolling. The history holds up to `256` characters and discards the oldest complete display row when full.
+Decoding and audio continue while the help page is open, but the setting and scrolling controls are inactive until you return. Version `1.1` recognizes letters `A`–`Z`, digits `0`–`9`, and the symbols `+`, `=`, `/`, `-`, `:`, `!`, `'`, `.`, `;`, `@`, `$`, `(`, and `)`. Symbols can contain up to seven marks; malformed, longer, or unsupported patterns appear as `?`. A normal word gap inserts a space when the next carrier starts. A silence of `15` dot units ends the sequence without creating an empty line; any pending space or line break is inserted when the next carrier begins. New input resumes automatic following after manual scrolling. The history holds up to `256` characters and discards the oldest complete display row when full.
 
 The font, threshold margin, AGC mode, speaker state, and crystal correction are saved. The decoded text and learned timing are not retained after exit; timing is relearned on every launch. For transmitter tests, use the lowest practical power or attenuated/dummy-load coupling, choose a lawful quiet frequency, and avoid overloading the receiver.
 
@@ -39,6 +39,7 @@ The font, threshold margin, AGC mode, speaker state, and crystal correction are 
 
 * [CW Keyer](./App-CW-Keyer)
 * [CW USB](./App-CW-USB)
+* [CW Trainer](./App-CW-Trainer)
 * [Application catalog](./Overlay-applications)
 * [Installing and managing overlay apps](./Overlay-apps)
 * [UV Studio](./UV-Studio#apps-labs)

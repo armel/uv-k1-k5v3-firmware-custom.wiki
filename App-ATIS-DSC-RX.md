@@ -15,7 +15,7 @@ This app is the companion to [ATIS RX](./App-ATIS-RX). Inland-waterway ATIS is a
 1. Launch `ATIS DSC RX`; `WAIT` and `CH 70` remain visible until the first valid call.
 1. A valid call moves to the front of an in-memory list of up to six calls.
 
-Distress and urgency calls trigger three alerts: screen inversion, green LED, and beep. This warning sounds even when monitoring audio is disabled. Live channel-70 traffic had not yet been validated at the `v6.3.0` release; radio bench tests with realistic sine FSK were successful.
+Distress and urgency calls trigger three alerts: screen inversion, green LED, and beep. This warning sounds even when monitoring audio is disabled. Live channel-70 traffic had not yet been validated at the `v6.3.0` release; radio bench tests with realistic sine FSK were successful. The current `v0.2` package is functionally identical to the earlier `v0.10`; only the version metadata was normalized to the `X.Y` format.
 
 | Key | Action |
 | --- | --- |

@@ -19,16 +19,20 @@ Live M20 reception has been validated on a UV-K1. Each valid frame triggers two 
 | `3` / `F`, then `3` | Select the next/previous attenuation step (`0`, `6`, `15`, `27 dB`, `BYP`, `BYP+`) |
 | `4` | Return to the selected VFO frequency |
 | `5` | Turn the valid-frame decode beep on/off; saved |
+| `M` | After a position has been decoded, open GeoNav; `EXIT` there returns with the last frame restored |
 | `EXIT` | Restore the selected VFO frequency and exit |
 
 The speaker is not required for decoding and is off by default. The default attenuation is `27 dB`; if a nearby sonde overloads the receiver, continue through the remaining attenuation choices. The four telemetry rows match the other sonde apps: position; altitude and vertical speed; horizontal speed and heading; temperature and humidity. Speaker, attenuation, and decode-beep settings are saved, while the temporary tuning offset is not.
 
 Each valid frame triggers two short flashes of the green LED and, when key `5` enables it, one short decode beep. The FoxHunt-style signal icon in the status bar shows that decode notification is enabled.
 
+Version `1.4` adds the GeoNav hand-off. Only one overlay runs at a time, so sonde reception pauses while GeoNav displays the position snapshot and resumes when it returns.
+
 ## Related pages
 
 * [Sonde M10](./App-Sonde-M10)
 * [Sonde RS41](./App-Sonde-RS41)
+* [GeoNav](./App-GeoNav)
 * [Application catalog](./Overlay-applications)
 * [Installing and managing overlay apps](./Overlay-apps)
 * [UV Studio](./UV-Studio#apps-labs)

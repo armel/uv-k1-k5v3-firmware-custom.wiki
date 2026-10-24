@@ -8,7 +8,7 @@ This page documents the `APRS Edit` overlay application for the experimental `La
 > [!NOTE]
 > Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1. In the controls below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
 
-`APRS Edit` is the companion profile editor for compatible APRS TX builds. It changes the source callsign, SSID, latitude, longitude, digipeater path, APRS symbol, and comment without containing a second transmitter. The configuration-proxy service first appeared in `v6.2.0`; the current APRS Edit `v1.2` build also uses API-level-3 hand-off and therefore requires firmware `v6.3.0`. Install a matching APRS TX before launching the editor; if the target app or firmware does not support profile updates, APRS Edit remains read-only and reports the mismatch.
+`APRS Edit` is the companion profile editor for compatible APRS TX builds. It changes the source callsign, SSID, latitude, longitude, digipeater path, APRS symbol, and comment without containing a second transmitter. [GeoNav](./App-GeoNav) also uses this latitude and longitude as its home position, so there is no separate navigation-origin setting. The configuration-proxy service first appeared in `v6.2.0`; the current APRS Edit `v1.2` build also uses API-level-3 hand-off and therefore requires firmware `v6.3.0`. Install a matching APRS TX before launching the editor; if the target app or firmware does not support profile updates, APRS Edit remains read-only and reports the mismatch.
 
 | Key | Action |
 | --- | --- |
@@ -24,6 +24,7 @@ The callsign and comment use multi-tap text entry. `*` changes the input mode, a
 ## Related pages
 
 * [APRS TX](./App-APRS-TX)
+* [GeoNav](./App-GeoNav)
 * [Application catalog](./Overlay-applications)
 * [Installing and managing overlay apps](./Overlay-apps)
 * [UV Studio](./UV-Studio#apps-labs)

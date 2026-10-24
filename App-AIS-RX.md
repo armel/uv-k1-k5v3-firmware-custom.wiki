@@ -5,13 +5,13 @@
 
 This page documents the `AIS RX` overlay application for the experimental `Labs` edition in firmware `v6.3.0` or newer. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps-labs), then launch it from `F + 7`.
 
-`AIS RX` is a receive-only `9600 bit/s` Automatic Identification System decoder. It listens to one VFO at a time and keeps the four most recent vessels, merging dynamic position reports and static/voyage data by MMSI. Real reception has been validated on AIS 1.
+`AIS RX` is a receive-only `9600 bit/s` Automatic Identification System decoder. It listens to one VFO at a time and keeps the eight most recent vessels, merging dynamic position reports and static/voyage data by MMSI. Real reception has been validated on AIS 1.
 
 ## Setup and display
 
 1. Select FM and tune the receive VFO to AIS 1 (`161.975 MHz`) or AIS 2 (`162.025 MHz`).
-1. Launch `AIS RX`; `WAIT` remains in the status bar until a valid CRC frame is received.
-1. A valid report moves that vessel to the front of the list and updates any earlier data stored for the same MMSI.
+1. Launch `AIS RX`; until the first vessel is received, the bottom row shows the `sync` and valid-CRC diagnostic counters.
+1. A valid report moves that vessel to the front of the list and updates any earlier data stored for the same MMSI, unless the list is held with `M`.
 
 Depending on the message types a vessel has sent, the display can show its MMSI, name, navigation status, latitude/longitude, speed over ground (`SOG`), course over ground (`COG`), true heading, destination, and age of the latest report. European Inland AIS reports can also provide ENI, dimensions/draught, load state, and blue-cone/B-flag information. Unavailable AIS values are not presented as valid positions or movement.
 
@@ -25,13 +25,14 @@ Supported message types include Class A position reports 1/2/3, static/voyage ty
 | Key | Action |
 | --- | --- |
 | hold navigation key | Scroll the selected vessel's detail rows |
-| press again at the first/last row | Select the newer/older vessel, up to four kept |
+| press again at the first/last row | Select the newer/older vessel, up to eight kept |
 | `*` | Switch between normal and compact views; saved on exit |
 | `1` | Turn raw receive audio on/off; saved, off by default |
+| `M` | Hold/resume the vessel list; a padlock is shown while held |
 | `2` | Clear the vessel list and counters |
 | `EXIT` | Exit and restore the receiver registers |
 
-The speaker is not required for decoding and is not squelch-gated: when enabled, it plays hiss between bursts and the short AIS buzz itself. Before the first vessel, receive diagnostics count detected synchronizations and valid-CRC frames.
+The speaker is not required for decoding and is not squelch-gated: when enabled, it plays hiss between bursts and the short AIS buzz itself. Before the first vessel, receive diagnostics count detected synchronizations and valid-CRC frames. While the list is held, reception and the valid-CRC counter continue, but vessels are not added, updated, or reordered; the selected vessel's age still refreshes every five seconds.
 
 > [!CAUTION]
 > AIS 1 and AIS 2 are protected maritime safety channels. `AIS RX` is receive-only. Never transmit test traffic on these frequencies; use lawful shielded or alternative-frequency bench tests.

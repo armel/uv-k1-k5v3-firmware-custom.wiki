@@ -5,7 +5,7 @@
 
 This page documents the `CW USB` overlay application for the experimental `Labs` edition in firmware `v6.3.0` or newer. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps-labs), then launch it from `F + 7`.
 
-`CW USB` is the passive USB-C straight-key and paddle variant of [CW Keyer](./App-CW-Keyer). It sends manually keyed A1A-style carrier Morse on the selected transmit VFO. `PTT` remains a straight key; USB-C D+ and D− read the external key contacts. The VFO must use FM even though the emitted signal is an unmodulated carrier that a CW/SSB receiver hears as a tone.
+`CW USB` is the passive USB-C straight-key and paddle variant of [CW Keyer](./App-CW-Keyer). It sends manually keyed A1A-style carrier Morse on the selected transmit VFO. `PTT` remains a straight key; USB-C D+ and D− read the external key contacts. The VFO must use FM even though the emitted signal is an unmodulated carrier that a CW/SSB receiver hears as a tone. Since version `1.4`, the red TX LED lights for each mark that is actually transmitted and goes out between marks.
 
 ## Transmitter arming
 
@@ -62,6 +62,7 @@ CW USB and CW Keyer keep separate tagged settings. On first installation, copy t
 
 * [CW Keyer](./App-CW-Keyer)
 * [CW Decode](./App-CW-Decode)
+* [CW Trainer](./App-CW-Trainer)
 * [Application catalog](./Overlay-applications)
 * [Installing and managing overlay apps](./Overlay-apps)
 * [Recent changes](./Recent-changes)

@@ -32,6 +32,7 @@ Applications are grouped by their primary purpose below. Availability depends on
 | [`CW Decode`](./App-CW-Decode) | Decode keyed-carrier Morse (A1A) with crystal correction and audible USB reception |
 | [`CW Keyer`](./App-CW-Keyer) | Send manually keyed carrier Morse with PTT or the radio's side keys |
 | [`CW USB`](./App-CW-USB) | Use a passive USB-C straight key or paddle with deliberate transmitter arming |
+| [`CW Trainer`](./App-CW-Trainer) | Practise Morse locally with free keying, receive exercises, and listen-then-repeat scoring |
 | [`SSTV`](./App-SSTV) | Send the boot logo and receive monochrome SSTV pictures in 14 modes |
 | [`Spectrum3D`](./App-Spectrum3D) | Live radio spectrum displayed as a scrolling 3D ridge-line landscape |
 
@@ -49,6 +50,7 @@ Applications are grouped by their primary purpose below. Availability depends on
 | [`Sonde M10`](./App-Sonde-M10) | Decode Meteomodem M10 position, motion, temperature, and humidity telemetry |
 | [`Sonde M20`](./App-Sonde-M20) | Decode Meteomodem M20 position, motion, temperature, and humidity telemetry |
 | [`Sonde RS41`](./App-Sonde-RS41) | Decode classic and newer multi-GNSS Vaisala RS41 position, motion, and battery data |
+| [`GeoNav`](./App-GeoNav) | Show bearing, distance, altitude, and elevation from the APRS home position to a decoded radiosonde |
 | [`APRS TX`](./App-APRS-TX) | Send an APRS position packet from the selected transmit VFO |
 | [`APRS Edit`](./App-APRS-Edit) | Edit the callsign, position, path, symbol, and comment used by APRS TX |
 | [`APRS RX`](./App-APRS-RX) | Receive, decode, and browse APRS packets on the selected receive VFO |
@@ -65,6 +67,7 @@ Applications are grouped by their primary purpose below. Availability depends on
 | [`Resistor`](./App-Resistor) | Calculate resistance, tolerance, and temperature coefficient from 3–6 colour bands |
 | [`AF Scope`](./App-AF-Scope) | View demodulated receive audio as an oscilloscope or steady-tone tuner |
 | [`AF Spectro`](./App-AF-Spectro) | Analyse demodulated receive audio with a spectrum, sonogram, peak hold, and twist measurement |
+| [`QR Map`](./App-QR-Map) | Show a handed-off position as a phone-scannable map QR code |
 
 ### Games and visual demos
 
@@ -141,6 +144,10 @@ Decode Meteomodem M20 position, motion, temperature, and humidity telemetry. See
 
 Decode classic and newer multi-GNSS Vaisala RS41 position, motion, and battery data. See [Sonde RS41 documentation](./App-Sonde-RS41).
 
+## GeoNav
+
+Show bearing, distance, altitude, and elevation from the APRS home position to a decoded radiosonde. See [GeoNav documentation](./App-GeoNav).
+
 ## APRS TX
 
 Send an APRS position packet from the selected transmit VFO. See [APRS TX documentation](./App-APRS-TX).
@@ -177,6 +184,10 @@ Send manually keyed carrier Morse with PTT or the radio's side keys. See [CW Key
 
 Send manually keyed carrier Morse with a passive USB-C straight key or paddle. See [CW USB documentation](./App-CW-USB).
 
+## CW Trainer
+
+Practise Morse locally with free keying, receive exercises, and listen-then-repeat scoring. See [CW Trainer documentation](./App-CW-Trainer).
+
 ## SSTV
 
 Send the boot logo and receive monochrome SSTV pictures in 14 modes. See [SSTV documentation](./App-SSTV).
@@ -200,6 +211,10 @@ Inspect demodulated receive audio in the time domain or tune a steady tone. See 
 ## AF Spectro
 
 Inspect demodulated receive audio as a spectrum or sonogram. See [AF Spectro documentation](./App-AF-Spectro).
+
+## QR Map
+
+Show a position handed over by another application as a phone-scannable map QR code. See [QR Map documentation](./App-QR-Map).
 
 ## Breakout
 

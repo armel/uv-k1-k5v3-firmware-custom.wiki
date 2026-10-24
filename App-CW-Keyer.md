@@ -36,7 +36,7 @@ The keypad interface reports only one side key at a time, so `PADDLE` is a singl
 
 The default settings are `18 WPM`, `700 Hz`, `300 ms` break-in, `STRAIGHT`, `DI-DA`, and `XTAL +14` (about `+2.69 ppm`). Speed, mode, contact order, crystal correction, tone, break-in delay, and speaker state are saved. The local tuning offset resets on exit and never changes the resident VFO.
 
-On the first deliberate mark, API level 3 quietly prepares the transmitter with the board PA disabled. Marks use a short four-step PA-bias rise and fall; spaces remove the internal and board PA while keeping the synthesizer ready through the semi-break-in interval. A continuous mark is limited to ten seconds and every exit/abort path requests a safe return to RX.
+On the first deliberate mark, API level 3 quietly prepares the transmitter with the board PA disabled. Marks use a short four-step PA-bias rise and fall; spaces remove the internal and board PA while keeping the synthesizer ready through the semi-break-in interval. Since version `1.4`, the red TX LED lights for each mark that is actually on the air and goes out between marks. A continuous mark is limited to ten seconds and every exit/abort path requests a safe return to RX.
 
 When receive audio is enabled, the app uses the BK4829 upper-sideband baseband output and tunes below the carrier by the selected pitch. The same tone is used as a local sidetone, but transmit modulation remains muted, so the RF signal remains A1A rather than MCW. Crystal correction changes the temporary synthesizer reference only while the app is open; use the same value in [CW Decode](./App-CW-Decode) on the same radio.
 
@@ -53,6 +53,7 @@ Updating CW Keyer in place preserves its tagged settings, but `v6.3.0` no longer
 
 * [CW USB](./App-CW-USB)
 * [CW Decode](./App-CW-Decode)
+* [CW Trainer](./App-CW-Trainer)
 * [Application catalog](./Overlay-applications)
 * [Installing and managing overlay apps](./Overlay-apps)
 * [UV Studio](./UV-Studio#apps-labs)

@@ -20,7 +20,7 @@ The stable `v6.3.0` Labs firmware provides `48` external-Flash app slots, first 
 
 The internal firmware Flash is never rewritten when an app is installed, launched, or deleted. A bad or incompatible app is refused cleanly instead of being executed.
 
-The current `v6.3.0` catalog contains `40` applications. It adds `AIS RX`, `ATIS DSC RX`, `KISS TNC`, `CW USB`, `AF Scope`, `AF Spectro`, and `Hell Maze` to the 33 applications documented for the final `v6.2.0` catalog. Use the [application catalog](./Overlay-applications) to find all radio, data, diagnostic, game, and visual applications and open their purpose and controls. Availability depends on the app binaries distributed for the selected firmware version and on the capabilities compiled into the running Labs firmware.
+The current `v6.3.0` catalog contains `43` applications. The release initially contained `40`; subsequent compatible catalog updates added `CW Trainer`, `GeoNav`, and `QR Map`. Use the [application catalog](./Overlay-applications) to find all radio, data, diagnostic, game, and visual applications and open their purpose and controls. Availability depends on the app binaries distributed for the selected firmware version and on the capabilities compiled into the running Labs firmware.
 
 ### Overlay API v3
 
@@ -68,7 +68,7 @@ Immediately before an app starts, the loader pins both reception and transmissio
 
 After an app exits, the loader restores the selected VFO, receive/dual-watch tuning, backlight handling, and external-Flash cache. Apps that modify supported shared data, such as Broadcast FM presets or Beam channel data, ask the resident firmware to commit it after the overlay code has stopped running.
 
-In `v6.3.0`, an app can also ask the loader to start another installed app and pass it a small message. APRS TX uses this to open APRS Edit and return directly to the rebuilt transmitter profile; AF Scope and AF Spectro use it to switch views while keeping their common audio-path settings. Missing or incompatible target apps are reported without leaving the current app in an undefined state.
+In `v6.3.0`, an app can also ask the loader to start another installed app and pass it a small message. APRS TX uses this to open APRS Edit and return directly to the rebuilt transmitter profile; AF Scope and AF Spectro use it to switch views while keeping their common audio-path settings. EPIRB 406 can hand a decoded position to QR Map or open Sig Finder on a homing frequency, and the sonde decoders can hand their latest position to GeoNav. `EXIT` in those helper apps can return to the caller. Missing or incompatible target apps are reported without leaving the current app in an undefined state.
 
 ## Building apps from source
 

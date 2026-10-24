@@ -3,14 +3,14 @@
 
 # Sig Finder
 
-This page documents the `Sig Finder` overlay application for the experimental `Labs` edition. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps-labs), then launch it from `F + 7`.
+This page documents the `Sig Finder` overlay application for the experimental `Labs` edition. Version `1.9` requires firmware `v6.3.0` or newer with overlay API level 3. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps-labs), then launch it from `F + 7`.
 
 > [!NOTE]
 > Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1. In the controls below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
 
 `Sig Finder` is a direction-finding aid for any carrier, including a fox, interferer, or the `121.5 / 243 MHz` homing signal of a distress beacon. Unlike FoxHunt's absolute signal display, its main indication is the number of decibels below the strongest recent level. It can also recognize the downward swept audio tone of an ELT or beacon homer and display `ELT`.
 
-Select the signal on the receive VFO before launching the app: use AM for a `121.5 / 243 MHz` homer and the appropriate modulation for other signals. `FOLLOW` mode lets the peak decay at a selectable rate while moving toward a source; `SWEEP` holds the peak until `M` resets it for a new fixed-position bearing. The automatic attenuator adds attenuation before a strong signal saturates the receiver and removes it again as the signal weakens.
+Select the signal on the receive VFO before launching the app: use AM for a `121.5 / 243 MHz` homer and the appropriate modulation for other signals. EPIRB 406 can also open Sig Finder directly on either homing frequency and restore the original VFO on return. `FOLLOW` mode lets the peak decay at a selectable rate while moving toward a source; `SWEEP` holds the peak until `M` resets it for a new fixed-position bearing. The automatic attenuator adds attenuation before a strong signal saturates the receiver and removes it again as the signal weakens.
 
 | Key | Action |
 | --- | --- |
@@ -23,9 +23,16 @@ Select the signal on the receive VFO before launching the app: use AM for a `121
 | `6` | Keep the backlight on or restore its normal timeout |
 | `M` | Reset the peak; in SWEEP mode, start a new sweep |
 | Hold `F` | Lock or unlock the application keypad |
-| `EXIT` | Exit while the keypad is unlocked |
+| `EXIT` | Exit while the keypad is unlocked; when opened by EPIRB 406, restore its VFO and return to it |
+| hold `EXIT` | After an EPIRB 406 hand-off, restore its VFO and return to the normal radio screen |
 
 Audio off and listen modes can detect a distress-homer sweep; proximity-beep mode cannot because it mutes the received audio between beeps. Mode, audio, attenuation, automatic attenuation, decay rate, and backlight setting are saved.
+
+## Return to EPIRB 406
+
+[EPIRB 406](./App-EPIRB-406) can open Sig Finder with key `8` on `121.500 MHz` AM narrow or key `9` on `243.000 MHz` AM wide. It hands over the original VFO settings before the loader applies the homing frequency.
+
+On a normal `EXIT`, Sig Finder restores that VFO and reopens EPIRB 406. A long `EXIT` restores the VFO but ends the hand-off chain at the normal radio screen. When Sig Finder is launched directly from the app menu or a programmable shortcut, `EXIT` behaves normally and does not open another application.
 
 > [!CAUTION]
 > Never transmit a test homer on `121.5`, `243`, or `406 MHz`. These are monitored distress frequencies. Sig Finder is receive-only.
@@ -33,6 +40,7 @@ Audio off and listen modes can detect a distress-homer sweep; proximity-beep mod
 ## Related pages
 
 * [FoxHunt](./Fox-Hunt)
+* [EPIRB 406](./App-EPIRB-406)
 * [Application catalog](./Overlay-applications)
 * [Installing and managing overlay apps](./Overlay-apps)
 * [UV Studio](./UV-Studio#apps-labs)

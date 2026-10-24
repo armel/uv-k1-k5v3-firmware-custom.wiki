@@ -19,11 +19,12 @@ Set the receive VFO to the sonde's published frequency in FM with wide bandwidth
 | `3` / `F`, then `3` | Select the next/previous attenuation step (`0`, `6`, `15`, `27 dB`, `BYP`, `BYP+`) |
 | `4` | Return to the selected VFO frequency |
 | `5` | Turn the valid-frame decode beep on/off; saved |
+| `M` | After a position has been decoded, open GeoNav; `EXIT` there returns with the last frame restored |
 | `EXIT` | Restore the selected VFO frequency and exit |
 
 Each valid frame triggers two short flashes of the green LED and, when key `5` enables it, one short decode beep. Frames with a valid M10 checksum but no valid GPS fix still show the sonde serial number without a position. Speaker, attenuation, and decode-beep settings are saved; the temporary tuning offset is not.
 
-The current `v0.5` decoder supports standard `0x9F` M10 frames, including the usual five-byte serial number, Trimble GPS position/altitude and velocity, Shibaura PB5-41E thermistor temperature, and capacitive-sensor relative humidity. M10+ `0xAF` frames and periodic `0x49` satellite-level frames are not yet supported.
+The current `v0.6` decoder supports standard `0x9F` M10 frames, including the usual five-byte serial number, Trimble GPS position/altitude and velocity, Shibaura PB5-41E thermistor temperature, and capacitive-sensor relative humidity. M10+ `0xAF` frames and periodic `0x49` satellite-level frames are not yet supported.
 
 The four telemetry rows match the other sonde apps: position; altitude and vertical speed; horizontal speed and heading; temperature and humidity. A missing value leaves its field blank.
 
@@ -33,6 +34,7 @@ The app uses the BK4829 raw/wide receive path and AF bypass, sampled at `19.2 kH
 
 * [Sonde M20](./App-Sonde-M20)
 * [Sonde RS41](./App-Sonde-RS41)
+* [GeoNav](./App-GeoNav)
 * [Application catalog](./Overlay-applications)
 * [Installing and managing overlay apps](./Overlay-apps)
 * [UV Studio](./UV-Studio#apps-labs)
