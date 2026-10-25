@@ -31,6 +31,7 @@ Version `1.4` adds the GeoNav hand-off. Only one overlay runs at a time, so sond
 ## Related pages
 
 * [Sonde M10](./App-Sonde-M10)
+* [Sonde MRZ](./App-Sonde-MRZ)
 * [Sonde RS41](./App-Sonde-RS41)
 * [GeoNav](./App-GeoNav)
 * [Application catalog](./Overlay-applications)

@@ -33,6 +33,7 @@ The app uses the BK4829 raw/wide receive path and AF bypass, sampled at `19.2 kH
 ## Related pages
 
 * [Sonde M20](./App-Sonde-M20)
+* [Sonde MRZ](./App-Sonde-MRZ)
 * [Sonde RS41](./App-Sonde-RS41)
 * [GeoNav](./App-GeoNav)
 * [Application catalog](./Overlay-applications)

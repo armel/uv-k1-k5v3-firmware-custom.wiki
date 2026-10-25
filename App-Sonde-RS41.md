@@ -33,6 +33,7 @@ The app supports the classic GPS position block and the newer multi-GNSS `0x82` 
 
 * [Sonde M10](./App-Sonde-M10)
 * [Sonde M20](./App-Sonde-M20)
+* [Sonde MRZ](./App-Sonde-MRZ)
 * [GeoNav](./App-GeoNav)
 * [Application catalog](./Overlay-applications)
 * [Installing and managing overlay apps](./Overlay-apps)

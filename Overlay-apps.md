@@ -20,7 +20,7 @@ The stable `v6.3.0` Labs firmware provides `48` external-Flash app slots, first 
 
 The internal firmware Flash is never rewritten when an app is installed, launched, or deleted. A bad or incompatible app is refused cleanly instead of being executed.
 
-The current `v6.3.0` catalog contains `43` applications. The release initially contained `40`; subsequent compatible catalog updates added `CW Trainer`, `GeoNav`, and `QR Map`. Use the [application catalog](./Overlay-applications) to find all radio, data, diagnostic, game, and visual applications and open their purpose and controls. Availability depends on the app binaries distributed for the selected firmware version and on the capabilities compiled into the running Labs firmware.
+The current `v6.3.0` catalog contains `44` applications. The release initially contained `40`; subsequent compatible catalog updates added `CW Trainer`, `GeoNav`, `QR Map`, and `Sonde MRZ`. Use the [application catalog](./Overlay-applications) to find all radio, data, diagnostic, game, and visual applications and open their purpose and controls. Availability depends on the app binaries distributed for the selected firmware version and on the capabilities compiled into the running firmware.
 
 ### Overlay API v3
 

@@ -33,7 +33,7 @@ If you are upgrading from an earlier build, see [Recent changes](./Recent-change
 * Want to send manually keyed carrier Morse: [CW Keyer](./App-CW-Keyer)
 * Want to connect a passive USB-C straight key or paddle: [CW USB](./App-CW-USB)
 * Want to send a ZVEI or CCIR sequential call: [ToneCall](./App-ToneCall)
-* Want to receive pager, AIS, marine DSC, inland-waterway ATIS, or radiosonde data: [POCSAG RX](./App-POCSAG-RX), [AIS RX](./App-AIS-RX), [ATIS DSC RX](./App-ATIS-DSC-RX), [ATIS RX](./App-ATIS-RX), [Sonde M10](./App-Sonde-M10), [Sonde M20](./App-Sonde-M20), or [Sonde RS41](./App-Sonde-RS41)
+* Want to receive pager, AIS, marine DSC, inland-waterway ATIS, or radiosonde data: [POCSAG RX](./App-POCSAG-RX), [AIS RX](./App-AIS-RX), [ATIS DSC RX](./App-ATIS-DSC-RX), [ATIS RX](./App-ATIS-RX), [Sonde M10](./App-Sonde-M10), [Sonde M20](./App-Sonde-M20), [Sonde MRZ](./App-Sonde-MRZ), or [Sonde RS41](./App-Sonde-RS41)
 * Want to use APRSdroid or another KISS client through USB-C: [KISS TNC](./App-KISS-TNC)
 * Want to inspect demodulated receive audio: [AF Scope](./App-AF-Scope) and [AF Spectro](./App-AF-Spectro)
 * Want to copy channels, settings, or compatible radio data: [AirCopy](./AirCopy)

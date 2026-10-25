@@ -141,7 +141,7 @@ See [Multiboot and Multiconfig](./Multiboot-and-Multiconfig) for `Main`, slot se
 
 ## Apps (Labs)
 
-The `Apps` view manages the `48` overlay-app slots in Labs `v6.2.0` and newer, including the 40-app `v6.3.0` catalog. Older firmware versions can expose fewer slots; UV Studio follows the layout reported by the running firmware.
+The `Apps` view manages the `48` overlay-app slots in Labs `v6.2.0` and newer, including the current 44-app `v6.3.0` catalog. Older firmware versions can expose fewer slots; UV Studio follows the layout reported by the running firmware.
 
 1. Start Labs normally and open `Apps`.
 1. Let UV Studio refresh the installed-app inventory and detect the compatible catalog.

@@ -49,6 +49,7 @@ Applications are grouped by their primary purpose below. Availability depends on
 | [`POCSAG RX`](./App-POCSAG-RX) | Receive 512- and 1200-baud POCSAG pages, with optional tone-only-page retention |
 | [`Sonde M10`](./App-Sonde-M10) | Decode Meteomodem M10 position, motion, temperature, and humidity telemetry |
 | [`Sonde M20`](./App-Sonde-M20) | Decode Meteomodem M20 position, motion, temperature, and humidity telemetry |
+| [`Sonde MRZ`](./App-Sonde-MRZ) | Decode MRZ-N1 and MP3-H1 position, motion, temperature, and humidity telemetry |
 | [`Sonde RS41`](./App-Sonde-RS41) | Decode classic and newer multi-GNSS Vaisala RS41 position, motion, and battery data |
 | [`GeoNav`](./App-GeoNav) | Show bearing, distance, altitude, and elevation from the APRS home position to a decoded radiosonde |
 | [`APRS TX`](./App-APRS-TX) | Send an APRS position packet from the selected transmit VFO |
@@ -139,6 +140,10 @@ Decode Meteomodem M10 position, motion, temperature, and humidity telemetry. See
 ## Sonde M20
 
 Decode Meteomodem M20 position, motion, temperature, and humidity telemetry. See [Sonde M20 documentation](./App-Sonde-M20).
+
+## Sonde MRZ
+
+Decode MRZ-N1 and MP3-H1 position, motion, temperature, and humidity telemetry. See [Sonde MRZ documentation](./App-Sonde-MRZ).
 
 ## Sonde RS41
 
