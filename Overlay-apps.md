@@ -82,9 +82,12 @@ Developers can build the apps present in the firmware repository with:
 
 Generated `.app` files are placed in `build/Apps/`. Each app is linked at the firmware's configured overlay address and packed with its metadata and CRC. Rebuild apps when the ABI, API, required capabilities, or overlay address changes.
 
+To write your own app and share it through UV Studio's Community tab, see [Writing an overlay app](./Writing-an-overlay-app).
+
 ## Related pages
 
 * [Application catalog](./Overlay-applications)
+* [Writing an overlay app](./Writing-an-overlay-app)
 * [UV Studio](./UV-Studio#apps-labs)
 * [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
 * [Button functions](./Button-functions)
