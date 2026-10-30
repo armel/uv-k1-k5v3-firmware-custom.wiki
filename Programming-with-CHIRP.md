@@ -73,7 +73,7 @@ Before updating from an earlier firmware generation:
 1. In `CHIRP`, choose `Radio > Download From Radio...`
 1. Select the correct serial port.
 1. Select `Vendor`: `Quansheng`.
-1. Select `Model`: `UV-K1 & UV-K5 V3 (F4HWN Fusion)`.
+1. Select `Model`: `UV-K1 & UV-K5 V3 (F4HWN)`.
 1. Start the download and wait until the radio image has been fully read.
 
 <img width="512" height="380" alt="Capture d’écran 2026-10-09 à 19 57 38" src="https://github.com/user-attachments/assets/894b32e3-6a82-4d67-8b1e-4f97e1b01424" />
