@@ -113,7 +113,7 @@ release that adds services raises the API level:
 | 1 | the v6.0.0 baseline: display, keys, radio, TX, FM, config, BEAM bridge |
 | 2 | `ticks_ms`, `rand32`, `asset_read`, division helpers, system information, stack margin |
 | 3 | number formatters, RX audio capture, `cycles_48mhz`, `draw_frequency`, hand-off, `tx_prepare`, serial, `blit_page` / `lcd_feed` / `viewer_update`, `vfo_stage` |
-| 4 | `mr`: memory channels and scan lists |
+| 4 | `mr`: memory channels and scan lists; `tx_power`: the TX power of the app's own transmissions |
 
 Set `APP_API_MIN` in `build.sh` to the highest level of the services the app
 calls: the loader refuses an app whose level is above the firmware's. An app
@@ -173,6 +173,8 @@ Fusion provides all five.
   back to defaults when they do not match.
 - **Transmit only when allowed.** Check `tx_state()` (0 means allowed) before
   keying, end with `tx_end()`, and transmit only where your licence allows it.
+  To transmit at another power than the VFO's, call `tx_power(level)` before
+  `tx_set_params()` or `tx_prepare()`: the VFO keeps its own power.
 - **Leave the radio as you found it.** Restore the BK4829 registers and the AF
   mode the app changed, close an RX audio capture, turn the LED off.
 

@@ -61,7 +61,7 @@ UV Studio provides:
 * radio-screen screenshots and adjustable LCD rendering
 * live RF activity, session markers, filters, and analytics
 * export of stored RF Log activity to CSV
-* firmware installation from the official catalog, the rolling development build, or a local `.bin` file
+* firmware installation from the official stable catalog or a local `.bin` file
 * direct download of the matching CHIRP driver for stable versioned F4HWN firmware
 * installation, validation, naming, updating, erasure, and configuration reset of Multiboot firmware slots
 * installation, updating, and removal of Labs overlay apps from a versioned official catalog or local `.app` files
@@ -106,7 +106,7 @@ The separate `Export RF Log` tool reads up to the latest `512` stored activities
 > [!WARNING]
 > Flashing an incompatible or corrupted image can leave the radio unusable. Confirm the model and bootloader compatibility, make a calibration backup, and keep the cable connected until the operation finishes.
 
-The firmware catalog groups current stable F4HWN builds by edition, includes the rolling Fusion development build, and can also offer compatible stock images. A local `.bin` file remains available when the catalog cannot be loaded or when using a custom build.
+The firmware catalog groups current stable F4HWN builds by edition: Fusion, FieldOps, Transfer, and Labs. It does not offer development builds or stock Quansheng firmware; the stock firmware is installed only by the guided [factory software restoration](#factory-software-restoration-v160). A local `.bin` file remains available when the catalog cannot be loaded or when using a custom build.
 
 1. Start the radio in `DFU` mode.
 1. Open `Flash Firmware`.
@@ -114,7 +114,7 @@ The firmware catalog groups current stable F4HWN builds by edition, includes the
 1. Click `Flash firmware` and select the serial port.
 1. Wait for the progress operation to finish and for the radio to restart.
 
-When a stable versioned F4HWN build is selected, UV Studio offers the shared CHIRP driver published for that firmware version. The rolling development and stock builds do not use that automatic driver link.
+When a stable versioned F4HWN build is selected, UV Studio offers the shared CHIRP driver published for that firmware version. Local development, beta, SA818, and stock images do not use that automatic driver link.
 
 ## Firmware Slots
 
@@ -128,7 +128,7 @@ To install another edition:
 1. Choose slot `1` to `4` and optionally enter a display name of up to `15` characters.
 1. Select `Write to slot`, confirm, and wait for erase, write, and full CRC verification.
 
-The slot catalog intentionally excludes stock firmware, v5 firmware, and the rolling development image because those entries are not guaranteed to return to the Multiboot selector.
+The slot catalog intentionally excludes v5 firmware because those images are not guaranteed to return to the Multiboot selector.
 
 Each populated slot has two independent maintenance actions:
 

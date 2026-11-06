@@ -160,7 +160,7 @@ It provides the radio's browser-based viewing, control, maintenance, and recover
 * live `128x64` screen mirroring
 * virtual UV-K1 and UV-K5 keypads with supported short and long presses
 * compatible RF-log streaming, analytics, and CSV export
-* firmware flashing from stable edition catalogs, the rolling development build, or a local file
+* firmware flashing from stable edition catalogs or a local file
 * Multiboot firmware-slot and Labs overlay-app management
 * calibration backup and restore
 * custom boot-logo upload and download
