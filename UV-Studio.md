@@ -125,7 +125,7 @@ To install another edition:
 1. Start a Multiboot-capable radio normally.
 1. Open `Firmware Slots` and refresh the table.
 1. Select a compatible stable `v6.x` F4HWN image from the catalog or load a local `.bin` file.
-1. Choose slot `1` to `4` and optionally enter a display name of up to `15` characters.
+1. Choose slot `1` to `4` and enter a display name or modify the pre-filled display name up to `15` characters.
 1. Select `Write to slot`, confirm, and wait for erase, write, and full CRC verification.
 
 The slot catalog intentionally excludes v5 firmware because those images are not guaranteed to return to the Multiboot selector.
