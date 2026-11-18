@@ -3,9 +3,88 @@
 
 # Recent changes
 
-This page summarizes the latest stable `v6.3.0` release and the main user-visible changes in earlier versions.
+This page summarizes the `v7.0.0` release preparation and the main user-visible changes in earlier versions.
 
 For the official release archive, see the [GitHub releases page](https://github.com/armel/uv-k1-k5v3-firmware-custom/releases).
+
+## v7.0.0 highlights
+
+`v7.0.0` consolidates the firmware around two editions, moves large read-only firmware data into per-slot assets, brings overlay apps into Fusion, expands the app platform to 64 slots, and adds selectable font families. It also updates the application API, catalog, launcher, radio tools, and UV Studio installation workflow.
+
+### Two editions: Fusion and Service
+
+The four-edition v6.x family is replaced by two builds:
+
+| Edition | Intended use | Distinguishing capabilities |
+| --- | --- | --- |
+| `Fusion` | normal operation | full everyday feature set, RescueOps, and the overlay-app platform |
+| `Service` | maintenance and transfer | AirCopy, cable copy, resident BEAM, and external-Flash service access; no overlay apps or RescueOps |
+
+`FieldOps`, `Transfer`, and `Labs` are no longer v7 editions. Their principal functions have either moved into Fusion as apps/features or into Service as maintenance operations.
+
+### Firmware assets and the new installation flow
+
+Fonts, menu strings, icons, QR data, and other large read-only tables are now stored in external Flash rather than consuming the internal firmware image. Every Multiboot firmware slot has its own `16 KiB` asset zone, and the asset pack is matched to the exact firmware build by build ID, size, and CRC.
+
+The official v7 `.bin` is therefore a package containing both the internal-Flash image and its asset pack. Use UV Studio `v2.6.0` or newer:
+
+1. Flash the firmware package in DFU mode.
+1. Keep the cable connected while the radio restarts normally.
+1. Let UV Studio write and verify the asset pack automatically.
+1. If automatic reconnection is not possible, start the radio normally and use `Install firmware assets`.
+
+> [!IMPORTANT]
+> A v7 firmware without its matching assets can start with blank fonts or screens. Do not treat the asset step as optional, and do not use the intermediate `.image.bin` build artifact as a release file.
+
+Installing a v7 package into a Multiboot slot also writes that slot's assets. The radio performing that operation must already run v7 or newer because v6 firmware does not provide the asset-zone commands.
+
+### New fonts and `SetFnt`
+
+The new `SetFnt` menu shows a live preview and offers `12` combinations:
+
+* text family: `NORMAL`, `CAPS`, or `BLOCK`
+* large digits: `TERMINUS`, `ALT`, `7 SEGMENT`, or `ORIGINAL`
+
+The selection is stored in the active Multiconfig bank. Because the font data is part of the firmware asset pack, a missing or mismatched pack also affects the menu and main-screen typography.
+
+### Fusion apps: 64 slots, keypad selection, and resume
+
+The overlay loader formerly specific to Labs is now part of Fusion. Its capacity grows from 48 to `64` installed app slots. The launcher still opens with `F + 7`, hides empty slots, and toggles version/size with `*`; it now also accepts one- or two-digit slot numbers from the keypad.
+
+If the radio is switched off while an app is running, v7 can resume that app at the next normal power-on, including its last safely saved settings. Hold `EXIT` while switching on to bypass app resume and start on the main radio screen. Flashing a new firmware also starts on the main screen so UV Studio can install its assets.
+
+Overlay API level 4 keeps ABI major 1 and appends services for memory channels/scan lists and for an app to select its own TX power without changing the VFO's saved power. Apps still use a `4 KiB` executable/RAM overlay and up to `3840` bytes of external-Flash assets per slot.
+
+### Application catalog additions
+
+The v7 collection adds or promotes several applications that were not covered by the original v6.3.0 Wiki update:
+
+* [`ChannelBook`](./App-ChannelBook) browses the active memory bank by scan list, alphabetical group, or memory-number range, then loads the selected channel into the current VFO.
+* [`CW Mem`](./App-CW-Mem) sends reusable contest/contact messages from CW Keyer or CW USB; [`CW Mem Edit`](./App-CW-Mem-Edit) edits its callsign and custom messages.
+* [`CW QSO Auto`](./App-CW-QSO-Auto) provides 16 offline-customizable Morse messages with one-shot or repeating transmission.
+* [`Scan 406`](./App-Scan-406) scans the Cospas-Sarsat 406 MHz channels, can watch 121.500/121.375 MHz homing sirens, and hands a detected first-generation burst to EPIRB 406.
+
+See the [application catalog](./Overlay-applications) for the full set. The 64-slot figure is the installed capacity, not a promise that every slot is occupied by the official catalog.
+
+### Radio, UI, and application changes
+
+* `SetRxG` controls the RX audio noise gate. `ON` suppresses hiss between words; `OFF` preserves the weakest modulation. The gate is forced on while the RX compander is active.
+* Beacon starts on a safe `READY` screen where only `M` begins the cycle; `PTT` is ignored to reject spurious dual-jack/UART events. It supports `F2A` modulated-CW and `A1A` carrier-CW modes, independent TX power, and A1A crystal correction.
+* FoxHunt can monitor either `F2A` or `A1A`; its A1A station-audio mode uses a USB product detector and offers the same crystal-correction adjustment.
+* EPIRB 406 can keep the flashlight blinking after a valid decode until a key is pressed. Scan 406 and Sig Finder provide complementary wide-area search and homing workflows.
+* Sig Finder can optionally stream signal readings over USB-C for external logging or visualization.
+* Sonde RS41 adds RSM415 frame support and can hand a decoded position to QR Map.
+* AIS RX now keeps the eight most recent vessels and can hold the list while reception continues. POCSAG RX can recognize clear non-standard function-0 text while conservatively retaining ambiguous pages as numeric.
+* CW Trainer adds the full punctuation and prosign set to free keying and both training modes.
+* The firmware and time-sensitive apps receive LTO, display/viewer, serial, USB re-enumeration, and state-restoration fixes.
+
+### Upgrade checklist from v6.x
+
+1. Save a CHIRP image with the driver matching the currently installed firmware, and back up calibration in UV Studio.
+1. Install Fusion or Service `v7.0.0` with UV Studio `v2.6.0` or newer; complete the asset-installation step.
+1. Load `f4hwn.chirp.v7.0.0.py`, download a fresh image, and copy old channel rows into that new image rather than uploading the complete old settings image.
+1. Fusion users should refresh the v7 app catalog and update/reinstall apps when UV Studio reports an ABI, API, address, or capability mismatch.
+1. If Multiboot contains v7 slots, verify that each slot has its matching assets before relying on it away from the computer.
 
 ## v6.3.0 highlights
 
@@ -134,7 +213,7 @@ SSTV preserves the last picture across launches, reacquires missed line synchron
 
 UV Studio separates `Installed` and `Catalog` app views, detects the connected firmware and compatible catalog automatically, and adds an installed-app counter with a `48`-slot capacity gauge. Search, category filters, richer metadata, inline install/update progress, clearer compatibility reports, app reordering and slot renumbering, individual or bulk removal, and local `.app` installation are available from the redesigned manager.
 
-One-click updates remain available for installed apps and Multiboot firmware slots. See [Apps (Labs)](./UV-Studio#apps-labs) and [Firmware Slots](./UV-Studio#firmware-slots).
+One-click updates remain available for installed apps and Multiboot firmware slots. See [Apps (Labs)](./UV-Studio#apps) and [Firmware Slots](./UV-Studio#firmware-slots).
 
 ### Reliability fixes
 
@@ -202,7 +281,7 @@ During an active memory scan, entering `25` selects `MIX`; `00` continues to sel
 
 UV Studio `v1.7.0` checks the firmware and app versions already installed in the radio against the official catalogs. In the `Firmware Slots` and `Apps` tables, matching builds are marked `Up to date`; when a newer compatible catalog build exists, `Update to …` downloads it and runs the normal verified write flow in one operation.
 
-For Labs apps, UV Studio selects compatibility information from the detected running firmware version and explicitly identifies an app built for another Labs version. App updates keep the existing tagged per-app settings, while firmware-slot updates leave the associated configuration bank unchanged. See [Firmware Slots](./UV-Studio#firmware-slots) and [Apps (Labs)](./UV-Studio#apps-labs).
+For Labs apps, UV Studio selects compatibility information from the detected running firmware version and explicitly identifies an app built for another Labs version. App updates keep the existing tagged per-app settings, while firmware-slot updates leave the associated configuration bank unchanged. See [Firmware Slots](./UV-Studio#firmware-slots) and [Apps (Labs)](./UV-Studio#apps).
 
 ### UV Studio v1.6.0
 

@@ -3,7 +3,7 @@
 
 # AIS RX
 
-This page documents the `AIS RX` overlay application for the experimental `Labs` edition in firmware `v6.3.0` or newer. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps-labs), then launch it from `F + 7`.
+This page documents the `AIS RX` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 `AIS RX` is a receive-only `9600 bit/s` Automatic Identification System decoder. It listens to one VFO at a time and keeps the eight most recent vessels, merging dynamic position reports and static/voyage data by MMSI. Real reception has been validated on AIS 1.
 

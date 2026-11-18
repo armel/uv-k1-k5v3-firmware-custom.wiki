@@ -3,7 +3,7 @@
 
 # POCSAG RX
 
-This page documents the `POCSAG RX` overlay application for the experimental `Labs` edition. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps-labs), then launch it from `F + 7`.
+This page documents the `POCSAG RX` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 > [!NOTE]
 > Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1. In the controls below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
@@ -20,7 +20,7 @@ This page documents the `POCSAG RX` overlay application for the experimental `La
 | `4` | Keep or discard tone-only pages; saved, off by default |
 | `EXIT` | Exit the application |
 
-Function 0 is interpreted as numeric and functions 1–3 as text. A `?` marks characters from a codeword that could not be recovered. With key `4` enabled, pages containing no message are kept as `Tone Only`; a transmission whose message codewords arrived but could not be recovered is marked `Text Lost`. A bell in the status bar indicates that tone-only retention is enabled. Because corrupted shifted data can resemble an address without text, occasional false tone-only pages are possible.
+Functions 1–3 are interpreted as text. Function 0 remains numeric by default, as specified by POCSAG, but is also decoded as 7-bit text: the text replaces the numeric view only when a conservative heuristic recognizes clean letters-and-spaces prose with several word-like groups and a clear score margin. Short, punctuated, numeric, or ambiguous non-standard pages remain numeric. A `?` marks characters from a codeword that could not be recovered. With key `4` enabled, pages containing no message are kept as `Tone Only`; a transmission whose message codewords arrived but could not be recovered is marked `Text Lost`. A bell in the status bar indicates that tone-only retention is enabled. Because corrupted shifted data can resemble an address without text, occasional false tone-only pages are possible.
 
 Key `3` shows the rate of the last preamble (`512`, `1200`, or `2400`) plus decoder-lane counters. The `2400-baud` indication helps identify traffic that exceeds the usable audio bandwidth, but no 2400-baud page is decoded. New pages wake the backlight and flash the green LED twice. Pages are discarded when the app exits; view, speaker, and tone-only settings are saved.
 
@@ -28,6 +28,6 @@ Key `3` shows the rate of the last preamble (`512`, `1200`, or `2400`) plus deco
 
 * [Application catalog](./Overlay-applications)
 * [Installing and managing overlay apps](./Overlay-apps)
-* [UV Studio](./UV-Studio#apps-labs)
+* [UV Studio](./UV-Studio#apps)
 * [Recent changes](./Recent-changes)
 

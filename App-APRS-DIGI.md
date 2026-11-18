@@ -3,7 +3,7 @@
 
 # APRS DIGI
 
-This page documents the `APRS DIGI` overlay application for the experimental `Labs` edition. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps-labs), then launch it from `F + 7`.
+This page documents the `APRS DIGI` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 > [!NOTE]
 > Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1. In the controls below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
@@ -31,6 +31,6 @@ The display reports valid frames (`RX`), retransmissions (`DIGI`), logical dupli
 * [Programming with CHIRP](./Programming-with-CHIRP#callsign-for-aprs-tx-aprs-digi-and-beacon)
 * [Application catalog](./Overlay-applications)
 * [Installing and managing overlay apps](./Overlay-apps)
-* [UV Studio](./UV-Studio#apps-labs)
+* [UV Studio](./UV-Studio#apps)
 * [Recent changes](./Recent-changes)
 

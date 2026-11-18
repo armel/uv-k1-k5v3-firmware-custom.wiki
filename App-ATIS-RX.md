@@ -3,7 +3,7 @@
 
 # ATIS RX
 
-This page documents the `ATIS RX` overlay application for the experimental `Labs` edition. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps-labs), then launch it from `F + 7`.
+This page documents the `ATIS RX` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 > [!NOTE]
 > Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1. In the controls below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
@@ -28,6 +28,6 @@ The `v6.3.0` build changes the three demodulator slicer weights to values measur
 * [Application catalog](./Overlay-applications)
 * [ATIS DSC RX](./App-ATIS-DSC-RX)
 * [Installing and managing overlay apps](./Overlay-apps)
-* [UV Studio](./UV-Studio#apps-labs)
+* [UV Studio](./UV-Studio#apps)
 * [Recent changes](./Recent-changes)
 

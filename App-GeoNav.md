@@ -3,7 +3,7 @@
 
 # GeoNav
 
-This page documents the `GeoNav` overlay application for the experimental `Labs` edition in firmware `v6.3.0` or newer. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps-labs).
+This page documents the `GeoNav` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps).
 
 `GeoNav` is a snapshot navigation display for positions decoded by [Sonde M10](./App-Sonde-M10), [Sonde M20](./App-Sonde-M20), [Sonde MRZ](./App-Sonde-MRZ), or [Sonde RS41](./App-Sonde-RS41). It shows the bearing and approximate surface distance from the home position stored in the APRS TX profile to the last position received from the sonde app.
 

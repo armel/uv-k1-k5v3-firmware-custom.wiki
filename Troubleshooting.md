@@ -40,6 +40,21 @@ Check these points:
 
 If the logo looks too dark, too light, or inverted, upload it again from UV Studio and adjust `Threshold` or `Invert colors` before writing it to the radio.
 
+## Text, fonts, menus, or QR screens are blank or corrupted after installing v7
+
+The firmware image and its asset pack are separate parts of the v7 package. This symptom usually means that the matching assets were not installed, the cable was disconnected after the DFU stage, or a Multiboot slot contains assets for another build.
+
+1. Start the affected v7 firmware normally.
+1. Connect it to UV Studio `v2.6.0` or newer.
+1. Open `Flash Firmware` and reselect the exact catalog or local v7 package for the running build.
+1. Select `Install firmware assets`.
+1. Keep the cable and power connected until size, build identifier, and CRC verification finish.
+1. Restart and check `SetFnt` plus the menu again.
+
+Do not use an intermediate `.image.bin` build artifact as a release package. When installing v7 into a Multiboot slot, run a v7 firmware during the operation; v6 cannot write the new asset zones.
+
+See also: [UV Studio firmware assets](./UV-Studio#firmware-assets) and [Multiboot and Multiconfig](./Multiboot-and-Multiconfig#installing-a-firmware-in-a-slot).
+
 ## I changed a memory channel setting, but it did not stay saved
 
 Some channel-specific changes only affect the current temporary copy of that memory channel.
@@ -215,7 +230,7 @@ Check these possibilities:
 1. `SetLck` may also lock the programmable side-button / `M Long` actions, the `PTT`, or both
 1. RescueOps mode disables most long presses and `F` key combinations
 1. some actions differ between `F+` and long press
-1. `F` followed by a short side-button press adjusts Step, while `F` followed by holding that side button opens the action picker in current v6 editions
+1. `F` followed by a short side-button press adjusts Step, while `F` followed by holding that side button opens the action picker
 
 See also: [Button functions](./Button-functions), [FoxHunt](./Fox-Hunt), [Beacon](./Beacon), and [Advanced features](./Advanced-features#rescueops).
 

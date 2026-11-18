@@ -3,7 +3,7 @@
 
 # QR Map
 
-This page documents the `QR Map` overlay application for the experimental `Labs` edition in firmware `v6.3.0` or newer. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps-labs).
+This page documents the `QR Map` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps).
 
 `QR Map` displays a position handed over by another overlay application as a QR code. A phone can scan the code and open the decoded position on a map without requiring the coordinates to be typed manually. [EPIRB 406](./App-EPIRB-406) opens QR Map with key `7` after a valid beacon position has been selected.
 

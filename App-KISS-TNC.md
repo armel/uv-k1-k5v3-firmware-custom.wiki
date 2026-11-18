@@ -3,7 +3,7 @@
 
 # KISS TNC
 
-This page documents the `KISS TNC` overlay application for the experimental `Labs` edition in firmware `v6.3.0` or newer. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps-labs), then launch it from `F + 7`.
+This page documents the `KISS TNC` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 `KISS TNC` turns the radio into a Bell 202 AFSK `1200 baud` AX.25 TNC connected to APRSdroid or another KISS client through USB-C. The host application handles maps, messages, and beacon logic; the radio receives and transmits AX.25 frames on the selected VFO.
 

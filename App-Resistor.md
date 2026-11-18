@@ -3,7 +3,7 @@
 
 # Resistor
 
-This page documents the `Resistor` overlay application for the experimental `Labs` edition. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps-labs), then launch it from `F + 7`.
+This page documents the `Resistor` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 > [!NOTE]
 > Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1. In the controls below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
@@ -41,5 +41,5 @@ Changing between 4 and 5 bands preserves the represented value by adding or remo
 
 * [Application catalog](./Overlay-applications)
 * [Installing and managing overlay apps](./Overlay-apps)
-* [UV Studio](./UV-Studio#apps-labs)
+* [UV Studio](./UV-Studio#apps)
 * [Recent changes](./Recent-changes)

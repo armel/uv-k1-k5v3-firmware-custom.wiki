@@ -3,7 +3,7 @@
 
 # Sonde MRZ
 
-This page documents the `Sonde MRZ` receive-only overlay application. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps-labs), then launch it from `F + 7`. The current `v0.3` app requires overlay API level 3. It is published in the versioned `v6.3.0` Labs catalog; in v7 development builds, the overlay platform is part of the `Fusion` edition.
+This page documents the `Sonde MRZ` receive-only overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 `Sonde MRZ` receives and decodes `MRZ-N1` and `MP3-H1` radiosondes. It validates the frame CRC and displays the compact sonde identifier, latitude, longitude, altitude, vertical speed, horizontal speed, heading, temperature, and relative humidity. Reception has been validated on the radio with an operational MRZ sonde.
 
@@ -42,4 +42,4 @@ Only one overlay runs at a time. GeoNav therefore displays the handed-off positi
 * [GeoNav](./App-GeoNav)
 * [Application catalog](./Overlay-applications)
 * [Installing and managing overlay apps](./Overlay-apps)
-* [UV Studio](./UV-Studio#apps-labs)
+* [UV Studio](./UV-Studio#apps)

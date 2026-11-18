@@ -3,7 +3,7 @@
 
 # Advanced features
 
-This page covers specialized or optional features that are not needed for basic radio operation: BEAM, RF log, RescueOps, UV Studio, Resume Mode, the built-in game, and the research-oriented TX unlock procedure. AirCopy, FoxHunt, Beacon, Multiboot, and overlay apps have their own detailed pages.
+This page covers specialized or optional features that are not needed for basic radio operation: BEAM, RF log, RescueOps, UV Studio, Resume Mode, overlay games, and the research-oriented TX unlock procedure. AirCopy, FoxHunt, Beacon, Multiboot, and overlay apps have their own detailed pages.
 
 For day-to-day radio usage, see [Radio operation](./Radio-operation). For scan-related features, see [Scanning](./Scanning).
 
@@ -27,16 +27,16 @@ For day-to-day radio usage, see [Radio operation](./Radio-operation). For scan-r
 
 ## AirCopy
 
-AirCopy transfers memory banks and settings between compatible radios. `v6.0.0` added acknowledged blocks, retries, duplicate handling, and `All (Mem+Set)`. `v6.1.0` adds multi-block frames, comparison and skipping of identical blocks, cable transport, and protected external-Flash cloning in the Transfer edition.
+AirCopy transfers memory banks and settings between compatible radios. In v7 it is a `Service` feature and includes radio transfer, cable transport, comparison/skipping of identical blocks, and protected external-Flash cloning.
 
 See [AirCopy](./AirCopy) for edition availability, controls, protocol compatibility, radio transfers, `CABLE COPY`, and `Flash 2M` safety information.
 
 ## Multiboot, Multiconfig, and overlay apps
 
-`v6.0.0` adds two larger platforms documented separately:
+Two larger platforms are documented separately:
 
 * [Multiboot and Multiconfig](./Multiboot-and-Multiconfig) explains `Main` plus four firmware slots, the startup selector, independent configuration banks, `SetCfg`, and UV Studio slot management.
-* [Overlay apps](./Overlay-apps) explains the experimental Labs-only `.app` platform, installation through UV Studio, the `F + 7` launcher, compatibility checks, and app development.
+* [Overlay apps](./Overlay-apps) explains Fusion's 64-slot `.app` platform, installation through UV Studio, the `F + 7` launcher, compatibility checks, and app development.
 
 ## BEAM transfer mode
 
@@ -58,11 +58,11 @@ See [Button functions](./Button-functions#beam-action) for the shortcut-level de
 
 ## FoxHunt
 
-[FoxHunt](./Fox-Hunt) is a receive-only signal-strength and direction-finding application. Since `v6.0.0`, it has its own `FOX HUNT` shortcut action. It is resident in FieldOps and available as an installable overlay app in Labs.
+[FoxHunt](./Fox-Hunt) is a receive-only signal-strength and direction-finding application. In v7 it is an installable Fusion overlay app and can advertise the `FOX HUNT` shortcut action.
 
 ## Beacon
 
-[Beacon](./Beacon) is a separate ARDF-style Morse transmitting application with its own `BEACON` shortcut action and safety requirements. It is resident in FieldOps and available as a separate installable overlay app in Labs.
+[Beacon](./Beacon) is a separate ARDF-style Morse transmitting application with its own `BEACON` shortcut action and safety requirements. In v7 it is installed as a Fusion overlay app.
 
 ## RF log
 
@@ -108,7 +108,7 @@ The RescueOps feature has been specifically developed to integrate into a commun
 
 The RescueOps flashlight action cycles through off, fixed, blinking, and SOS behavior when pressed repeatedly. Starting with `v6.1.0`, if the flashlight has remained active for at least approximately `2.5 seconds` since the previous press, the next press turns it off directly instead of continuing to the next pattern. This makes a later single press a predictable off control while preserving rapid pattern selection.
 
-In the official `v6.0.0` family, RescueOps is included in `FieldOps` and `Labs`. AirCopy is a separate capability provided by `Transfer` and `Labs`; enabling RescueOps does not by itself enable AirCopy.
+In v7, RescueOps is included in `Fusion`. AirCopy is a separate `Service` capability; enabling RescueOps does not by itself enable AirCopy.
 
 ### Usage
 
@@ -137,10 +137,10 @@ Once in RescueOps mode, each normal startup keeps the transceiver in this mode. 
 
 ## Game
 
-This firmware includes a small breakout game.
+The Fusion app catalog includes a small Breakout game and several other games.
 
-* In builds without overlay apps, press `F+7` to start the resident game.
-* In the `Labs` edition, `F+7` opens the [overlay-app launcher](./Overlay-apps); install and select `Breakout` or another game there.
+* In `Fusion`, press `F+7` to open the [overlay-app launcher](./Overlay-apps), then install and select `Breakout` or another game.
+* `Service` does not include the app launcher or a resident game.
 * To exit, press `EXIT`
 * You can pause the game with `M`
 * Move the paddle using `4` or `UP` to go left, and `0` or `DOWN` to go right
@@ -161,10 +161,10 @@ It provides the radio's browser-based viewing, control, maintenance, and recover
 * virtual UV-K1 and UV-K5 keypads with supported short and long presses
 * compatible RF-log streaming, analytics, and CSV export
 * firmware flashing from stable edition catalogs or a local file
-* Multiboot firmware-slot and Labs overlay-app management
+* Multiboot firmware-slot/asset management and Fusion overlay-app management
 * calibration backup and restore
 * custom boot-logo upload and download
-* in `v1.6.0`, Labs-only external-Flash backup/restore and guided factory-software recovery
+* Service-only external-Flash backup/restore and guided factory-software recovery
 
 It uses `Web Serial` and runs locally in a compatible desktop browser without an installation, server, or account.
 
@@ -175,7 +175,7 @@ See [UV Studio](./UV-Studio) for version status, edition requirements, radio mod
 
 ## Resume Mode
 
-Your transceiver will restart in the same state it was in before being turned off. So, if it was in Bandscope mode, listening to FM broadcast, or scanning, it will automatically resume that state upon the next startup.
+Your transceiver will restart in the same state it was in before being turned off. If it was in Bandscope mode, listening to FM broadcast, scanning, or running a Fusion overlay app, it can resume that state at the next normal startup. Hold `EXIT` while powering on to bypass overlay-app resume and start on the main screen.
 
 ## TX on all bands
 

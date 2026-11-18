@@ -7,16 +7,16 @@ Beacon is a transmitting ARDF-style Morse application. It repeatedly sends a sel
 
 Since `v6.0.0`, Beacon and [FoxHunt](./Fox-Hunt) are separate applications and separate programmable actions. Beacon does not open through FoxHunt.
 
-Beacon is resident in the `FieldOps` edition. In `Labs`, install the `Beacon` overlay app with [UV Studio](./UV-Studio#apps-labs). The `BEACON` shortcut launches the resident application or the matching installed overlay app, depending on the edition.
+In v7, install the `Beacon` overlay app in Fusion with [UV Studio](./UV-Studio#apps). The `BEACON` shortcut launches the matching installed app. Beacon is not included in Service.
 
 > [!WARNING]
-> Beacon transmits as soon as you press `PTT` or `M` on its `READY` screen. Before starting it, verify the active TX VFO, frequency, power, antenna, `F Lock`, `TXLock`, callsign and identification requirements, duty cycle, and local regulations. Do not leave an unattended beacon transmitting where autonomous or periodic transmissions are prohibited.
+> Beacon transmits when you press `M` on its `READY` screen. `PTT` is ignored deliberately. Before starting it, verify the active TX VFO, frequency, power, antenna, `F Lock`, `TXLock`, callsign and identification requirements, duty cycle, and local regulations. Do not leave an unattended beacon transmitting where autonomous or periodic transmissions are prohibited.
 
 ## Starting Beacon
 
-Assign `BEACON` to `F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, or `M Long`, then trigger that shortcut. In Labs you can also launch `Beacon` from the `F + 7` app selector.
+Assign `BEACON` to `F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, or `M Long`, then trigger that shortcut. You can also launch `Beacon` from Fusion's `F + 7` app selector.
 
-Beacon never transmits at launch: it opens on a `READY` screen where every setting can be checked and changed. Press `PTT` or `M` to start the cycle with its first `TX` window.
+Beacon never transmits at launch: it opens on a `READY` screen where every setting can be checked and changed. Press `M` to start the cycle with its first `TX` window.
 
 ![Beacon transmit-cycle screen](https://github.com/user-attachments/assets/000a4e9e-f89b-421d-a011-103d96467efd)
 
@@ -44,16 +44,16 @@ For classic five-fox timing, use `TX = 60 s` and `IDLE = 240 s`.
 
 | Mode | Behavior |
 | --- | --- |
-| `TONE` | Keeps the FM carrier active for the complete TX window and keys the `1000 Hz` tone |
-| `CARR` | Keys the carrier and tone together for each Morse element, so the signal disappears in the gaps |
+| `F2A` | Keeps the FM carrier active for the complete TX window and keys the `1000 Hz` tone |
+| `A1A` | Mutes all modulation and smoothly keys the carrier for each Morse element |
 
-`TONE` is the cleaner default. `CARR` more closely reproduces carrier-interrupted ARDF transmitters, but direct carrier keying can produce small clicks and additional spectral spread.
+`F2A` is the audible FM/MCW default. `A1A` is keyed-carrier Morse and uses the app's crystal-correction setting to improve frequency accuracy.
 
-Every burst now begins with a `600 ms` silent-carrier lead-in before the configured `TX` window starts. This gives a receiving squelch, tone decoder, or repeater time to open without losing the beginning of the identifier. In `CARR` mode, the carrier remains continuous for this lead-in and returns to carrier-interrupted keying for the Morse message.
+Every burst begins with a `600 ms` lead-in before the configured `TX` window starts. F2A keeps a muted carrier active during it; A1A keeps the TX link down before the first keyed element.
 
 ## TX power
 
-Key `5` sets Beacon's own transmit power, shown next to the `TX` duration: `USER` (the level chosen in `SetPwr`), `LOW1` to `LOW5`, `MID`, or `HIGH`, computed from the radio's calibration like the VFO setting. The VFO keeps its own power: Beacon's level applies only to its bursts, and a change made during a burst applies from the next one. On its first launch, Beacon starts on the VFO's power. On a firmware without this service (`v6.3.0` and earlier), key `5` and the power tag are absent and Beacon transmits at the VFO's power.
+Key `5` sets Beacon's own transmit power, shown next to the `TX` duration: `USER` (the level chosen in `SetPwr`), `LOW1` to `LOW5`, `MID`, or `HIGH`, computed from the radio's calibration like the VFO setting. The VFO keeps its own power: Beacon's level applies only to its bursts, and a change made during a burst applies from the next one. On its first launch, Beacon starts on the VFO's power.
 
 ## Controls
 
@@ -62,10 +62,12 @@ Key `5` sets Beacon's own transmit power, shown next to the `TX` duration: `USER
 | `1` | Cycle the `TX` duration; hold to keep stepping |
 | `2` | Cycle the `IDLE` duration; hold to keep stepping |
 | `3` | Cycle the identifier |
-| `4` | Toggle `TONE` / `CARR` |
+| `4` | Toggle `F2A` / `A1A` |
 | `5` | Cycle the TX power |
-| `F`, then `1`, `2`, `3`, `4`, or `5` | Step the corresponding setting backwards (`1` and `2` held: keep stepping backwards) |
-| `PTT` or `M` on the `READY` screen | Start the transmit cycle |
+| `6` | Increase A1A crystal correction by one BK4829 step |
+| `F`, then `1`–`6` | Step the corresponding setting backwards (`1` and `2` held: keep stepping backwards) |
+| `M` on the `READY` screen | Start the transmit cycle |
+| `PTT` | Ignored; it never starts Beacon |
 | hold `F` for about 0.5 seconds | Lock or unlock all Beacon controls |
 | `M` during TX | Stop the current transmission and begin a fresh idle interval |
 | `M` while idle | Restart the full idle countdown |
@@ -75,7 +77,7 @@ Before every burst, Beacon checks the normal TX-frequency restrictions, per-chan
 
 ## Saved settings
 
-Beacon saves its identifier, `TX` duration, `IDLE` duration, `TONE` / `CARR` mode, and TX power. These settings are restored at the next launch. The resident FieldOps settings are included in an AirCopy `Settings` transfer; the Labs overlay uses its tagged per-app configuration, which UV Studio preserves across an in-place app update. The temporary application lock is not saved.
+Beacon saves its identifier, `TX` duration, `IDLE` duration, `F2A` / `A1A` mode, TX power, and crystal correction. Fusion keeps them in tagged per-app configuration, which UV Studio preserves across an in-place app update. The temporary application lock is not saved.
 
 ## Related pages
 

@@ -3,9 +3,9 @@
 
 # CW Keyer
 
-This page documents the `CW Keyer` overlay application for the experimental `Labs` edition. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps-labs), then launch it from `F + 7`.
+This page documents the `CW Keyer` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
-`CW Keyer` sends manually keyed A1A-style carrier Morse on the selected transmit VFO. In firmware `v6.3.0`, this app uses only `PTT` and the radio's `SIDE1` / `SIDE2` keys. Passive straight keys and paddles connected through USB-C are now handled by the separate [CW USB](./App-CW-USB) app.
+`CW Keyer` sends manually keyed A1A-style carrier Morse on the selected transmit VFO. It uses only `PTT` and the radio's `SIDE1` / `SIDE2` keys. Passive straight keys and paddles connected through USB-C are handled by the separate [CW USB](./App-CW-USB) app.
 
 The VFO must use FM, although the over-the-air signal is an unmodulated carrier rather than FM audio. A receiving station therefore needs CW or SSB mode to hear a tone; an FM receiver only hears its squelch open and close.
 
@@ -47,7 +47,7 @@ Transmission is refused and `TX OFF` is shown if the VFO is not in FM, the resid
 
 ## Upgrading from earlier CW Keyer builds
 
-Updating CW Keyer in place preserves its tagged settings, but `v6.3.0` no longer reads USB-C contacts. If you used the former USB input, keep/update CW Keyer in its existing slot and install CW USB in another slot. CW USB starts with separate defaults; copy important values manually, especially `XTAL`.
+Updating CW Keyer in place preserves its tagged settings. If you used the old combined USB input in a pre-v6.3 app, keep/update CW Keyer in its existing slot and install CW USB in another slot. CW USB starts with separate defaults; copy important values manually, especially `XTAL`.
 
 ## Related pages
 
@@ -56,5 +56,5 @@ Updating CW Keyer in place preserves its tagged settings, but `v6.3.0` no longer
 * [CW Trainer](./App-CW-Trainer)
 * [Application catalog](./Overlay-applications)
 * [Installing and managing overlay apps](./Overlay-apps)
-* [UV Studio](./UV-Studio#apps-labs)
+* [UV Studio](./UV-Studio#apps)
 * [Recent changes](./Recent-changes)

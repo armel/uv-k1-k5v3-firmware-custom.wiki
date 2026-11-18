@@ -3,7 +3,7 @@
 
 # AF Scope
 
-This page documents the `AF Scope` overlay application for the experimental `Labs` edition in firmware `v6.3.0` or newer. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps-labs), then launch it from `F + 7`.
+This page documents the `AF Scope` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 `AF Scope` examines the demodulated audio produced by the BK4829 receiver. It is an audio oscilloscope and steady-tone tuner, not an RF spectrum analyzer: its signal path is antenna → BK4829 demodulator → audio output → PA4 ADC. Use [Spectrum3D](./App-Spectrum3D) to inspect a swept RF range.
 

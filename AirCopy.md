@@ -3,13 +3,13 @@
 
 # AirCopy
 
-AirCopy transfers memory channels and radio settings between compatible radios. It uses FSK over the air and, starting with `v6.1.0`, can also use a direct serial cable connection.
+AirCopy transfers memory channels and radio settings between compatible radios. It can use FSK over the air or a direct serial cable connection.
 
 > [!IMPORTANT]
-> AirCopy is included in the `Transfer` and `Labs` editions. It is not part of the standard `Fusion` or `FieldOps` editions.
+> In firmware `v7.0.0`, AirCopy is included in the `Service` edition. It is not part of `Fusion`. The old `Transfer` and `Labs` names apply only to archived v6 builds.
 
 > [!WARNING]
-> AirCopy is not intended to make unlike firmware layouts compatible. Use the same firmware generation on both radios and select the same data section on the sender and receiver. The optimized `v6.1.0` protocol is not wire-compatible with earlier AirCopy versions.
+> AirCopy is not intended to make unlike firmware layouts compatible. Both radios must run the same firmware version and select the same data section. The current wire format is not compatible with earlier AirCopy protocols.
 
 ## Starting AirCopy
 
@@ -38,7 +38,7 @@ Then start the target before the source:
 1. On the sending radio, press `M`.
 1. Wait for `AIR COPY OK` on both radios.
 
-Each memory selection transfers `128` channels, including channel names and attributes. `Settings` includes radio settings, scan-list names, the VFO area used by `ScnRng`, the `MIX` scan-list selection, and the saved FoxHunt and Beacon preferences. `All (Mem+Set)` transfers all eight memory banks and Settings in one run.
+Each memory selection transfers `128` channels, including channel names and attributes. `Settings` includes compatible radio settings, scan-list names, the VFO area used by `ScnRng`, and the `MIX` scan-list selection. Fusion app settings are separate and are not part of this Service-edition transfer. `All (Mem+Set)` transfers all eight memory banks and Settings in one run.
 
 ![AirCopy transfer screen](https://github.com/user-attachments/assets/93307d28-c2e2-4fe3-8bae-fad7f6e817ad)
 
@@ -66,13 +66,13 @@ The progress gauge distinguishes data that was already identical from data that 
 
 ### Cable Copy
 
-The `Transfer` edition adds `CABLE COPY` over UART. On the ready screen, press `* SCAN` to switch between radio and cable transport. Cable mode uses the same comparison, acknowledgement, retry, and selection checks as radio mode, but does not use an RF frequency.
+The `Service` edition provides `CABLE COPY` over UART. On the ready screen, press `* SCAN` to switch between radio and cable transport. Cable mode uses the same comparison, acknowledgement, retry, and selection checks as radio mode, but does not use an RF frequency.
 
 The implementation raises the serial rate for the transfer and restores the normal rate afterward. Both radios must run matching cable-copy firmware and use a compatible direct serial connection.
 
 ### External-Flash cloning
 
-When `CABLE COPY` is active in the `Transfer` edition, an additional `Flash 2M` selection can clone the radio's external Flash. It compares `4 KiB` sectors by CRC32 and writes only different sectors. The device-specific calibration sector is deliberately excluded.
+When `CABLE COPY` is active in the `Service` edition, an additional `Flash 2M` selection can clone the radio's external Flash. It compares `4 KiB` sectors by CRC32 and writes only different sectors. The device-specific calibration sector is deliberately excluded.
 
 > [!WARNING]
 > External-Flash cloning can replace firmware slots, configuration banks, apps, logs, logos, and other shared external-Flash data on the receiving radio. Back up important data first, verify the direction carefully, and do not disconnect or power off either radio during the operation.

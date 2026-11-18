@@ -3,7 +3,7 @@
 
 # Sig Finder
 
-This page documents the `Sig Finder` overlay application for the experimental `Labs` edition. Version `1.9` requires firmware `v6.3.0` or newer with overlay API level 3. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps-labs), then launch it from `F + 7`.
+This page documents the `Sig Finder` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 > [!NOTE]
 > Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1. In the controls below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
@@ -21,12 +21,19 @@ Select the signal on the receive VFO before launching the app: use AM for a `121
 | `4` | Toggle automatic attenuation |
 | `5` / `F`, then `5` | Change the FOLLOW peak-decay rate (`0.5`, `1`, `2`, or `4 dB/s`) |
 | `6` | Keep the backlight on or restore its normal timeout |
+| `7` | Turn plain-text signal output over USB-C serial on/off |
 | `M` | Reset the peak; in SWEEP mode, start a new sweep |
 | Hold `F` | Lock or unlock the application keypad |
 | `EXIT` | Exit while the keypad is unlocked; when opened by EPIRB 406, restore its VFO and return to it |
 | hold `EXIT` | After an EPIRB 406 hand-off, restore its VFO and return to the normal radio screen |
 
-Audio off and listen modes can detect a distress-homer sweep; proximity-beep mode cannot because it mutes the received audio between beeps. Mode, audio, attenuation, automatic attenuation, decay rate, and backlight setting are saved.
+Audio off and listen modes can detect a distress-homer sweep; proximity-beep mode cannot because it mutes the received audio between beeps. Mode, audio, attenuation, automatic attenuation, decay rate, backlight, and serial-output settings are saved.
+
+## USB-C serial output
+
+Key `7` sends about 15 plain-text samples per second while a host has the serial port open. Each line contains a counter, current and peak dBm, attenuator step, and `F`/`S` for FOLLOW or SWEEP. The status bar shows `U` while sending, `H` when no host is open, `W` when the host is not consuming data, or `N` when the firmware has no app serial service.
+
+Most phones need an OTG adapter and a USB-A to USB-C cable; a plain USB-C to USB-C cable usually does not connect the radio. The cable can raise the RF noise floor, so compare weak-signal performance with and without it. UV Studio screen mirroring resumes after Sig Finder releases the serial port on exit.
 
 ## Return to EPIRB 406
 
@@ -43,6 +50,6 @@ On a normal `EXIT`, Sig Finder restores that VFO and reopens EPIRB 406. A long `
 * [EPIRB 406](./App-EPIRB-406)
 * [Application catalog](./Overlay-applications)
 * [Installing and managing overlay apps](./Overlay-apps)
-* [UV Studio](./UV-Studio#apps-labs)
+* [UV Studio](./UV-Studio#apps)
 * [Recent changes](./Recent-changes)
 

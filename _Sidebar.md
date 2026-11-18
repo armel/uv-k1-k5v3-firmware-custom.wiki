@@ -22,6 +22,11 @@
 * [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
 * [Overlay apps](./Overlay-apps)
   * [Application catalog](./Overlay-applications)
+  * [ChannelBook](./App-ChannelBook)
+  * [CW Mem](./App-CW-Mem)
+  * [CW Mem Edit](./App-CW-Mem-Edit)
+  * [CW QSO Auto](./App-CW-QSO-Auto)
+  * [Scan 406](./App-Scan-406)
   * [Writing an overlay app](./Writing-an-overlay-app)
 
 ## Reference

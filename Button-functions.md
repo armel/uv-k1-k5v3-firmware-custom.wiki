@@ -15,7 +15,7 @@ In many cases, the long press duplicates the `F+` action, but some buttons have 
 * `F+` means: press `F #`, then press the target button
 * navigation labels may be `UP` / `DOWN` or `LEFT` / `RIGHT`, depending on the model and `SetNav`
 * the programmable shortcuts are listed in [Custom button functions](#custom-button-functions)
-* introduced in Fusion `v5.9.0` and available in the current v6 editions, pressing `F` and then **holding** a side button opens the [side-key action picker](#side-key-action-picker)
+* pressing `F` and then **holding** a side button opens the [side-key action picker](#side-key-action-picker)
 
 ## Front keypad
 
@@ -56,8 +56,8 @@ In many cases, the long press duplicates the `F+` action, but some buttons have 
 * long press - same
 ### `7 VOX`
 * `F+`
-  * in the `Labs` edition - opens the [overlay-app launcher](./Overlay-apps)
-  * in builds with the resident game and no overlay-app loader - starts Breakout
+  * in `Fusion` - opens the [overlay-app launcher](./Overlay-apps)
+  * in `Service` - no app launcher is available
 * long press - turns VOX mode on/off when VOX is enabled
 ### `8 R`
 * `F+` - enables manual backlight management and switches the backlight on or off
@@ -169,10 +169,12 @@ Available functions:
 * POWER HIGH - temporarily switch to the maximum power of `5 W`
 * REMOVE OFFSET - temporarily remove the offset of a memory channel, if present
 * BEAM - opens BEAM transfer mode, when enabled in the build. BEAM can send the current VFO/memory-channel settings to another radio or receive settings from another radio.
-* FOX HUNT - opens the receive-only direction-finding application, when resident or available as an installed Labs app.
-* BEACON - opens the independent Morse beacon application, when resident or available as an installed Labs app.
+* FOX HUNT - opens the receive-only direction-finding application when the matching Fusion app is installed.
+* BEACON - opens the independent Morse beacon application when the matching Fusion app is installed.
 * TONE CALL - launches the compatible installed ToneCall overlay app. It appears as `N/A` until the app is installed.
 * RF LOG - opens the RX/TX history log, when enabled in the build. The log shows recent receive, monitor, and transmit sessions stored in external flash.
+
+In Fusion, `BEAM`, `FOX HUNT`, `BEACON`, and `TONE CALL` launch matching installed apps and show `N/A` when none is compatible. In Service, BEAM is resident; the other app-only actions remain unavailable.
 
 ### BEAM action
 
@@ -190,9 +192,9 @@ In BEAM mode:
 
 ### TONE CALL action
 
-Starting with `v6.2.0`, install a compatible `ToneCall` app in Labs, assign `TONE CALL` to one of the customizable shortcuts, then trigger that shortcut to open the app directly. The action is marked `N/A` while no compatible app advertises it, and triggering it then gives the normal double error beep. ToneCall also remains available from the `F + 7` app launcher; on older Labs firmware that does not know the action, use the launcher.
+Install a compatible `ToneCall` app in Fusion, assign `TONE CALL` to one of the customizable shortcuts, then trigger that shortcut to open the app directly. The action is marked `N/A` while no compatible app advertises it, and triggering it then gives the normal double error beep. ToneCall also remains available from the `F + 7` app launcher.
 
-The saved action ID is shared by every `v6.2.0` edition, even though only Labs can run the overlay app. If a configuration bank containing `TONE CALL` is selected while Fusion, FieldOps, or Transfer is running, the menu keeps and displays `TONE CALL` with the `N/A` badge; it must not replace the saved value with `NONE`. Returning to Labs therefore restores the same shortcut assignment. This is the same cross-edition behavior used by the other edition-specific actions.
+The saved action ID is shared between configuration banks and editions. If a bank containing `TONE CALL` is opened in Service, the menu keeps the assignment but displays it with the `N/A` badge. Returning to Fusion with the app installed restores the same shortcut.
 
 ToneCall stores four user-defined presets of up to eight digits in `ZVEI-1`, `ZVEI-2`, `CCIR-1`, or `CCIR-2`. Select a preset and press `M` or `PTT` to send it with the current channel's normal TX frequency, power, and CTCSS/DCS setting. The app then listens on that channel for an acknowledgement. See [ToneCall](./App-ToneCall) for setup, editing, operating rules, and warnings.
 
@@ -205,6 +207,8 @@ In Fox Hunt mode:
 * `1` toggles between the S-meter staircase and recent signal-history graph
 * `2` cycles between silent, Geiger-style beep, and received-station audio
 * `3` cycles through `ATT 0`, `ATT 6`, `ATT 15`, `ATT 27`, `BYP`, and `BYP+`
+* `4` switches between `F2A` and `A1A` beacon audio/keying modes
+* `6` adjusts crystal correction while using `A1A`
 * `UP` / `DOWN` changes the receiver attenuation directly
 * `M` resets the peak, minimum, and signal-trend references
 * holding `F` for approximately 0.5 seconds locks or unlocks the FoxHunt controls; attenuation arrows remain available while locked
@@ -214,9 +218,9 @@ See [FoxHunt](./Fox-Hunt) for the screen readings, gain settings, controls, and 
 
 ### BEACON action
 
-Assign `BEACON` to one of the customizable shortcuts, then trigger that shortcut to start the independent Beacon application. Beacon starts its first transmission immediately.
+Assign `BEACON` to one of the customizable shortcuts, then trigger that shortcut to open the independent Beacon application in `READY`. Only `M` starts the first transmission; `PTT` is deliberately ignored.
 
-Keys `1`, `2`, `3`, and `4` adjust the TX window, silent interval, fox identifier, and keying mode (`TONE` / `CARR`). Holding `F` for approximately 0.5 seconds locks or unlocks all Beacon controls, including during an active transmission. `M` stops the current transmission and starts a fresh idle interval; `EXIT` stops safely and leaves Beacon.
+Keys `1`, `2`, `3`, and `4` adjust the TX window, silent interval, fox identifier, and keying mode (`F2A` / `A1A`). Key `5` selects transmit power and key `6` adjusts A1A crystal correction. Holding `F` for approximately 0.5 seconds locks or unlocks all Beacon controls, including during an active transmission. `M` stops the current transmission and starts a fresh idle interval; `EXIT` stops safely and leaves Beacon.
 
 See [Beacon](./Beacon) for identification, timing, transmit protections, saved settings, and safety information.
 

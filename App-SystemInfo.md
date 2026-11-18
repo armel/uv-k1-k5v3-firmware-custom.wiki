@@ -3,12 +3,12 @@
 
 # SystemInfo
 
-This page documents the `SystemInfo` overlay application for the experimental `Labs` edition. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps-labs), then launch it from `F + 7`.
+This page documents the `SystemInfo` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 > [!NOTE]
 > Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1. In the controls below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
 
-`SystemInfo` is a read-only diagnostic viewer for the running Labs firmware and radio. It presents a smoothly scrolling report organized into seven sections:
+`SystemInfo` is a read-only diagnostic viewer for the running Fusion firmware and radio. It presents a smoothly scrolling report organized into seven sections:
 
 | Section | Information shown |
 | --- | --- |
@@ -32,6 +32,6 @@ Battery, uptime, temperature, and live memory values refresh while they are visi
 * [Menu](./Menu)
 * [Application catalog](./Overlay-applications)
 * [Installing and managing overlay apps](./Overlay-apps)
-* [UV Studio](./UV-Studio#apps-labs)
+* [UV Studio](./UV-Studio#apps)
 * [Recent changes](./Recent-changes)
 

@@ -3,7 +3,7 @@
 
 # ATIS DSC RX
 
-This page documents the `ATIS DSC RX` overlay application for the experimental `Labs` edition in firmware `v6.3.0` or newer. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps-labs), then launch it from `F + 7`.
+This page documents the `ATIS DSC RX` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 `ATIS DSC RX` is a receive-only decoder for VHF Digital Selective Calling on marine channel 70. It can display distress alerts, distress acknowledgements/relays, urgency, safety, routine, and test calls, including the transmitting MMSI and country, destination, telecommand/proposed channel, and—when carried by a distress call—the nature, UTC time, and position.
 

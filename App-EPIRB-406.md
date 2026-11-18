@@ -3,7 +3,7 @@
 
 # EPIRB 406
 
-This page documents the `EPIRB 406` overlay application for the experimental `Labs` edition. Version `3.0` requires firmware `v6.3.0` or newer with overlay API level 3. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps-labs), then launch it from `F + 7`.
+This page documents the `EPIRB 406` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 > [!NOTE]
 > Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1. In the controls below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
@@ -30,7 +30,7 @@ The five most recent decoded messages are kept in RAM, newest first. The fixed h
 
 The speaker is off by default and is not required for decoding: the app continues sampling the receiver's audio signal internally while the speaker is muted. The message history is lost when the app exits. The tuning offset is also temporary and exists only while the app is running. The display remains lit while waiting for bursts, and frames with invalid BCH data are identified rather than silently presented as valid messages.
 
-Every decoded message plays three `1536 Hz` alert beeps, even when monitoring audio is muted. They occur after the burst and finish within the normal re-arm interval, well before the next transmission from a real first-generation beacon. In `v2.7`, the speaker amplifier is switched off before the receiver is restored after these beeps, removing the loud return-to-RX click heard in the previous build.
+Every decoded message plays three `1536 Hz` alert beeps, even when monitoring audio is muted. The flashlight then blinks until a key acknowledges the decode; that first key does nothing else. Reception continues while the lamp blinks, and the lamp is switched off when the app exits.
 
 ## Homing with Sig Finder
 
@@ -55,6 +55,6 @@ Nothing happens when the selected message contains no position or when a compati
 * [Sig Finder](./App-Sig-Finder)
 * [Application catalog](./Overlay-applications)
 * [Installing and managing overlay apps](./Overlay-apps)
-* [UV Studio](./UV-Studio#apps-labs)
+* [UV Studio](./UV-Studio#apps)
 * [Recent changes](./Recent-changes)
 

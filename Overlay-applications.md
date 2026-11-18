@@ -3,14 +3,14 @@
 
 # Overlay applications
 
-This page is the catalog for applications available in the `Labs` edition. Each application now has a focused documentation page. For installation, compatibility, updates, and app management, see [Overlay apps](./Overlay-apps).
+This page is the catalog for applications available in the `Fusion` edition of firmware `v7.0.0`. Each application has a focused documentation page. For installation, compatibility, updates, and app management, see [Overlay apps](./Overlay-apps).
 
 > [!NOTE]
 > Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1.
 
 ## Starting an application
 
-1. Install a compatible `.app` file with [UV Studio](./UV-Studio#apps-labs).
+1. Install a compatible `.app` file with [UV Studio](./UV-Studio#apps).
 1. From the normal radio screen, press `F`, then `7 VOX`.
 1. Select an installed application with the navigation keys.
 1. Press `M` to launch it.
@@ -33,6 +33,9 @@ Applications are grouped by their primary purpose below. Availability depends on
 | [`CW Keyer`](./App-CW-Keyer) | Send manually keyed carrier Morse with PTT or the radio's side keys |
 | [`CW USB`](./App-CW-USB) | Use a passive USB-C straight key or paddle with deliberate transmitter arming |
 | [`CW Trainer`](./App-CW-Trainer) | Practise Morse locally with free keying, receive exercises, and listen-then-repeat scoring |
+| [`CW Mem`](./App-CW-Mem) | Send nine stored Morse messages from CW Keyer or CW USB |
+| [`CW Mem Edit`](./App-CW-Mem-Edit) | Edit the callsign and custom messages used by CW Mem |
+| [`CW QSO Auto`](./App-CW-QSO-Auto) | Send and repeat up to 16 personalized Morse messages |
 | [`SSTV`](./App-SSTV) | Send the boot logo and receive monochrome SSTV pictures in 14 modes |
 | [`Spectrum3D`](./App-Spectrum3D) | Live radio spectrum displayed as a scrolling 3D ridge-line landscape |
 
@@ -42,6 +45,7 @@ Applications are grouped by their primary purpose below. Availability depends on
 | --- | --- |
 | [`Beam`](./App-Beam) | Transfer one channel configuration between compatible radios over the air |
 | [`EPIRB 406`](./App-EPIRB-406) | Receive and decode first-generation Cospas-Sarsat 406 MHz beacon messages |
+| [`Scan 406`](./App-Scan-406) | Scan all assigned 406 MHz distress-beacon channels and hand detected bursts to EPIRB 406 |
 | [`ACARS RX`](./App-ACARS-RX) | Receive and browse VHF ACARS aircraft data-link messages |
 | [`AIS RX`](./App-AIS-RX) | Receive AIS 1 or AIS 2 vessel reports and display identity, position, movement, and voyage data |
 | [`ATIS DSC RX`](./App-ATIS-DSC-RX) | Receive marine VHF DSC calls on channel 70, including distress, urgency, safety, routine, and test calls |
@@ -64,6 +68,7 @@ Applications are grouped by their primary purpose below. Availability depends on
 | Application | Purpose |
 | --- | --- |
 | [`SystemInfo`](./App-SystemInfo) | Inspect firmware, hardware, battery, memory, and channel statistics |
+| [`ChannelBook`](./App-ChannelBook) | Browse the active Multiconfig bank by scan list, name, or memory-number range |
 | [`Flash Map`](./App-Flash-Map) | Inspect the external-Flash layout and the names stored in firmware and app slots |
 | [`Resistor`](./App-Resistor) | Calculate resistance, tolerance, and temperature coefficient from 3–6 colour bands |
 | [`AF Scope`](./App-AF-Scope) | View demodulated receive audio as an oscilloscope or steady-tone tuner |
@@ -112,6 +117,10 @@ Direction-finding aid with relative signal feedback and distress-homer detection
 ## EPIRB 406
 
 Receive and decode first-generation Cospas-Sarsat 406 MHz beacon messages. See [EPIRB 406 documentation](./App-EPIRB-406).
+
+## Scan 406
+
+Scan all assigned 406 MHz distress-beacon channels and hand detected first-generation bursts to EPIRB 406. See [Scan 406 documentation](./App-Scan-406).
 
 ## ACARS RX
 
@@ -193,6 +202,18 @@ Send manually keyed carrier Morse with a passive USB-C straight key or paddle. S
 
 Practise Morse locally with free keying, receive exercises, and listen-then-repeat scoring. See [CW Trainer documentation](./App-CW-Trainer).
 
+## CW Mem
+
+Send nine stored Morse messages from CW Keyer or CW USB. See [CW Mem documentation](./App-CW-Mem).
+
+## CW Mem Edit
+
+Edit the callsign and custom messages used by CW Mem. See [CW Mem Edit documentation](./App-CW-Mem-Edit).
+
+## CW QSO Auto
+
+Send and repeat up to 16 personalized Morse messages. See [CW QSO Auto documentation](./App-CW-QSO-Auto).
+
 ## SSTV
 
 Send the boot logo and receive monochrome SSTV pictures in 14 modes. See [SSTV documentation](./App-SSTV).
@@ -200,6 +221,10 @@ Send the boot logo and receive monochrome SSTV pictures in 14 modes. See [SSTV d
 ## SystemInfo
 
 Inspect firmware, hardware, battery, memory, and channel statistics. See [SystemInfo documentation](./App-SystemInfo).
+
+## ChannelBook
+
+Browse the active Multiconfig bank by scan list, name, or memory-number range. See [ChannelBook documentation](./App-ChannelBook).
 
 ## Flash Map
 
@@ -268,6 +293,6 @@ First-person raycasting maze shooter with textured walls and enemies. See [Hell 
 ## Related pages
 
 * [Overlay apps](./Overlay-apps)
-* [UV Studio](./UV-Studio#apps-labs)
+* [UV Studio](./UV-Studio#apps)
 * [Button functions](./Button-functions)
 * [Recent changes](./Recent-changes)

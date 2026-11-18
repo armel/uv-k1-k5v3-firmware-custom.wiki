@@ -3,7 +3,7 @@
 
 # AF Spectro
 
-This page documents the `AF Spectro` overlay application for the experimental `Labs` edition in firmware `v6.3.0` or newer. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps-labs), then launch it from `F + 7`.
+This page documents the `AF Spectro` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 `AF Spectro` analyzes the demodulated audio produced by the BK4829 receiver. It shows an audio spectrum or scrolling sonogram, peak hold, the strongest tones, two-tone level difference, and Bell 202 twist. It is not an RF spectrum analyzer and does not replace [Spectrum3D](./App-Spectrum3D).
 

@@ -7,11 +7,11 @@ FoxHunt is a receive-only signal-strength application for Amateur Radio Directio
 
 Since `v6.0.0`, FoxHunt and [Beacon](./Beacon) are separate applications and separate programmable actions. FoxHunt does not transmit and does not switch into Beacon.
 
-FoxHunt is resident in the `FieldOps` edition. In `Labs`, install the `FoxHunt` overlay app with [UV Studio](./UV-Studio#apps-labs). The `FOX HUNT` shortcut launches the resident application or the matching installed overlay app, depending on the edition.
+In v7, install the `FoxHunt` overlay app in Fusion with [UV Studio](./UV-Studio#apps). The `FOX HUNT` shortcut launches the matching installed app. FoxHunt is not included in Service.
 
 ## Starting FoxHunt
 
-Assign `FOX HUNT` to `F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, or `M Long`, then trigger that shortcut on the VFO you want to monitor. In Labs you can also launch `FoxHunt` from the `F + 7` app selector.
+Assign `FOX HUNT` to `F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, or `M Long`, then trigger that shortcut on the VFO you want to monitor. You can also launch `FoxHunt` from Fusion's `F + 7` app selector.
 
 > [!NOTE]
 > Navigation uses `UP` / `DOWN` on UV-K5 and `LEFT` / `RIGHT` on UV-K1. The active layout follows `SetNav`.
@@ -27,13 +27,15 @@ The signal scale runs from `S0` to `S9+40`. The main gauge can show either a 13-
 | `1` | Toggle the staircase and signal-history displays |
 | `2` | Cycle silent, Geiger-style beep, and received-station audio |
 | `3` | Cycle `ATT 0`, `ATT 6`, `ATT 15`, `ATT 27`, `BYP`, and `BYP+` |
+| `4` | Toggle between `F2A` and `A1A` receive modes |
+| `6` | Increase crystal correction in A1A mode |
 | navigation keys | Increase or decrease attenuation directly |
-| `F`, then `2` or `3` | Step the corresponding setting backwards |
+| `F`, then `2`, `3`, or `6` | Step the corresponding setting backwards |
 | `M` | Reset peak, minimum, and trend references |
 | hold `F` for about 0.5 seconds | Lock or unlock the FoxHunt controls |
 | `EXIT` | Exit FoxHunt |
 
-While locked, only the navigation keys for attenuation and another long press of `F` remain available.
+While locked, only the navigation keys for attenuation and another long press of `F` remain available. In A1A, station-audio mode uses the USB product detector; the signal meter itself remains based on RSSI.
 
 ## Direction-finding tips
 
@@ -47,7 +49,7 @@ While locked, only the navigation keys for attenuation and another long press of
 
 ## Saved settings
 
-FoxHunt saves its attenuation, gauge, and audio mode. These settings are restored at the next launch and are included in an AirCopy `Settings` transfer. The temporary application lock is not saved.
+FoxHunt saves its attenuation, gauge, audio mode, F2A/A1A receive mode, and crystal correction in its tagged app configuration. The temporary application lock is not saved.
 
 ## Related pages
 

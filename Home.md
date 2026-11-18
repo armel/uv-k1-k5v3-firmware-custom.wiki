@@ -5,11 +5,16 @@
 
 This firmware is a fork of the [F4HWN custom firmware](https://github.com/armel/uv-k5-firmware-custom). It extends the work originally done for the UV-K5 V1 (DP32G030 MCU) and adapts it to the newer UV-K1 and UV-K5 V3, which are based on the PY32F071 MCU. It is the result of joint work by [@muzkr](https://github.com/muzkr) and [@armel](https://github.com/armel). Many thanks also to [@mrkusypl](https://github.com/mrkusypl) for his valuable help, as well as to everyone who has contributed to the project from time to time.
 
-Starting with `v6.0.0`, the firmware is distributed in four official editions that share the same core but target different uses. `Fusion` is the recommended balanced edition for everyday use; `FieldOps` adds RescueOps, FoxHunt, and Beacon; `Transfer` adds AirCopy and Beam; and `Labs` adds the experimental overlay-app platform.
+Starting with `v7.0.0`, the firmware is distributed in two official editions:
+
+* `Fusion` is the normal edition for everyday use. It now includes the overlay-app platform that belonged to Labs in v6.x, plus RescueOps and the complete general-purpose feature set.
+* `Service` is the maintenance and radio-to-radio transfer edition. It adds AirCopy, cable copy, resident BEAM, and external-Flash service operations, but does not run overlay apps or RescueOps.
+
+The former `FieldOps`, `Transfer`, and `Labs` editions remain available only in the v6.x archives; they are not v7 editions.
 
 If you are new to the firmware, a good reading order is: [Getting started](./Getting-started), [Programming with CHIRP](./Programming-with-CHIRP) if you manage the radio from a computer, [Radio operation](./Radio-operation), [Scanning](./Scanning), [Menu](./Menu), then [Button functions](./Button-functions). If you prefer visual walkthroughs, see [Videos and tutorials](./Videos-and-tutorials).
 
-If you are upgrading from an earlier build, see [Recent changes](./Recent-changes) for the latest stable `v6.3.0` changes and the earlier `v6.2.0`, `v6.1.0`, and `v6.0.0` highlights.
+If you are upgrading from an earlier build, see [Recent changes](./Recent-changes) for the `v7.0.0` migration notes and the archived v6.x highlights. Version 7 also introduces per-firmware-slot assets, new selectable fonts, and a 64-slot overlay-app platform in Fusion.
 
 > [!WARNING]
 > THIS FIRMWARE HAS NO REAL BRAIN. PLEASE USE YOUR OWN.
@@ -21,9 +26,9 @@ If you are upgrading from an earlier build, see [Recent changes](./Recent-change
 ## Start here
 
 * New to the firmware: [Getting started](./Getting-started)
-* Upgrading from an earlier v5.x build: [Recent changes](./Recent-changes)
+* Upgrading from an earlier build: [Recent changes](./Recent-changes)
 * Prefer video walkthroughs: [Videos and tutorials](./Videos-and-tutorials)
-* Want to view or control the radio, flash firmware, manage Multiboot or Labs apps, back up calibration, inspect RF activity, or use the `v1.6.0` recovery tools: [UV Studio](./UV-Studio)
+* Want to view or control the radio, flash firmware and its assets, manage Multiboot or Fusion apps, back up calibration, inspect RF activity, or use the recovery tools: [UV Studio](./UV-Studio)
 * Want to program the radio from a computer: [Programming with CHIRP](./Programming-with-CHIRP)
 * Want to understand scanning: [Scanning](./Scanning#memory-channels-scanning)
 * Want to understand the status bar: [Radio operation](./Radio-operation#status-bar)
@@ -32,14 +37,17 @@ If you are upgrading from an earlier build, see [Recent changes](./Recent-change
 * Want to decode keyed-carrier Morse: [CW Decode](./App-CW-Decode)
 * Want to send manually keyed carrier Morse: [CW Keyer](./App-CW-Keyer)
 * Want to connect a passive USB-C straight key or paddle: [CW USB](./App-CW-USB)
+* Want reusable or automatic Morse messages: [CW Mem](./App-CW-Mem), [CW Mem Edit](./App-CW-Mem-Edit), or [CW QSO Auto](./App-CW-QSO-Auto)
 * Want to send a ZVEI or CCIR sequential call: [ToneCall](./App-ToneCall)
+* Want to browse the active memory bank by scan list or index: [ChannelBook](./App-ChannelBook)
+* Want to scan all assigned 406 MHz beacon channels: [Scan 406](./App-Scan-406)
 * Want to receive pager, AIS, marine DSC, inland-waterway ATIS, or radiosonde data: [POCSAG RX](./App-POCSAG-RX), [AIS RX](./App-AIS-RX), [ATIS DSC RX](./App-ATIS-DSC-RX), [ATIS RX](./App-ATIS-RX), [Sonde M10](./App-Sonde-M10), [Sonde M20](./App-Sonde-M20), [Sonde MRZ](./App-Sonde-MRZ), or [Sonde RS41](./App-Sonde-RS41)
 * Want to use APRSdroid or another KISS client through USB-C: [KISS TNC](./App-KISS-TNC)
 * Want to inspect demodulated receive audio: [AF Scope](./App-AF-Scope) and [AF Spectro](./App-AF-Spectro)
 * Want to copy channels, settings, or compatible radio data: [AirCopy](./AirCopy)
 * Want to keep several firmware editions and separate configurations on one radio: [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
-* Want to install experimental Labs apps: [Overlay apps](./Overlay-apps)
-* Want to find a Labs app and open its documentation: [Application catalog](./Overlay-applications)
+* Want to install Fusion overlay apps: [Overlay apps](./Overlay-apps)
+* Want to find an app and open its documentation: [Application catalog](./Overlay-applications)
 * Want to explore specialized features: [Advanced features](./Advanced-features)
 * Looking for hidden settings: [Menu](./Menu#hidden-menu)
 * Running into a problem: [Troubleshooting](./Troubleshooting)

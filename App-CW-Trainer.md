@@ -3,13 +3,15 @@
 
 # CW Trainer
 
-This page documents the `CW Trainer` overlay application for the experimental `Labs` edition in firmware `v6.3.0` or newer. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps-labs), then launch it from `F + 7`.
+This page documents the `CW Trainer` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
-`CW Trainer` provides local Morse practice with a passive USB-C straight key or paddle. It generates sidetone and decoded text locally and does not request radio transmission. Version `0.4` provides three practice modes:
+`CW Trainer` provides local Morse practice with a passive USB-C straight key or paddle. It generates sidetone and decoded text locally and does not request radio transmission. The v7 catalog package is version `0.6` and provides three practice modes:
 
-* `TX FREE`: free keying with local sidetone and decoded `A–Z` / `0–9` text
-* `RX TRAIN`: listen to a hidden random group, optionally write it down, then reveal it
+* `TX FREE`: free keying with local sidetone and decoded letters, digits, punctuation, and prosigns
+* `RX TRAIN`: listen to a hidden random group drawn from the same complete sign set, optionally write it down, then reveal it
 * `RX>TX`: listen to a group, reproduce it, and compare the decoded response with the target
+
+The punctuation set is `. , ? ' ! / ( ) & : ; = + - _ " $ @`. Common prosigns use their equivalent printable signs where possible (`AR` as `+`, `AS` as `&`, `BT` as `=`, and `KN` as `(`); the other supported prosigns include `CT/KA`, `SK/VA`, `VE/SN`, `HH`, `SOS`, `CL`, `BK`, `AA`, and `DO`. An unrecognized Morse sequence is displayed as `*`, so it cannot be confused with a real question mark.
 
 RX and TX have independent speed and tone settings. Speed ranges from `5` to `60 WPM`, tone from `300` to `1000 Hz` in `50 Hz` steps, and generated groups contain one to five characters. The shared training gap can be `1×`, `1.5×`, `2×`, or `3×`.
 
