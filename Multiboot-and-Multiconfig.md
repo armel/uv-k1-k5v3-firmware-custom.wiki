@@ -77,7 +77,7 @@ The `SetCfg` menu lets the running firmware use a different configuration bank w
 1. Press `M`, then press `M` again at `SURE?`.
 1. The running firmware maps and loads the selected bank immediately, then returns to the main screen. It does not restart and does not change firmware slot.
 
-The switch reloads the bank's channels, VFOs, scan lists, radio settings, and display settings. Any active scan or broadcast-FM session is stopped first so no state from the previous bank is saved after the mapping changes. The status bar then normally shows `CM` for `CFG M`, or `C1` to `C4`; other temporary information can reuse that area.
+The switch reloads the bank's channels, VFOs, scan lists, radio settings, and display settings. Any active scan is stopped first so no state from the previous bank is saved after the mapping changes. The status bar then normally shows `CM` for `CFG M`, or `C1` to `C4`; other temporary information can reuse that area.
 
 Confirming the bank already in use is a no-op. If the new state cannot be recorded safely, the radio displays `CFG ERROR`, keeps the previous bank mapped, and waits for a key press. The `SysInf` identity page shows separate `SLOT` and `CFG` badges so you can always check the current combination.
 

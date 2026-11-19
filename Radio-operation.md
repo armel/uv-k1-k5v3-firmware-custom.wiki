@@ -156,7 +156,7 @@ Available modes are:
 
 The logo modes use the same `128x64` logo uploaded with [UV Studio](./UV-Studio#boot-logo).
 
-The screen saver is intentionally suspended during active radio work: RX, TX, PTT, BEAM, and active FM scanning. It can display on the main radio screen and FM broadcast screen when the radio is idle. Pressing a key wakes the normal screen.
+The screen saver is intentionally suspended during active radio work: RX, TX, PTT, and BEAM. It can display on the main radio screen when the radio is idle. Overlay apps such as `Broadcast FM` manage their own display. Pressing a key wakes the normal screen.
 
 If `BLTime` is set to an always-off or always-on style value instead of a timed duration, `SetSav` does not take over the display.
 

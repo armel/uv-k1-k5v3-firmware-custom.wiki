@@ -1,31 +1,31 @@
 > 🌐 **Translate**  
 > Automatic translation is available via Google Translate: [Open translated version](https://translate.google.com/translate?sl=auto&u=https://github.com/armel/uv-k1-k5v3-firmware-custom/wiki/FM-broadcast-radio-receiver/).
 
-# FM broadcast receiver
+# `Broadcast FM` overlay app
 
 The radio can receive broadcast FM from `76` to `108 MHz`. It uses a separate chip (`BK1080`) for this. RDS is not supported.
 
-Both v7 editions include the resident receiver. Fusion also offers it as the optional `Broadcast FM` overlay app. The resident and overlay versions use the same `48` memories and operating model, but they do not have the same main-VFO priority behavior. Launch the overlay from `F + 7` after installing it with UV Studio.
-
-_In the resident FM receiver, the active VFO has priority during normal broadcast listening. Reception on the active VFO temporarily disables broadcast audio; at the end of VFO reception, the radio switches back to broadcast. While a manual or automatic FM station scan is actively running, main-channel reception is temporarily ignored so the station scan can finish without being interrupted._
+In Fusion, broadcast FM is provided by the installable `Broadcast FM` overlay app. It is not built into the Fusion firmware. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it with `F + 0 FM`, by long-pressing `0 FM`, through an assigned `FM RADIO` action, or from the `F + 7` app launcher.
 
 > [!IMPORTANT]
-> The Fusion `Broadcast FM` app is a standalone modal overlay application. While it is running, it controls the broadcast receiver and audio path without simultaneously monitoring the main VFO. Main-VFO reception therefore does not interrupt broadcast audio. Use the resident receiver if automatic main-VFO priority is important to you.
+> `F + 0 FM`, long-press `0 FM`, and the `FM RADIO` programmable action are shortcuts to the installed app; they do not provide a built-in fallback. If no compatible `Broadcast FM` app is installed, the radio gives the normal double error beep. Install or update the app with UV Studio.
+
+The app is modal. While it is running, it controls the broadcast receiver and audio path without simultaneously monitoring the main VFO. Main-VFO reception therefore does not interrupt broadcast audio.
 
 > [!NOTE]
 > Where this page mentions `UP` / `DOWN`, use the equivalent `LEFT` / `RIGHT` keys on UV-K1. The active navigation layout follows `SetNav`.
 
 > [!NOTE]
-> - in the resident receiver, the active VFO has priority during normal broadcast listening, but not during an active FM station scan
-> - in the Fusion overlay application, the main VFO is not monitored and does not interrupt broadcast listening
+> - the main VFO is not monitored and does not interrupt broadcast listening
 > - auto scan overwrites all `48` FM memories
 
 ![FM](https://github.com/user-attachments/assets/5737c8e4-802d-44e1-a540-da28707eabaa)
 
 ## Basic operations
 
-* `F` + `0 FM`, long-pressing `0 FM`, or a [custom button function](./Button-functions#custom-button-functions) starts broadcast reception
-* `EXIT`, or using the same start command again while the radio is in FM mode, ends broadcast reception
+* `F` + `0 FM`, long-pressing `0 FM`, or a [custom button function](./Button-functions#custom-button-functions) launches the installed `Broadcast FM` app
+* `F` + `7 VOX` opens the app launcher, where `Broadcast FM` can also be selected
+* `EXIT` closes the app and returns to the app launcher or main radio screen
 * `F` + `3 VFO/MR`, or long-pressing `3 VFO/MR`, changes between VFO mode and memory mode
 
 ### Set a frequency in FM-VFO mode
@@ -66,13 +66,9 @@ In MR mode, pressing `M` allows you to delete that memory channel.
 Start with `F` + `* Scan` or by long-pressing `* Scan`.
 The radio scans for stations and stores the first `48` stations in memory. Scanning starts at the low side of the band. Starting auto scan deletes previously stored channels. `EXIT` ends auto scan.
 
-In the resident FM implementation, an incoming signal detected on the main transceiver channel does not interrupt an active auto scan. Normal main-channel priority is restored as soon as FM scanning stops. The Fusion overlay application does not monitor the main channel at any time while it is running.
-
 ### Manual scan
 
 A short press on `* Scan` starts manual scan. The radio scans upward from the current frequency until a station is received. You can continue scanning in either direction using the arrow keys. `EXIT` stops scan mode.
-
-The same temporary main-channel exception applies during manual scan in the resident FM implementation. Once the scan stops on a station or is cancelled, ordinary broadcast listening again yields to reception on the active VFO. The Fusion overlay application does not yield to main-VFO reception before, during, or after a scan.
 
 ## Button functions
 

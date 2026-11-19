@@ -36,7 +36,7 @@ In many cases, the long press duplicates the `F+` action, but some buttons have 
   * in **channel mode** - channel settings are copied to frequency mode
 * long press
   * in **normal radio mode** - same
-  * in **FM broadcast mode** - cycles the FM broadcast frequency ranges; see [FM broadcast radio receiver](./FM-broadcast-radio-receiver#change-the-fm-broadcast-range)
+  * in the **Broadcast FM app** - cycles the FM broadcast frequency ranges; see [FM broadcast radio receiver](./FM-broadcast-radio-receiver#change-the-fm-broadcast-range)
 ### `2 A/B`
 * `F+` - switches main VFO upper/lower (marked by `►`)
 * long press - same
@@ -66,8 +66,10 @@ In many cases, the long press duplicates the `F+` action, but some buttons have 
 * `F+` - disables manual backlight management
 * long press - switches current channel to the `1-Call` channel set in the radio.
 ### `0 FM`
-* `F+` - turns on FM radio
+* `F+` - launches the installed Fusion `Broadcast FM` overlay app
 * long press - same
+
+These shortcuts give the normal double error beep if no compatible `Broadcast FM` app is installed. Install or update the app with [UV Studio](./UV-Studio#apps); it can also be launched from `F + 7`.
 ### `* SCAN`
 * short press - enters DTMF input mode
 * `F+` - turns on the DCS / CTCSS scanner for the current frequency
@@ -154,7 +156,7 @@ Available functions:
 * MONITOR - switch monitor mode ON / OFF
 * SCAN - start channels/frequency scanning
 * VOX - turn voice activation function ON / OFF
-* FM RADIO - turn FM radio ON / OFF
+* FM RADIO - in Fusion, launch the compatible installed `Broadcast FM` overlay app
 * `1750 Hz` - send the `1750 Hz` tone burst
 * LOCK KEYPAD - lock / unlock the keypad
 * VFO A VFO B - change main VFO to upper/lower

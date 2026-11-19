@@ -54,7 +54,7 @@ The v7 launcher also accepts a one- or two-digit slot number for quick selection
 
 When the radio is switched off while an overlay app is active, v7 can resume that app at the next normal power-on. Hold `EXIT` while powering on to bypass the resume and start on the main screen. The first start after flashing new firmware goes to the main screen so that its matching firmware assets can be installed.
 
-Some apps advertise a normal programmable action such as `FM RADIO`, `FOX HUNT`, `BEACON`, `BEAM`, or `TONE CALL`. When the matching app is installed and valid, an assigned key or the side-key action picker can launch it directly. If more than one installed app advertises the same action, the lowest-numbered compatible slot is used. In the `Service` edition these app-only actions are unavailable and display `N/A` if retained in a shared configuration bank.
+Some apps advertise a normal programmable action such as `FM RADIO`, `FOX HUNT`, `BEACON`, `BEAM`, or `TONE CALL`. In Fusion, the action becomes available when the matching app is installed and valid, and an assigned key or the side-key action picker can launch it directly. If more than one installed app advertises the same action, the lowest-numbered compatible slot is used. Service has no overlay launcher; actions that depend on an installed app display `N/A` if retained in a shared configuration bank.
 
 Immediately before an app starts, the loader pins reception and transmission to the VFO selected by the user. The previous receive, transmit, and dual-watch state is restored after the app exits.
 

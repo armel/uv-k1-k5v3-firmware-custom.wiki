@@ -14,7 +14,7 @@
 
 * [Radio operation](./Radio-operation)
 * [Scanning](./Scanning)
-* [FM broadcast radio receiver](./FM-broadcast-radio-receiver)
+* [Broadcast FM overlay app](./FM-broadcast-radio-receiver)
 * [Spectrum analyzer](./Spectrum-analyzer)
 * [FoxHunt](./Fox-Hunt)
 * [Beacon](./Beacon)

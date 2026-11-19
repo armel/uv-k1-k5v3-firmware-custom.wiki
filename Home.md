@@ -78,4 +78,4 @@ Many videos are in French, but subtitles can often be enabled, and some videos m
 * [Overlay apps](./Overlay-apps)
 * [Application catalog](./Overlay-applications)
 * [Spectrum analyzer](./Spectrum-analyzer)
-* [FM broadcast radio receiver](./FM-broadcast-radio-receiver)
+* [Broadcast FM overlay app](./FM-broadcast-radio-receiver)

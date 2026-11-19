@@ -175,7 +175,7 @@ See [UV Studio](./UV-Studio) for version status, edition requirements, radio mod
 
 ## Resume Mode
 
-Your transceiver will restart in the same state it was in before being turned off. If it was in Bandscope mode, listening to FM broadcast, scanning, or running a Fusion overlay app, it can resume that state at the next normal startup. Hold `EXIT` while powering on to bypass overlay-app resume and start on the main screen.
+Your transceiver will restart in the same state it was in before being turned off. If it was in Bandscope mode, scanning, or running a Fusion overlay app such as `Broadcast FM`, it can resume that state at the next normal startup. Hold `EXIT` while powering on to bypass overlay-app resume and start on the main screen.
 
 ## TX on all bands
 

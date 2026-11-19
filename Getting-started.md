@@ -130,5 +130,5 @@ These terms appear throughout the wiki:
 * [AirCopy](./AirCopy) for Service-edition radio-to-radio memory/settings transfer
 * [Advanced features](./Advanced-features) for RescueOps, Resume Mode, the built-in game, and TX-on-all-bands research features
 * [Spectrum analyzer](./Spectrum-analyzer) for bandscope-style scanning
-* [FM broadcast radio receiver](./FM-broadcast-radio-receiver) for the broadcast FM feature
+* [Broadcast FM overlay app](./FM-broadcast-radio-receiver) for installation and use in Fusion
 * [Troubleshooting](./Troubleshooting) for common problems and quick checks

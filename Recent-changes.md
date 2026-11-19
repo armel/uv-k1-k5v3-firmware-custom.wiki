@@ -51,6 +51,8 @@ The selection is stored in the active Multiconfig bank. Because the font data is
 
 The overlay loader formerly specific to Labs is now part of Fusion. Its capacity grows from 48 to `64` installed app slots. The launcher still opens with `F + 7`, hides empty slots, and toggles version/size with `*`; it now also accepts one- or two-digit slot numbers from the keypad.
 
+`Broadcast FM` is an installable Fusion app rather than a resident Fusion feature. Install the compatible app with UV Studio before using `F + 0 FM`, long-press `0 FM`, or the `FM RADIO` programmable action; those controls are direct app shortcuts and give a double error beep when no compatible app is installed.
+
 If the radio is switched off while an app is running, v7 can resume that app at the next normal power-on, including its last safely saved settings. Hold `EXIT` while switching on to bypass app resume and start on the main radio screen. Flashing a new firmware also starts on the main screen so UV Studio can install its assets.
 
 Overlay API level 4 keeps ABI major 1 and appends services for memory channels/scan lists and for an app to select its own TX power without changing the VFO's saved power. Apps still use a `4 KiB` executable/RAM overlay and up to `3840` bytes of external-Flash assets per slot.

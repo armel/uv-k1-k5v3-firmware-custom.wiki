@@ -228,12 +228,12 @@ The number in front of each menu item description is the **_menu item number_** 
    * `LOGO+`: show the custom boot logo with a scrolling effect
    * `MATRIX`: show a matrix-style animated idle screen
 
-   `SetSav` is active only when `BLTime` uses a timed backlight duration. It is suspended during RX, TX, PTT, BEAM, and active FM scanning.
+   `SetSav` is active only when `BLTime` uses a timed backlight duration. It is suspended during RX, TX, PTT, and BEAM. Overlay apps such as `Broadcast FM` manage their own display.
 1. `SetCfg` - selects the configuration bank used by the running firmware in Multiboot-capable builds.
    * `CFG M`: Main configuration bank
    * `CFG 1` to `CFG 4`: configuration banks associated with firmware slots 1 to 4
 
-   Press `M`, then press `M` again at `SURE?` to confirm a different bank. Current builds stop any active scan or broadcast-FM session, load the selected bank immediately, reconfigure the display and VFOs, and return to the main screen without restarting. The running firmware slot does not change. Confirming the bank already in use is a no-op. See [Multiboot and Multiconfig](./Multiboot-and-Multiconfig#using-setcfg).
+   Press `M`, then press `M` again at `SURE?` to confirm a different bank. Current builds stop any active scan, load the selected bank immediately, reconfigure the display and VFOs, and return to the main screen without restarting. The running firmware slot does not change. Confirming the bank already in use is a no-op. See [Multiboot and Multiconfig](./Multiboot-and-Multiconfig#using-setcfg).
 1. `SetFnt` - selects one of 12 font combinations. The text family can be `NORMAL`, `CAPS`, or `BLOCK`; the large-digit family can be `TERMINUS`, `ALT`, `7 SEGMENT`, or `ORIGINAL`. These fonts are supplied by the matching v7 [firmware asset pack](./UV-Studio#firmware-assets).
 
 ## Hidden menu

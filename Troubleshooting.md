@@ -80,6 +80,8 @@ See also: [Scanning](./Scanning#memory-channels-scanning) and [Button functions]
 
 ## I cannot tune the FM broadcast station I want
 
+First make sure that the compatible `Broadcast FM` overlay app is installed in Fusion with [UV Studio](./UV-Studio#apps). `F + 0 FM`, long-press `0 FM`, and the `FM RADIO` programmable action only launch that app; a double error beep means that no compatible app currently provides the shortcut.
+
 You may simply be using the wrong FM broadcast range.
 
 While FM broadcast reception is active, long-press `1 BAND` to cycle through the available FM ranges:
@@ -94,14 +96,6 @@ The currently selected range is shown at the bottom-left of the FM screen, for e
 Direct tuning, manual scan, auto scan, and FM memories only work inside the currently selected range.
 
 See also: [FM broadcast radio receiver](./FM-broadcast-radio-receiver#change-the-fm-broadcast-range).
-
-## FM broadcast radio keeps stopping
-
-This is usually expected behavior.
-
-During broadcast FM reception, the active VFO still has priority. If activity is received on the active VFO, the radio temporarily switches back to VFO reception, then returns to broadcast FM when that reception ends.
-
-See also: [FM broadcast radio receiver](./FM-broadcast-radio-receiver).
 
 ## AM reception sounds too harsh, distorted, or too muffled
 
