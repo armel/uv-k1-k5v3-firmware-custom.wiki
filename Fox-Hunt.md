@@ -20,7 +20,7 @@ Assign `FOX HUNT` to `F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, or `M Long`, then t
 
 The signal scale runs from `S0` to `S9+40`. The main gauge can show either a 13-level staircase or an approximately 18-second scrolling history. The trend compares the current signal with the level measured roughly one second earlier.
 
-![FoxHunt signal-strength screen](https://github.com/user-attachments/assets/8e7c2554-f1ca-4a83-ba03-e579607f953d)
+![FoxHunt signal-strength screen](https://github.com/user-attachments/assets/db9fab46-9296-4475-9112-d2fdb094c01e)
 
 | Control | Action |
 | --- | --- |
