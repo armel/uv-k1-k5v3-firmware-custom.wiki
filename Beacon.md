@@ -19,7 +19,8 @@ Assign `BEACON` to `F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, or `M Long`, then tri
 Beacon never transmits at launch: it opens on a `READY` screen where every setting can be checked and changed. Press `M` to start the cycle with its first `TX` window.
 
 ![Beacon transmit-cycle screen](https://github.com/user-attachments/assets/000a4e9e-f89b-421d-a011-103d96467efd)
-<img width="768" height="448" alt="screenshot_2026-11-19_03-34-26-910Z" src="https://github.com/user-attachments/assets/90abfec9-d2ef-4234-827c-e156554ae476" />
+<img width="640" height="384" alt="screenshot_2026-11-19_03-37-00-923Z" src="https://github.com/user-attachments/assets/e195c706-f887-4016-abe5-83978cccf870" />
+
 
 ## Identifiers
 
