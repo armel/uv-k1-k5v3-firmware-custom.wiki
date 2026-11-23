@@ -76,6 +76,7 @@ See the [application catalog](./Overlay-applications) for the full set. The 64-s
 * EPIRB 406 can keep the flashlight blinking after a valid decode until a key is pressed. Scan 406 and Sig Finder provide complementary wide-area search and homing workflows.
 * Sig Finder can optionally stream signal readings over USB-C for external logging or visualization.
 * Sonde RS41 adds RSM415 frame support and can hand a decoded position to QR Map.
+* APRS RX can hand the exact Mic-E or standard uncompressed position currently displayed to GeoNav. Ambiguous, compressed, and `0/0` no-fix positions are ignored; Mic-E altitude is included when available.
 * AIS RX now keeps the eight most recent vessels and can hold the list while reception continues. POCSAG RX can recognize clear non-standard function-0 text while conservatively retaining ambiguous pages as numeric.
 * CW Trainer adds the full punctuation and prosign set to free keying and both training modes.
 * The firmware and time-sensitive apps receive LTO, display/viewer, serial, USB re-enumeration, and state-restoration fixes.

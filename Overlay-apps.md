@@ -70,7 +70,7 @@ Immediately before an app starts, the loader pins reception and transmission to 
 
 After an app exits, the loader restores the selected VFO, receive/dual-watch tuning, backlight handling, and external-Flash cache. Apps that modify supported shared data ask the resident firmware to commit it after the overlay code has stopped running.
 
-Compatible apps can hand off to another installed app with a bounded message. For example, APRS TX opens APRS Edit, EPIRB 406 opens QR Map or Sig Finder, sonde decoders open GeoNav, and Scan 406 opens EPIRB 406 after detecting a burst. Missing or incompatible targets are reported cleanly.
+Compatible apps can hand off to another installed app with a bounded message. For example, APRS TX opens APRS Edit, EPIRB 406 opens QR Map or Sig Finder, sonde decoders and APRS RX open GeoNav, and Scan 406 opens EPIRB 406 after detecting a burst. Missing or incompatible targets are reported cleanly.
 
 ## Building apps from source
 

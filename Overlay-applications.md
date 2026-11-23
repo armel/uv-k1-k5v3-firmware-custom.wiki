@@ -55,10 +55,10 @@ Applications are grouped by their primary purpose below. Availability depends on
 | [`Sonde M20`](./App-Sonde-M20) | Decode Meteomodem M20 position, motion, temperature, and humidity telemetry |
 | [`Sonde MRZ`](./App-Sonde-MRZ) | Decode MRZ-N1 and MP3-H1 position, motion, temperature, and humidity telemetry |
 | [`Sonde RS41`](./App-Sonde-RS41) | Decode classic and newer multi-GNSS Vaisala RS41 position, motion, and battery data |
-| [`GeoNav`](./App-GeoNav) | Show bearing, distance, altitude, and elevation from the APRS home position to a decoded radiosonde |
+| [`GeoNav`](./App-GeoNav) | Navigate from the APRS home position to a position handed over by a sonde decoder or APRS RX |
 | [`APRS TX`](./App-APRS-TX) | Send an APRS position packet from the selected transmit VFO |
 | [`APRS Edit`](./App-APRS-Edit) | Edit the callsign, position, path, symbol, and comment used by APRS TX |
-| [`APRS RX`](./App-APRS-RX) | Receive, decode, and browse APRS packets on the selected receive VFO |
+| [`APRS RX`](./App-APRS-RX) | Receive, decode, and browse APRS packets, and open valid positions in GeoNav |
 | [`APRS DIGI`](./App-APRS-DIGI) | Repeat eligible `WIDE1-1` or `WIDE2-1` APRS packets as a fill-in digipeater |
 | [`KISS TNC`](./App-KISS-TNC) | Connect APRSdroid or another KISS client to a Bell 202 AX.25 radio TNC over USB-C |
 | [`ToneCall`](./App-ToneCall) | Send editable ZVEI or CCIR sequential selective calls |
@@ -160,7 +160,7 @@ Decode classic and newer multi-GNSS Vaisala RS41 position, motion, and battery d
 
 ## GeoNav
 
-Show bearing, distance, altitude, and elevation from the APRS home position to a decoded radiosonde. See [GeoNav documentation](./App-GeoNav).
+Navigate from the APRS home position to a position handed over by a sonde decoder or APRS RX. See [GeoNav documentation](./App-GeoNav).
 
 ## APRS TX
 
@@ -172,7 +172,7 @@ Edit the callsign, position, path, symbol, and comment used by APRS TX. See [APR
 
 ## APRS RX
 
-Receive, decode, and browse APRS packets on the selected receive VFO. See [APRS RX documentation](./App-APRS-RX).
+Receive, decode, and browse APRS packets on the selected receive VFO, and open valid positions in GeoNav. See [APRS RX documentation](./App-APRS-RX).
 
 ## APRS DIGI
 
