@@ -342,6 +342,8 @@ of function pointers placed first by the linker script. The root then finds it
 at the address of the window, whichever leaf is loaded: `sonde_ops_t` in
 `sonde/` and `aprs_leaf_ops_t` in `aprs/` do that.
 
+A leaf can also hold only data: `badapple/` stores most of its film in leaves.
+
 ### Building one
 
 `sonde/` is a good model to copy. In its `build.sh`:

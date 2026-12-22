@@ -46,6 +46,7 @@ The new `MyCall` menu holds your callsign, shared by APRS, Beacon, CW Mem, and K
 
 * [Sonde](./App-Sonde) decodes four radiosonde families and finds the type by itself
 * [PMR446](./App-PMR446) scans and uses the 16 analogue PMR446 channels
+* [Bad Apple](./App-Bad-Apple) plays a whole film
 * [ACARS RX](./App-ACARS-RX) and [POCSAG RX](./App-POCSAG-RX) keep their messages after you switch the radio off
 
 ### For app developers

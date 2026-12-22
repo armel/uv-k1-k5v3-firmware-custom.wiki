@@ -52,6 +52,7 @@ The apps share a pool of `768 KiB` in external Flash, cut into 192 pages of `4 K
 | small app | 2 (one for the header and data, one for the code) |
 | app with a history, such as ACARS RX | 4 |
 | large app, such as APRS or Spectrum | as many as its code needs |
+| Bad Apple | about 46 |
 
 You can install up to 96 apps, as long as pages are left. All the official apps fit together.
 

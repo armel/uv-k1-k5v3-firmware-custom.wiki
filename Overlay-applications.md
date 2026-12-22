@@ -87,6 +87,7 @@ Applications are grouped by their primary purpose below. Availability depends on
 | --- | --- |
 | [`Breakout`](./App-Breakout) | Brick-breaking game |
 | [`Tetris`](./App-Tetris) | Falling-block game with scoring, levels, and a saved best score |
+| [`Bad Apple`](./App-Bad-Apple) | The Bad Apple!! film on the radio screen |
 | [`Cube3D`](./App-Cube3D) | Animated 3D shape viewer with solid/wire rendering and adjustable zoom |
 | [`Plasma`](./App-Plasma) | Nine animated demoscene-style scenes with three rendering modes |
 | [`Minesweeper`](./App-Minesweeper) | Minesweeper game with a first move that is always safe |
