@@ -3,17 +3,19 @@
 
 # Cube3D
 
-This page documents the `Cube3D` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
+This page documents the `Cube3D` overlay application for Fusion in firmware `v8.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 > [!NOTE]
-> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1. In the controls below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
+> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 V3 or `LEFT` / `RIGHT` on UV-K1.
 
 `Cube3D` renders rotating 3D objects across the complete display. Ten shapes are available: cube, octahedron, tetrahedron, diamond, icosahedron, cuboctahedron, hexagonal prism, pentagonal gem, globe, and dodecahedron. Wire mode draws every edge and dots the far side for depth; solid mode removes hidden back-facing edges. The globe uses a dedicated latitude/longitude renderer.
 
+![Cube3D showing a rotating cube](images/cube3d.png)
+
 | Key | Action |
 | --- | --- |
-| `UP/LEFT` or `DOWN/RIGHT` | Increase/decrease rotation speed (`1`–`16`) |
-| `F`, then `UP/LEFT` or `DOWN/RIGHT` | Zoom in/out through eight levels (`62.5%`–`150%`) |
+| `UP` or `DOWN` | Increase/decrease rotation speed (`1`–`16`) |
+| `F`, then `UP` or `DOWN` | Zoom in/out through eight levels (`62.5%`–`150%`) |
 | `1`–`9` | Select a shape directly; `9` selects the globe |
 | `*` | Select the next shape |
 | `F`, then `*` | Toggle wire/solid hidden-line rendering |

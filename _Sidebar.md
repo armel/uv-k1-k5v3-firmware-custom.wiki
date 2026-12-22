@@ -18,6 +18,7 @@
 * [Spectrum analyzer](./Spectrum-analyzer)
 * [FoxHunt](./Fox-Hunt)
 * [Beacon](./Beacon)
+* [APRS](./App-APRS)
 * [AirCopy](./AirCopy)
 * [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
 * [Overlay apps](./Overlay-apps)

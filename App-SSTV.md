@@ -3,12 +3,14 @@
 
 # SSTV
 
-This page documents the `SSTV` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
+This page documents the `SSTV` overlay application for Fusion in firmware `v8.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 > [!NOTE]
-> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1. In the controls below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
+> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 V3 or `LEFT` / `RIGHT` on UV-K1.
 
 `SSTV` receives pictures and can transmit the radio's custom boot logo. It recognizes 14 VIS-selected modes: Robot 36/72, Martin M1/M2, Scottie S1/S2/DX, and PD50/90/120/160/180/240/290. Received colour information is converted to monochrome for the radio display; choose a sharp 1-bit threshold or a dithered rendering better suited to photographs.
+
+![SSTV after sending the logo](images/sstv.png)
 
 Set the receive/transmit VFO to FM before launching the app. It begins listening immediately. A recognized VIS starts reception and the picture is drawn progressively across the complete screen, including while K5Viewer is connected through the double-jack cable.
 

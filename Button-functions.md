@@ -8,14 +8,15 @@ Buttons can trigger functions in two ways:
 1. press the `F #` button first, then the target button (written below as `F+`)
 2. long-press the target button directly
 
-In many cases, the long press duplicates the `F+` action, but some buttons have a different long-press behavior.
+In many cases, the long press duplicates the `F+` action, but some buttons have a different long-press behavior: see [Number keys](#number-keys).
 
 ## Quick reminders
 
 * `F+` means: press `F #`, then press the target button
+* `F` is the `#` key
 * navigation labels may be `UP` / `DOWN` or `LEFT` / `RIGHT`, depending on the model and `SetNav`
 * the programmable shortcuts are listed in [Custom button functions](#custom-button-functions)
-* pressing `F` and then **holding** a side button opens the [side-key action picker](#side-key-action-picker)
+* pressing `F` and then **holding** side button 1️⃣ or 2️⃣ opens the [side-key action picker](#side-key-action-picker)
 
 ## Front keypad
 
@@ -30,46 +31,6 @@ In many cases, the long press duplicates the `F+` action, but some buttons have 
 ### `UP` and `DOWN`
 * move up and down in menus, frequency, settings, and other lists
 * `F+` - increases or decreases the Squelch value.
-### `1 BAND`
-* `F+`
-  * in **frequency mode** - switches frequency bands `1` to `7`; there is also band `7+` for frequencies above `1 GHz`
-  * in **channel mode** - channel settings are copied to frequency mode
-* long press
-  * in **normal radio mode** - same
-  * in the **Broadcast FM app** - cycles the FM broadcast frequency ranges; see [FM broadcast radio receiver](./FM-broadcast-radio-receiver#change-the-fm-broadcast-range)
-### `2 A/B`
-* `F+` - switches main VFO upper/lower (marked by `►`)
-* long press - same
-### `3 VFO/MR`
-* `F+` - switches between frequency mode and channel mode
-* long press - same
-### `4 FC`
-* `F+` - turns on frequency and CTCSS copy mode. Start transmitting with the other radio and the frequency and CTCSS code will be detected. You can save those settings with the `M` button
-* long press - same
-### `5 NOAA`
-* `F+` - turns on spectrum analyzer
-* long press
-   * in **channel mode** - cycles the selected memory channel through its scan-list assignment: `OFF`, `1` to `24`, then `ALL`
-   * in **frequency mode** - activates the [scan range function](./Scanning#scan-frequency-range-function)
-### `6 H/M/L`
-* `F+` - toggles power levels for current channel
-* long press - same
-### `7 VOX`
-* `F+`
-  * in `Fusion` - opens the [overlay-app launcher](./Overlay-apps)
-  * in `Service` - no app launcher is available
-* long press - turns VOX mode on/off when VOX is enabled
-### `8 R`
-* `F+` - enables manual backlight management and switches the backlight on or off
-* long press - turns on reverse mode for channels that have a frequency offset set. It replaces the TX frequency with the RX frequency
-### `9 Call`
-* `F+` - disables manual backlight management
-* long press - switches current channel to the `1-Call` channel set in the radio.
-### `0 FM`
-* `F+` - launches the installed Fusion `Broadcast FM` overlay app
-* long press - same
-
-These shortcuts give the normal double error beep if no compatible `Broadcast FM` app is installed. Install or update the app with [UV Studio](./UV-Studio#apps); it can also be launched from `F + 7`.
 ### `* SCAN`
 * short press - enters DTMF input mode
 * `F+` - turns on the DCS / CTCSS scanner for the current frequency
@@ -77,15 +38,56 @@ These shortcuts give the normal double error beep if no compatible `Broadcast FM
    * in **channel mode** - turns on channel scanner
    * in **frequency mode** - turns on frequency scanner (can use the [scan range feature](./Scanning#scan-frequency-range-function))
 * while memory scan is in progress, `F+` or long-press `* SCAN` switches to the next valid non-empty scan list
-### `F # 🗝`
+### `F #`
 * short press - toggles the `F+` function modifier
 * long press - turns the keypad lock on or off; the `SetLck` menu selects whether the lock also covers programmable shortcut actions and/or `PTT`
+
+### Number keys
+
+A short press enters a digit. The long press and `F+` give these functions:
+
+| Key | Long press | `F+` |
+| --- | --- | --- |
+| `1 BAND` | band / copy | band / copy |
+| `2 A/B` | VFO A/B | VFO A/B |
+| `3 VFO/MR` | frequency / channel mode | frequency / channel mode |
+| `4 FC` | frequency copy | frequency copy |
+| `5 NOAA` | scan range / scan list | spectrum |
+| `6 H/M/L` | power | power |
+| `7 VOX` | VOX | Apps menu |
+| `8 R` | reverse | backlight on demand |
+| `9 Call` | call channel | normal backlight |
+| `0 FM` | FM radio | FM radio |
+
+What these functions do:
+
+* **FM radio** - launches the installed `Broadcast FM` overlay app
+* **band / copy**
+  * in **frequency mode** - switches frequency bands `1` to `7`; there is also band `7+` for frequencies above `1 GHz`
+  * in **channel mode** - channel settings are copied to frequency mode
+  * in the **Broadcast FM app** - cycles the FM broadcast ranges; see [FM broadcast radio receiver](./FM-broadcast-radio-receiver#change-the-fm-broadcast-range)
+* **VFO A/B** - switches main VFO upper/lower (marked by `►`)
+* **frequency / channel mode** - switches between frequency mode and channel mode
+* **VOX** - turns VOX mode on or off
+* **reverse** - turns on reverse mode for channels that have a frequency offset set. It replaces the TX frequency with the RX frequency
+* **frequency copy** - turns on frequency and CTCSS copy mode. Start transmitting with the other radio and the frequency and CTCSS code will be detected. You can save those settings with the `M` button
+* **scan range / scan list**
+  * in **channel mode** - cycles the selected memory channel through its scan-list assignment: `OFF`, `1` to `24`, then `ALL`
+  * in **frequency mode** - activates the [scan range function](./Scanning#scan-frequency-range-function)
+* **spectrum** - launches the installed `Spectrum` overlay app
+* **power** - switches the power level of the current channel
+* **Apps menu** - opens the [overlay-app launcher](./Overlay-apps)
+* **backlight on demand** - enables manual backlight management and switches the backlight on or off
+* **normal backlight** - disables manual backlight management
+* **call channel** - switches the current channel to the `1 Call` channel set in the menu
+
+A shortcut that launches an app gives the double error beep when the app is not installed. Install or update apps with [UV Studio](./UV-Studio#apps).
 
 ### Keypad lock and SetLck
 
 The keypad lock always disables the front keypad, except that long-pressing `F #` remains available to unlock the radio. The `SetLck` menu extends the lock to other controls:
 
-* `KEYS`: the two side-button shortcuts, `M Long`, and `PTT` remain available
+* `KEYS`: the side-button shortcuts, `M Long`, and `PTT` remain available
 * `KEYS + ACTIONS`: the programmable shortcuts assigned to `F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, and `M Long` are also disabled; `PTT` remains available
 * `KEYS + PTT`: `PTT` is also disabled to prevent accidental transmission; programmable shortcuts remain available
 * `KEYS + ACTIONS + PTT`: the front keypad, programmable shortcuts, and `PTT` are all disabled
@@ -156,13 +158,13 @@ Available functions:
 * MONITOR - switch monitor mode ON / OFF
 * SCAN - start channels/frequency scanning
 * VOX - turn voice activation function ON / OFF
-* FM RADIO - in Fusion, launch the compatible installed `Broadcast FM` overlay app
+* FM RADIO - launch the installed `Broadcast FM` overlay app
 * `1750 Hz` - send the `1750 Hz` tone burst
 * LOCK KEYPAD - lock / unlock the keypad
 * VFO A VFO B - change main VFO to upper/lower
 * VFO MEM - change current VFO mode, frequency mode or memory channel mode
 * MODE - switch to the next demodulation mode between [FM / AM / USB]
-* RX MODE - cycle the receive mode through [MO / DWR / XB / DW / FR / FW] in builds with Full Watch; see [Full Watch: FR and FW](./Radio-operation#full-watch-fr-and-fw)
+* RX MODE - cycle the receive mode through [MO / DR / XB / DW / FR / FW]: see [Full Watch: FR and FW](./Radio-operation#full-watch-fr-and-fw)
 * MAIN ONLY - toggle between MO and the previously selected receive mode, including FR or FW
 * PTT - switch PTT mode CLASSIC / ONEPUSH
 * WIDE NARROW - switch between WIDE and NARROW
@@ -170,13 +172,16 @@ Available functions:
 * RxA - switch the RX audio profile for the current modulation: in `FM`, `FLAT` / `CLEAN` / `MID` / `BOOST` / `MAX`; in `AM`, `SHARP` / `STOCK` / `OPEN`
 * POWER HIGH - temporarily switch to the maximum power of `5 W`
 * REMOVE OFFSET - temporarily remove the offset of a memory channel, if present
-* BEAM - opens BEAM transfer mode, when enabled in the build. BEAM can send the current VFO/memory-channel settings to another radio or receive settings from another radio.
-* FOX HUNT - opens the receive-only direction-finding application when the matching Fusion app is installed.
-* BEACON - opens the independent Morse beacon application when the matching Fusion app is installed.
-* TONE CALL - launches the compatible installed ToneCall overlay app. It appears as `N/A` until the app is installed.
-* RF LOG - opens the RX/TX history log, when enabled in the build. The log shows recent receive, monitor, and transmit sessions stored in external flash.
+* BEAM - opens the BEAM app, which sends the current VFO/memory-channel settings to another radio or receives them from another radio
+* FOX HUNT - opens the receive-only direction-finding app
+* BEACON - opens the independent Morse beacon app
+* TONE CALL - opens the ToneCall app
+* RF LOG - opens the RF Log app, the RX/TX history
+* APRS - opens the APRS app on its RX screen
 
-In Fusion, `BEAM`, `FOX HUNT`, `BEACON`, and `TONE CALL` launch matching installed apps and show `N/A` when none is compatible. In Service, BEAM is resident; the other app-only actions remain unavailable.
+![The F2Long item set to FLASH LIGHT](images/menu-flashlight.png)
+
+An action that opens an app shows `N/A` in the menu until a compatible app is installed.
 
 ### BEAM action
 
@@ -194,9 +199,7 @@ In BEAM mode:
 
 ### TONE CALL action
 
-Install a compatible `ToneCall` app in Fusion, assign `TONE CALL` to one of the customizable shortcuts, then trigger that shortcut to open the app directly. The action is marked `N/A` while no compatible app advertises it, and triggering it then gives the normal double error beep. ToneCall also remains available from the `F + 7` app launcher.
-
-The saved action ID is shared between configuration banks and editions. If a bank containing `TONE CALL` is opened in Service, the menu keeps the assignment but displays it with the `N/A` badge. Returning to Fusion with the app installed restores the same shortcut.
+Install a compatible `ToneCall` app, assign `TONE CALL` to one of the customizable shortcuts, then trigger that shortcut to open the app directly. The action is marked `N/A` while no compatible app advertises it, and triggering it then gives the normal double error beep. ToneCall also remains available from the `F + 7` app launcher.
 
 ToneCall stores four user-defined presets of up to eight digits in `ZVEI-1`, `ZVEI-2`, `CCIR-1`, or `CCIR-2`. Select a preset and press `M` or `PTT` to send it with the current channel's normal TX frequency, power, and CTCSS/DCS setting. The app then listens on that channel for an acknowledgement. See [ToneCall](./App-ToneCall) for setup, editing, operating rules, and warnings.
 
@@ -228,9 +231,9 @@ See [Beacon](./Beacon) for identification, timing, transmit protections, saved s
 
 ### RF LOG action
 
-Assign `RF LOG` to one of the customizable shortcuts (`F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, or `M Long`), then trigger that shortcut to open the RX/TX history log.
+Assign `RF LOG` to one of the customizable shortcuts (`F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, or `M Long`), then trigger that shortcut to open the RF Log app.
 
-The log records receive, monitor, and transmit sessions in external flash. Each traffic row shows:
+The firmware records receive, monitor, and transmit sessions in external Flash while the `RfLog` menu is `ON`. It is `OFF` by default, and assigning the action does not turn it on. The app shows the existing log even when `RfLog` is `OFF`. Each traffic row shows:
 
 * the channel name, when the entry comes from a memory channel; otherwise the frequency
 * whether the entry was `RX` or `TX`
@@ -247,7 +250,7 @@ On the `RF LOG` screen:
 * long-press `M` asks for log clearing confirmation; long-press `M` again on `CLEAR LOG / SURE?` clears the log
 * `EXIT` leaves the log screen, or cancels the clear confirmation
 
-The radio keeps up to 512 traffic entries visible in the log view. Session separator lines mark radio restarts when the `ALL` filter is active.
+The app shows the 512 newest RX and TX entries. Session separator lines mark radio restarts when the `ALL` filter is active.
 
 ## Related pages
 

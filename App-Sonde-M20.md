@@ -3,14 +3,19 @@
 
 # Sonde M20
 
-This page documents the `Sonde M20` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
+This page documents the `Sonde M20` overlay application for Fusion in firmware `v8.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
+
+> [!TIP]
+> The [Sonde](./App-Sonde) app decodes the M10, M20, MRZ, and RS41 in one application and can find the type by itself. Install this single-type app only if you want one decoder in fewer Flash pages.
 
 > [!NOTE]
-> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1. In the controls below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
+> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 V3 or `LEFT` / `RIGHT` on UV-K1.
 
 `Sonde M20` decodes Meteomodem M20 radiosonde frames. It shows the serial number, latitude, longitude, altitude, GPS-derived vertical speed, horizontal speed and heading, temperature, and relative humidity when the frame contains those fields. Set the receive VFO to the sonde frequency in FM with wide bandwidth before launching the app.
 
-Live M20 reception has been validated on a UV-K1. Each valid frame triggers two short flashes of the green LED, providing a visible confirmation even when the speaker is muted.
+![Sonde M20 showing decoded telemetry](images/sondem20.png)
+
+Each valid frame triggers two short flashes of the green LED, providing a visible confirmation even when the speaker is muted.
 
 | Key | Action |
 | --- | --- |

@@ -3,10 +3,10 @@
 
 # SystemInfo
 
-This page documents the `SystemInfo` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
+This page documents the `SystemInfo` overlay application for Fusion in firmware `v8.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 > [!NOTE]
-> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1. In the controls below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
+> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 V3 or `LEFT` / `RIGHT` on UV-K1.
 
 `SystemInfo` is a read-only diagnostic viewer for the running Fusion firmware and radio. It presents a smoothly scrolling report organized into seven sections:
 
@@ -20,9 +20,13 @@ This page documents the `SystemInfo` overlay application for Fusion in firmware 
 | `CODE` | QR code for the firmware project |
 | `WIKI` | QR code for this documentation |
 
+![Firmware section of SystemInfo](images/systeminfo.png)
+
+![System section of SystemInfo](images/systeminfo-system.png)
+
 | Key | Action |
 | --- | --- |
-| `UP/LEFT` or `DOWN/RIGHT` | Scroll one row; hold to repeat |
+| `UP` or `DOWN` | Scroll one row; hold to repeat |
 | `EXIT` | Exit the application |
 
 Battery, uptime, temperature, and live memory values refresh while they are visible. Other keys have no action. `SystemInfo` does not modify radio settings. It is separate from the resident `SysInf` menu item, which provides a smaller firmware/build overview without installing an overlay app.

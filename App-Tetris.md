@@ -3,17 +3,19 @@
 
 # Tetris
 
-This page documents the `Tetris` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
+This page documents the `Tetris` overlay application for Fusion in firmware `v8.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 > [!NOTE]
-> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1. In the controls below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
+> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 V3 or `LEFT` / `RIGHT` on UV-K1.
 
 `Tetris` uses a 16 × 16 visible well, a shuffled seven-piece bag, ghost piece, next-piece preview, score, lines, and levels. The best score is saved between launches.
 
+![Tetris game](images/tetris.png)
+
 | Key | Action |
 | --- | --- |
-| `4` or `UP/LEFT` | Move left |
-| `6` or `DOWN/RIGHT` | Move right |
+| `4` or `UP` | Move left |
+| `6` or `DOWN` | Move right |
 | `M` or `2` | Rotate the piece |
 | `8` | Soft drop |
 | `*` or `0` | Hard drop |

@@ -3,9 +3,11 @@
 
 # AF Scope
 
-This page documents the `AF Scope` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
+This page documents the `AF Scope` overlay application for Fusion in firmware `v8.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 `AF Scope` examines the demodulated audio produced by the BK4829 receiver. It is an audio oscilloscope and steady-tone tuner, not an RF spectrum analyzer: its signal path is antenna → BK4829 demodulator → audio output → PA4 ADC. Use [Spectrum3D](./App-Spectrum3D) to inspect a swept RF range.
+
+![AF Scope showing a steady audio tone](images/afscope.png)
 
 ## Views
 
@@ -19,7 +21,7 @@ In `SCOPE`, the timebase ranges from `0.8` to `13 ms/div` and gain from `AUTO` t
 ## Controls
 
 > [!NOTE]
-> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1.
+> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 V3 or `LEFT` / `RIGHT` on UV-K1.
 
 | Key | Action |
 | --- | --- |

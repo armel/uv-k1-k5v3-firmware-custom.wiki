@@ -3,9 +3,14 @@
 
 # Sonde MRZ
 
-This page documents the `Sonde MRZ` receive-only overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
+This page documents the `Sonde MRZ` receive-only overlay application for Fusion in firmware `v8.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
+
+> [!TIP]
+> The [Sonde](./App-Sonde) app decodes the M10, M20, MRZ, and RS41 in one application and can find the type by itself. Install this single-type app only if you want one decoder in fewer Flash pages.
 
 `Sonde MRZ` receives and decodes `MRZ-N1` and `MP3-H1` radiosondes. It validates the frame CRC and displays the compact sonde identifier, latitude, longitude, altitude, vertical speed, horizontal speed, heading, temperature, and relative humidity. Reception has been validated on the radio with an operational MRZ sonde.
+
+![Sonde MRZ showing decoded telemetry](images/sondemrz.png)
 
 Set the receive VFO to the sonde's published frequency in FM with wide bandwidth before launching the app. Operational weather sondes are normally found in the `400–406 MHz` meteorological band. The speaker is not required for decoding and is off by default.
 

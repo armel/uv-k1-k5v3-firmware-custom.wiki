@@ -3,9 +3,11 @@
 
 # AIS RX
 
-This page documents the `AIS RX` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
+This page documents the `AIS RX` overlay application for Fusion in firmware `v8.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 `AIS RX` is a receive-only `9600 bit/s` Automatic Identification System decoder. It listens to one VFO at a time and keeps the eight most recent vessels, merging dynamic position reports and static/voyage data by MMSI. Real reception has been validated on AIS 1.
+
+![AIS RX showing the position and speed of a vessel](images/aisrx.png)
 
 ## Setup and display
 
@@ -20,7 +22,7 @@ Supported message types include Class A position reports 1/2/3, static/voyage ty
 ## Controls
 
 > [!NOTE]
-> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1.
+> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 V3 or `LEFT` / `RIGHT` on UV-K1.
 
 | Key | Action |
 | --- | --- |

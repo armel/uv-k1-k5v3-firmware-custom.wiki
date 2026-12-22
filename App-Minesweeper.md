@@ -3,12 +3,14 @@
 
 # Minesweeper
 
-This page documents the `Minesweeper` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
+This page documents the `Minesweeper` overlay application for Fusion in firmware `v8.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 > [!NOTE]
-> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1. In the controls below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
+> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 V3 or `LEFT` / `RIGHT` on UV-K1.
 
 `Minesweeper` is played on a `15 × 6` field containing 12 mines. The mines are placed only when the first tile is revealed, outside that tile and its neighbours, so the first move is always safe. Reveal every safe tile or correctly flag all 12 mines to win.
+
+![Minesweeper game](images/minesweeper.png)
 
 | Key | Action |
 | --- | --- |

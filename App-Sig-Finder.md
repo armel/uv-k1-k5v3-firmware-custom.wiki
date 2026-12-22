@@ -3,12 +3,14 @@
 
 # Sig Finder
 
-This page documents the `Sig Finder` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
+This page documents the `Sig Finder` overlay application for Fusion in firmware `v8.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 > [!NOTE]
-> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1. In the controls below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
+> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 V3 or `LEFT` / `RIGHT` on UV-K1.
 
 `Sig Finder` is a direction-finding aid for any carrier, including a fox, interferer, or the `121.5 / 243 MHz` homing signal of a distress beacon. Unlike FoxHunt's absolute signal display, its main indication is the number of decibels below the strongest recent level. It can also recognize the downward swept audio tone of an ELT or beacon homer and display `ELT`.
+
+![Sig Finder showing the relative signal level](images/sigfinder.png)
 
 Select the signal on the receive VFO before launching the app: use AM for a `121.5 / 243 MHz` homer and the appropriate modulation for other signals. EPIRB 406 can also open Sig Finder directly on either homing frequency and restore the original VFO on return. `FOLLOW` mode lets the peak decay at a selectable rate while moving toward a source; `SWEEP` holds the peak until `M` resets it for a new fixed-position bearing. The automatic attenuator adds attenuation before a strong signal saturates the receiver and removes it again as the signal weakens.
 
@@ -16,7 +18,7 @@ Select the signal on the receive VFO before launching the app: use AM for a `121
 | --- | --- |
 | `1` | Toggle `FOLLOW` / `SWEEP` and reset the peak |
 | `2` / `F`, then `2` | Select the next/previous audio mode: off, proximity beeps, normal listen, or USB listen |
-| `3`, `UP/LEFT`, or `DOWN/RIGHT` | Change the attenuation step and enter manual attenuation |
+| `3`, `UP`, or `DOWN` | Change the attenuation step and enter manual attenuation |
 | `F`, then `3` | Select the previous attenuation step |
 | `4` | Toggle automatic attenuation |
 | `5` / `F`, then `5` | Change the FOLLOW peak-decay rate (`0.5`, `1`, `2`, or `4 dB/s`) |

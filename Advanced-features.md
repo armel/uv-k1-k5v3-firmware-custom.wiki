@@ -3,12 +3,12 @@
 
 # Advanced features
 
-This page covers specialized or optional features that are not needed for basic radio operation: BEAM, RF log, RescueOps, UV Studio, Resume Mode, overlay games, and the research-oriented TX unlock procedure. AirCopy, FoxHunt, Beacon, Multiboot, and overlay apps have their own detailed pages.
+This page covers specialized or optional features that are not needed for basic radio operation: BEAM, RF log, RescueOps, UV Studio, Resume Mode, games, and the research-oriented TX unlock procedure. AirCopy, FoxHunt, Beacon, Multiboot, and overlay apps have their own detailed pages.
 
 For day-to-day radio usage, see [Radio operation](./Radio-operation). For scan-related features, see [Scanning](./Scanning).
 
 > [!NOTE]
-> Where this page mentions `UP` / `DOWN`, use the equivalent `LEFT` / `RIGHT` keys on UV-K1. The active navigation layout follows `SetNav`.
+> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 V3 or `LEFT` / `RIGHT` on UV-K1.
 
 ## On this page
 
@@ -27,22 +27,22 @@ For day-to-day radio usage, see [Radio operation](./Radio-operation). For scan-r
 
 ## AirCopy
 
-AirCopy transfers memory banks and settings between compatible radios. In v7 it is a `Service` feature and includes radio transfer, cable transport, comparison/skipping of identical blocks, and protected external-Flash cloning.
+AirCopy copies memory banks and settings between two radios, over the air or through a cable. With a cable it can also clone the external Flash. Since `v8.0.0` it is an overlay app.
 
-See [AirCopy](./AirCopy) for edition availability, controls, protocol compatibility, radio transfers, `CABLE COPY`, and `Flash 2M` safety information.
+See [AirCopy](./AirCopy) for the controls and the safety information.
 
 ## Multiboot, Multiconfig, and overlay apps
 
 Two larger platforms are documented separately:
 
 * [Multiboot and Multiconfig](./Multiboot-and-Multiconfig) explains `Main` plus four firmware slots, the startup selector, independent configuration banks, `SetCfg`, and UV Studio slot management.
-* [Overlay apps](./Overlay-apps) explains Fusion's 64-slot `.app` platform, installation through UV Studio, the `F + 7` launcher, compatibility checks, and app development.
+* [Overlay apps](./Overlay-apps) explains how to install apps with UV Studio, launch them with `F + 7`, and how much room they take.
 
 ## BEAM transfer mode
 
-BEAM is an optional direct transfer mode for one VFO or memory channel. Unlike [AirCopy](./AirCopy), which transfers memory banks or settings sections, BEAM is meant for quickly sharing the currently selected setup with another compatible radio.
+BEAM is a direct transfer mode for one VFO or memory channel. Unlike [AirCopy](./AirCopy), which transfers memory banks or settings sections, BEAM is meant for quickly sharing the currently selected setup with another compatible radio.
 
-Assign `BEAM` to one of the customizable shortcuts (`F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, or `M Long`), then trigger that shortcut to open BEAM mode.
+BEAM is the installable [Beam](./App-Beam) overlay app. Assign `BEAM` to one of the customizable shortcuts (`F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, or `M Long`), then trigger that shortcut to open BEAM mode.
 
 In BEAM mode:
 
@@ -58,43 +58,22 @@ See [Button functions](./Button-functions#beam-action) for the shortcut-level de
 
 ## FoxHunt
 
-[FoxHunt](./Fox-Hunt) is a receive-only signal-strength and direction-finding application. In v7 it is an installable Fusion overlay app and can advertise the `FOX HUNT` shortcut action.
+[FoxHunt](./Fox-Hunt) is a receive-only signal-strength and direction-finding application. It is an installable overlay app, and the `FOX HUNT` action opens it.
 
 ## Beacon
 
-[Beacon](./Beacon) is a separate ARDF-style Morse transmitting application with its own `BEACON` shortcut action and safety requirements. In v7 it is installed as a Fusion overlay app.
+[Beacon](./Beacon) is a separate ARDF-style Morse transmitting application with its own `BEACON` shortcut action and safety requirements. It is an installable overlay app.
 
 ## RF log
 
-Builds with RX/TX logging add an `RF LOG` shortcut action. Assign it to `F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, or `M Long`, then trigger that shortcut to open the history screen.
+The radio can log its receptions and transmissions in external Flash: frequency or channel, direction, duration, S-meter peak or power, and lowest battery voltage. It is useful to check what happened on a channel while you were away.
 
-The RF log records receive, monitor, and transmit sessions to external flash. It is useful for checking recent activity after scanning, monitoring an unattended channel, or reviewing transmissions made during field use.
+1. Set `RfLog` to `ON` in the [Radio menu](./Menu#main-menu). It is `OFF` by default.
+1. Install the [RF Log](./App-RF-Log) app to read the log on the radio, and assign the `RF LOG` action to a key if you want a shortcut.
 
-Each logged traffic entry stores:
+[UV Studio](./UV-Studio#rf-log) can also show the activity live and export the log, without the app.
 
-* frequency, or the memory channel reference when the session came from a saved channel
-* RX or TX direction
-* session duration
-* peak RX S-meter level for received sessions, or TX power level for transmitted sessions
-* lowest battery voltage measured during the session
-
-The log view shows the latest entries first and exposes up to 512 traffic entries. When the `ALL` filter is selected, horizontal separator lines mark radio restarts.
-
-<img width="640" height="384" alt="screenshot_2026-08-04_01-36-59-167Z" src="https://github.com/user-attachments/assets/5e0d22a1-4a48-46ed-bbc1-c90c77418120" />
-
-Controls on the RF log screen:
-
-* `UP` / `DOWN`: scroll through entries
-* `F` + `UP`: jump to the newest entry
-* `F` + `DOWN`: jump to the oldest visible entry
-* `M`: cycle the filter between `ALL`, `RX`, and `TX`
-* `* SCAN`: cycle the right-side detail badge between duration, S-meter / TX power, and lowest battery voltage
-* long-press `M`: open the clear confirmation; long-press `M` again on `CLEAR LOG / SURE?` to erase the log
-* `EXIT`: leave the RF log screen, or cancel the clear confirmation
-
-The log is stored in a reserved external-flash area, so it survives normal power cycles. `v6.2.0` moves that area from `0x1E0000` to `0x018000`; entries created by `v6.1.0` are not migrated, so the log starts fresh after upgrading. Clearing the log erases the current reserved area.
-
-See [Button functions](./Button-functions#rf-log-action) for the shortcut-level details.
+See [Button functions](./Button-functions#rf-log-action) for the shortcut.
 
 ## RescueOps
 
@@ -106,9 +85,7 @@ I would like to clarify that I am not an expert in emergency services; however, 
 
 The RescueOps feature has been specifically developed to integrate into a communication system designed for first responders (firefighters, etc.). It adds restricted field controls and enhanced Flashlight behavior, which can be set to fixed, blinking, or SOS modes. The `SetKey` menu selects the startup key used with `PTT` to enter or leave RescueOps mode. By default the key is `MENU`, but it can also be `UP`, `DOWN`, `EXIT`, or `* SCAN`.
 
-The RescueOps flashlight action cycles through off, fixed, blinking, and SOS behavior when pressed repeatedly. Starting with `v6.1.0`, if the flashlight has remained active for at least approximately `2.5 seconds` since the previous press, the next press turns it off directly instead of continuing to the next pattern. This makes a later single press a predictable off control while preserving rapid pattern selection.
-
-In v7, RescueOps is included in `Fusion`. AirCopy is a separate `Service` capability; enabling RescueOps does not by itself enable AirCopy.
+The RescueOps flashlight action cycles through off, fixed, blinking, and SOS behavior when pressed repeatedly. If the flashlight has remained active for at least approximately `2.5 seconds` since the previous press, the next press turns it off directly instead of continuing to the next pattern. This makes a later single press a predictable off control while preserving rapid pattern selection.
 
 ### Usage
 
@@ -137,17 +114,16 @@ Once in RescueOps mode, each normal startup keeps the transceiver in this mode. 
 
 ## Game
 
-The Fusion app catalog includes a small Breakout game and several other games.
+The app catalog includes a small Breakout game and several [other games](./Overlay-applications#games-and-visual-demos).
 
-* In `Fusion`, press `F+7` to open the [overlay-app launcher](./Overlay-apps), then install and select `Breakout` or another game.
-* `Service` does not include the app launcher or a resident game.
+* Install `Breakout` or another game with [UV Studio](./UV-Studio#apps), then press `F+7` and select it.
 * To exit, press `EXIT`
 * You can pause the game with `M`
 * Move the paddle using `4` or `UP` to go left, and `0` or `DOWN` to go right
 
-This game has no ambition beyond fun. The idea was simply to explore what is possible on the Quansheng K5 alongside its radio features. Think of it as a playful nod to the Nokia 3310 era.
+This game has no ambition beyond fun. The idea was simply to explore what is possible on a Quansheng radio alongside its radio features. Think of it as a playful nod to the Nokia 3310 era.
 
-![Game](https://github.com/user-attachments/assets/45e20b92-3955-4313-84d7-6c831be1e176)
+![Breakout game](images/breakout.png)
 
 ## UV Studio
 
@@ -158,24 +134,24 @@ This game has no ambition beyond fun. The idea was simply to explore what is pos
 It provides the radio's browser-based viewing, control, maintenance, and recovery workflows:
 
 * live `128x64` screen mirroring
-* virtual UV-K1 and UV-K5 keypads with supported short and long presses
+* virtual keypad with short and long presses
 * compatible RF-log streaming, analytics, and CSV export
 * firmware flashing from stable edition catalogs or a local file
 * Multiboot firmware-slot/asset management and Fusion overlay-app management
 * calibration backup and restore
 * custom boot-logo upload and download
-* Service-only external-Flash backup/restore and guided factory-software recovery
+* external-Flash backup/restore and guided factory-software recovery
 
 It uses `Web Serial` and runs locally in a compatible desktop browser without an installation, server, or account.
 
 > [!IMPORTANT]
 > Viewer key control does not provide remote TX. UV Studio cannot start a transmission, and its on-screen `PTT` does not transmit.
 
-See [UV Studio](./UV-Studio) for version status, edition requirements, radio modes, safety information, and the complete workflows.
+See [UV Studio](./UV-Studio) for version status, radio modes, safety information, and the complete workflows.
 
 ## Resume Mode
 
-Your transceiver will restart in the same state it was in before being turned off. If it was in Bandscope mode, scanning, or running a Fusion overlay app such as `Broadcast FM`, it can resume that state at the next normal startup. Hold `EXIT` while powering on to bypass overlay-app resume and start on the main screen.
+Your transceiver will restart in the same state it was in before being turned off. If it was scanning or running an overlay app such as `Broadcast FM`, it can resume that state at the next normal startup. Hold `EXIT` while powering on to bypass overlay-app resume and start on the main screen.
 
 ## TX on all bands
 

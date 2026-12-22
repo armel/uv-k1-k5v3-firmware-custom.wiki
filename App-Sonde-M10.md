@@ -3,12 +3,17 @@
 
 # Sonde M10
 
-This page documents the `Sonde M10` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
+This page documents the `Sonde M10` overlay application for Fusion in firmware `v8.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
+
+> [!TIP]
+> The [Sonde](./App-Sonde) app decodes the M10, M20, MRZ, and RS41 in one application and can find the type by itself. Install this single-type app only if you want one decoder in fewer Flash pages.
 
 > [!NOTE]
-> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1. In the controls below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
+> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 V3 or `LEFT` / `RIGHT` on UV-K1.
 
 `Sonde M10` is a receive-only decoder for standard Meteomodem M10 radiosondes. It validates M10 telemetry frames and displays the serial number, latitude, longitude, altitude, vertical speed, horizontal speed, heading, outside temperature, and relative humidity. Live reception has been validated in the field with an operational M10 sonde.
+
+![Sonde M10 showing decoded telemetry](images/sondem10.png)
 
 Set the receive VFO to the sonde's published frequency in FM with wide bandwidth before launching the app. Operational weather sondes are normally found in the `400–406 MHz` meteorological band. The speaker is not required for decoding and is off by default.
 

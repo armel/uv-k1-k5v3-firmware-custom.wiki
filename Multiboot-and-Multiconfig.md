@@ -3,12 +3,12 @@
 
 # Multiboot and Multiconfig
 
-Compatible firmware can keep several F4HWN images in the radio's external Flash and restore one from a selector at startup. Each firmware slot has its own configuration bank by default, so trying another edition does not overwrite the channels and settings used by the other slots.
+Compatible firmware can keep several F4HWN images in the radio's external Flash and restore one from a selector at startup. Each firmware slot has its own configuration bank by default, so trying another version does not overwrite the channels and settings used by the other slots.
 
-Multiboot is included in both official v7 editions, `Fusion` and `Service`. Firmware slots and their v7 assets are managed with [UV Studio](./UV-Studio#firmware-slots) while the radio is running normally.
+Firmware slots and their assets are managed with [UV Studio](./UV-Studio#firmware-slots) while the radio is running normally.
 
 > [!IMPORTANT]
-> Only put an F4HWN image with Multiboot support in a firmware slot. A v5, stock, or other non-Multiboot firmware may run after being restored, but it cannot open the startup selector to return to another slot. Install a v7 image while v7 is running so UV Studio can also write its assets.
+> Only put an F4HWN image made for the UV-K1 and UV-K5 V3, with Multiboot support, in a firmware slot. The stock firmware has no startup selector, so you could not return to another slot from it.
 
 ## Firmware slots
 
@@ -25,14 +25,14 @@ The four user slots live only in external Flash until selected. Installing or er
 
 ## Installing a firmware in a slot
 
-1. Start the radio normally with a v7 Multiboot-enabled firmware.
+1. Start the radio normally.
 1. Connect it to a desktop browser with a supported USB data connection.
 1. Open [UV Studio](https://armel.github.io/uvstudio/) and select `Firmware Slots`.
-1. Select a compatible stable v7 F4HWN build from the catalog, or choose a compatible local `.bin` package.
+1. Select an F4HWN build from the catalog, or choose a compatible local `.bin` package.
 1. Choose slot `1`, `2`, `3`, or `4` and optionally edit its display name.
 1. Select `Write to slot`, confirm, and wait for the firmware and asset write and verification steps to finish.
 
-Each slot accepts an application image up to `118 KiB` and has its own `16 KiB` v7 asset zone. UV Studio verifies the firmware and the matching asset pack by build identifier, size, and CRC.
+Each slot accepts an application image up to `118 KiB` and has its own `16 KiB` asset zone. UV Studio verifies the firmware and the matching asset pack by build identifier, size, and CRC.
 
 After refreshing the table, UV Studio compares each recognized F4HWN slot with the latest stable catalog build for the same edition. The `Update` column marks an equal version `Up to date` or offers `Update to v…` for an older one. Selecting the update downloads the catalog image and runs the same confirmed erase, write, and full-CRC verification flow. The slot's associated configuration bank is not reset.
 
@@ -44,7 +44,7 @@ After refreshing the table, UV Studio compares each recognized F4HWN slot with t
 1. Hold `M` (`MENU`) by itself while switching the radio on. Do not hold `PTT`.
 1. Release the key when the `F4HWN MULTIBOOT` screen appears.
 1. Wait while the radio scans and validates the slots.
-1. Use `UP` / `DOWN` on UV-K5, or `LEFT` / `RIGHT` on UV-K1, to select `M` or slot `1` to `4`. The active layout follows `SetNav`.
+1. Use the navigation keys to select `M` or slot `1` to `4`.
 1. Press `M` to select it, then press `M` again on `Restore ...?` to confirm.
 1. Do not switch the radio off during `Writing / Verify`. The radio restarts automatically with the selected firmware.
 
@@ -64,9 +64,9 @@ By default, selecting firmware slot `N` also selects configuration bank `N`:
 | slot `3` | `CFG 3` | its own copy of the same configuration areas |
 | slot `4` | `CFG 4` | its own copy of the same configuration areas |
 
-Calibration data, the boot logo, Multiboot metadata, app slots, and the RF log are shared rather than duplicated in each configuration bank. Firmware assets are different: `Main` and each user firmware slot have their own matching `16 KiB` asset zone.
+Calibration data, the boot logo, Multiboot metadata, apps, and the RF log are shared rather than duplicated in each configuration bank. Firmware assets are different: `Main` and each user firmware slot have their own matching `16 KiB` asset zone.
 
-An unused configuration bank starts with factory defaults the first time it is used. This separation is useful when editions have different settings or when you want to test a firmware without modifying the normal `Main` configuration.
+An unused configuration bank starts with factory defaults the first time it is used. This separation is useful when you want to test a firmware without modifying the normal `Main` configuration.
 
 ## Using SetCfg
 
@@ -84,7 +84,7 @@ Confirming the bank already in use is a no-op. If the new state cannot be record
 A `SetCfg` override survives normal power cycles. It does not permanently redefine the default configuration bank of a firmware slot: selecting a firmware through Multiboot always restores the natural association between the selected slot and its bank (`Main` to `CFG M`, or slot `N` to `CFG N`). Select another bank with `SetCfg` again after switching firmware if required.
 
 > [!CAUTION]
-> `SetCfg` deliberately allows configurations to be shared across firmware editions and versions. Compatibility is your responsibility. Back up important channel/settings data before opening a bank with firmware that may use a different data layout.
+> `SetCfg` deliberately allows configurations to be shared across firmware versions. Compatibility is your responsibility. Back up important channel/settings data before opening a bank with firmware that may use a different data layout.
 
 In UV Studio, `Reset config` erases the configuration bank associated with user slot `1` to `4` without erasing its firmware. The next boot using that bank recreates default settings. `CFG M` is protected from this command; use the firmware's normal factory-reset procedure for the Main configuration.
 

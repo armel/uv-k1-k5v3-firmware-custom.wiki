@@ -3,16 +3,18 @@
 
 # Plasma
 
-This page documents the `Plasma` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
+This page documents the `Plasma` overlay application for Fusion in firmware `v8.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 > [!NOTE]
-> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1. In the controls below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
+> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 V3 or `LEFT` / `RIGHT` on UV-K1.
 
 `Plasma` displays nine animated full-screen scenes: `CLASSIC`, `RIPPLE`, `SILK`, `DUNES`, `WARP`, `MOIRE`, `ZONE`, `BLOBS`, and `LAVA`. The scenes combine moving sine fields, radial ripples, Fresnel-style interference, or metaballs. Three rendering modes are available: sweeping bands, ordered dithering, and iso-contours.
 
+![A Plasma scene](images/plasma.png)
+
 | Key | Action |
 | --- | --- |
-| `UP/LEFT` or `DOWN/RIGHT` | Increase/decrease animation speed (`1`–`8`) |
+| `UP` or `DOWN` | Increase/decrease animation speed (`1`–`8`) |
 | `1`–`9` | Select a scene directly and disable automatic cycling |
 | `*` | Cycle `BANDS`, `DITHER`, and `CONTOUR` rendering |
 | `0` | Invert the display |

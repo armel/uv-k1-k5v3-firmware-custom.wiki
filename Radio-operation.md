@@ -5,7 +5,7 @@
 
 This page covers the day-to-day operation of the transceiver: switching between VFO and memory mode, reading the status bar, understanding TX restrictions, and managing sleep behavior.
 
-For scan-related features, see [Scanning](./Scanning). For browser-based live viewing and maintenance, see [UV Studio](./UV-Studio). For radio-to-radio copying, see [AirCopy](./AirCopy). For RescueOps, Resume Mode, the built-in game, and the research-oriented TX unlock procedure, see [Advanced features](./Advanced-features).
+For scan-related features, see [Scanning](./Scanning). For browser-based live viewing and maintenance, see [UV Studio](./UV-Studio). For radio-to-radio copying, see [AirCopy](./AirCopy). For RescueOps, Resume Mode, the games, and the research-oriented TX unlock procedure, see [Advanced features](./Advanced-features).
 
 > [!WARNING]
 > Do not use Quansheng CPS. It overwrites custom settings.
@@ -32,11 +32,34 @@ For scan-related features, see [Scanning](./Scanning). For browser-based live vi
 
 ## Basic operation & configuration
 
-The radio display is split into an upper VFO and a lower VFO. You can change upper/lower selection by pressing `F` + `2 A/B` (or by long-pressing `2 A/B`).
+The radio display is split into an upper VFO and a lower VFO. You can change upper/lower selection by pressing `F` + `2 A/B`, or by long-pressing `2 A/B`.
 
-Each VFO can operate independently in either frequency mode or channel mode. To switch modes, select the desired VFO and press `F` + `3 VFO/MR` (or long-press `3 VFO/MR`).
+Each VFO can operate independently in either frequency mode or channel mode. To switch modes, select the desired VFO and press `F` + `3 VFO/MR`, or long-press `3 VFO/MR`.
 
-![DW](https://github.com/user-attachments/assets/a6edbe0e-3ec3-4e08-98e4-b6d0036d0444)
+Channel mode, with a memory channel on each VFO:
+
+![Main screen in channel mode](images/main-screen.png)
+
+Frequency mode:
+
+![Main screen in frequency mode](images/main-vfo.png)
+
+### Reading the main screen
+
+The two halves of the screen use the same layout:
+
+| Element | Meaning |
+| --- | --- |
+| `►` | the selected VFO |
+| `>>` | the VFO that received the last signal |
+| `RX`, `TX` | the VFO that is receiving or transmitting |
+| padlock next to the name | transmission is not allowed: the frequency is outside the `F Lock` plan and `TXLock` is `ON` |
+| `0003` | the channel number in channel mode; in frequency mode, `F1` to `F7` is the band |
+| `RRF`, `TST`, on the right | the scan list of the channel, by its name or its number; `OFF` means no list, `ALL` every list, and `EX` a channel excluded from the scan until the next restart |
+
+With `SetGUI` on `TINY`, as in the pictures, the last line of each VFO gives, from left to right: the modulation, the power, the frequency step, the bandwidth (`WIDE`, `NAR`, or `NAR+`), and the squelch level. An `R` in this line means that the RX and TX frequencies are reversed. During reception, the line between the two VFOs shows the signal level in `dBm` and S units, and the RX audio profile appears next to the name.
+
+On this screen, `RIGHT` raises a value and `LEFT` lowers it on the UV-K1; on the UV-K5 V3, these are `UP` and `DOWN`. Press `F` first to change the squelch the same way.
 
 In `frequency mode`, you manually enter the frequency with the keypad. You can also change different options for that VFO in the menu (the first 13 menu entries). Once the VFO is set up, the settings can be saved to a memory channel by going into the `ChSave` menu and choosing the target memory channel.
 
@@ -46,26 +69,36 @@ For frequency scan, memory scan, `ScnRng`, and DCS / CTCSS scanning, see [Scanni
 
 ## Status bar
 
-At the top of the screen, on the first line, is the status bar. It displays a lot of information. Here are some examples:
+The first line of the screen is the status bar. Some examples:
 
-| Screenshot&nbsp;of&nbsp;the&nbsp;Quansheng&nbsp;K5&nbsp;running&nbsp;the&nbsp;F4HWN&nbsp;firmware                | Description |
+| Status bar | Description |
 | --- | --- |
-|![1](https://github.com/user-attachments/assets/bc36b81f-0c7e-4c30-ae0d-80a4144437bf) | DWR means RxMode is set to DUAL RX RESPOND, OP means PTT is set to ONEPUSH, the F icon means the `F` key has been pressed, and you see the battery voltage. |
-|![2](https://github.com/user-attachments/assets/fa08eaac-3f68-42b4-a991-27bc2ce15d44) | PS means Power Save is activated, DW means RxMode is set to MAIN TX / DUAL RX, VX means VOX is activated, CL means PTT is set to CLASSIC, the lock icon means the keypad is locked, and you see the battery voltage. |
-|![3](https://github.com/user-attachments/assets/d385e1ce-94cb-4593-9828-5397259ff779) | PS means Power Save is activated, MO means RxMode is set to MAIN ONLY, CL means PTT is set to CLASSIC, and you see the battery percentage. |
-|![4](https://github.com/user-attachments/assets/c202db4e-c77d-4033-a42a-d770415126eb) | MO means RxMode is set to MAIN ONLY, OP means PTT is set to ONEPUSH, the Light icon means the manual Backlight control is activated, and you see the battery percentage. |
-|![5](https://github.com/user-attachments/assets/53ecb27a-9442-43b5-819b-4cbb042ca593) | The RX timer on the left indicates how long it has been since you received a signal, OP means PTT is set to ONEPUSH, the Light icon means the manual Backlight control is activated and you see the battery percentage. |
-|![6](https://github.com/user-attachments/assets/d8fa4c00-81bc-4593-a4f1-96a54ffdf744) | The small `PMR` in reverse video and `><` mean you are currently scanning list `PMR`, CL means PTT is set to CLASSIC, the Light icon means the manual Backlight control is activated, and you see the battery percentage. |
-|![7](https://github.com/user-attachments/assets/5abe40a1-4092-449b-b5e1-7074d5111d86) | The `ALL` icon and `><` mean you are currently scanning all listed channels, OP means PTT is set to ONEPUSH, the Light icon means the manual Backlight control is activated, and you see the battery percentage. |
+| ![Status bar in normal use](images/status-normal.png) | `CM` is the active configuration bank, `DR` means that `RxMode` is `DUAL RX RESPOND`, `CL` that `SetPTT` is `CLASSIC`. The battery percentage is on the right. |
+| ![Status bar after pressing F](images/status-f.png) | The `F` key was pressed: the next key gives its second function. |
+| ![Status bar with the keypad locked](images/status-lock.png) | The padlock means that the keypad is locked. Hold `F` to lock or unlock it. |
+| ![Status bar while dual watch is paused](images/status-hold.png) | `><` replaces the receive mode while dual watch is paused, for example just after a reception. |
+| ![Status bar with the reception timer](images/status-timer.png) | The timer shows the length of the current reception, or the time left when transmitting. It appears when `SetTmr` is `ON`. |
+| ![Status bar during a memory scan](images/status-scan.png) | The radio scans all the listed channels. `ALL` can be replaced by the name or number of a list, or by `MIX`, followed by `+` with priority scan. An `S` means a frequency scan or a tone search. |
+
+From left to right, the status bar can show:
+
+| Position | Content |
+| --- | --- |
+| left | the configuration bank, `CM` or `C1` to `C4`; or the scan list; or the timer |
+| next | the receive mode, or `><` while dual watch is paused |
+| next | `VX` when VOX is on |
+| next | `CL` or `OP`: `SetPTT` on `CLASSIC` or `ONEPUSH` |
+| middle | one icon only, the first that applies: keypad lock, `F` key, mute, manual backlight, or the number of unread APRS frames (`M` for a message) |
+| right | the battery voltage or percentage, chosen with `BatTxt`, and the battery gauge |
 
 > [!NOTE]
-> About `RxMode`, `MO` means MAIN ONLY, `DW` means MAIN TX / DUAL RX, `DWR` means DUAL RX RESPOND, `XB` means CROSS BAND, `FR` means FULL RX RESPOND, and `FW` means MAIN TX / FULL RX.
+> About `RxMode`, `MO` means MAIN ONLY, `DW` means MAIN TX / DUAL RX, `DR` means DUAL RX RESPOND, `XB` means CROSS BAND, `FR` means FULL RX RESPOND, and `FW` means MAIN TX / FULL RX.
 
-On Multiconfig builds with hot bank switching, the left side of the status bar normally shows the active configuration bank: `CM` for `CFG M`, or `C1` to `C4`. This replaces the `PS` indicator shown in some older screenshots. The label is temporarily hidden when that status-bar area is used for scan or NOAA information, an active RX/TX timer, or the RF Log filter. You can always verify the independent firmware-slot and configuration-bank values on the `SysInf` identity page.
+On Multiconfig builds with hot bank switching, the left side of the status bar normally shows the active configuration bank: `CM` for `CFG M`, or `C1` to `C4`. The label is temporarily hidden when that status-bar area is used for scan information, an active RX/TX timer, or the RF Log filter. You can always verify the independent firmware-slot and configuration-bank values on the `SysInf` identity page.
 
 ## Full Watch: FR and FW
 
-Available starting with `v6.1.0`, Full Watch extends ordinary dual watch beyond the upper and lower VFO. It also watches the memory channels selected in `PriCh1` and `PriCh2`:
+Full Watch extends ordinary dual watch beyond the upper and lower VFO. It also watches the memory channels selected in `PriCh1` and `PriCh2`:
 
 * `FULL RX RESPOND` (`FR`) watches all available entries. When a signal is received on a priority channel, that channel is promoted to the display and the displaced VFO continues in the background. PTT can therefore respond on the promoted channel.
 * `MAIN TX FULL RX` (`FW`) performs the same receive watch, but PTT remains fixed on the VFO selected as main.
@@ -97,7 +130,7 @@ Important difference:
 * `BatCal` changes the voltage reading
 * `BatTyp` changes the `%` calculation, not the measured voltage itself
 
-Current `BatTyp` choices are:
+The `BatTyp` choices are:
 
 * `1600mAh K5`
 * `2200mAh K5`
@@ -180,7 +213,7 @@ Once in sleep mode:
 
 * the screen is completely off
 * the red LED at the base of the antenna blinks
-* the BK4819 module goes into deep sleep mode and wakes up periodically every:
+* the BK4829 transceiver goes into deep sleep mode and wakes up periodically every:
   * 2 seconds if `BatSav` is set to `1:1`
   * 4 seconds if `BatSav` is set to `1:2`
   * 6 seconds if `BatSav` is set to `1:3`
@@ -189,11 +222,11 @@ Once in sleep mode:
 
 To exit sleep mode, you simply need to:
 
-* receive a signal during the BK4819 periodic wake-up phase
+* receive a signal during the BK4829 periodic wake-up phase
 * initiate a transmission by pressing the PTT button
 * or press any other button
 
-As an example, I tested sleep mode on two K5(8) radios with calibrated and fully charged batteries, using the same settings, frequencies, mode (`DWR`), and `BatSav` set to `1:5`. The only difference was that one radio had sleep mode enabled while the other did not. After 36 hours of operation, the radio without sleep mode had only 20% battery remaining, while the one with sleep mode still had 60% battery.
+As an example, I tested sleep mode on two K5(8) radios with calibrated and fully charged batteries, using the same settings, frequencies, mode (`DR`), and `BatSav` set to `1:5`. The only difference was that one radio had sleep mode enabled while the other did not. After 36 hours of operation, the radio without sleep mode had only 20% battery remaining, while the one with sleep mode still had 60% battery.
 
 ## 1750 Hz tone burst for repeater access
 

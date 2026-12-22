@@ -6,11 +6,11 @@
 The menu can be accessed with the `M` button _(short press)_.
 
 > [!NOTE]
-> Navigation uses `UP` / `DOWN` on UV-K5, or `LEFT` / `RIGHT` on UV-K1. The active layout follows the hidden-menu option `SetNav`.
+> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 V3 or `LEFT` / `RIGHT` on UV-K1.
 
-The category browser is used throughout both official v7 editions. Select a category with `UP` / `DOWN`, then press `M` to open its item list. The selected item is displayed on the left-hand side of the screen and its current value is shown on the right.
+The menu opens on the category browser. Select a category with `UP` / `DOWN`, then press `M` to open its item list. The selected item is displayed on the left-hand side of the screen and its current value is shown on the right.
 
-To find a menu item, browse its category or select `All` to use the original flat menu. You can also enter the **global menu item number** from the category screen; for instance, enter `52` to access `SysInf`. Direct number entry switches to `All`. Fusion has `74` normal items and `80` when the hidden items are visible. Service omits the RescueOps-only `SetKey`, so it has `73` and `79` respectively.
+To find a menu item, browse its category or select `All` to see every item in one list. You can also enter the **global menu item number** from the category screen; for instance, enter `52` to access `SysInf`. Direct number entry switches to `All`. Fusion `v8.0.0` has `79` normal items, and `85` when the hidden items are visible.
 
 Once the desired menu item is highlighted, pressing the `M` button enters that menu item.
 
@@ -18,25 +18,31 @@ Once the menu item is selected, pressing the `UP` and `DOWN` arrow buttons adjus
 
 From an item list, short-press `EXIT` to return to the category browser. Short-press `EXIT` again to leave the menu and return to the radio screen.
 
-![Menu](https://github.com/user-attachments/assets/e12cd5c2-c1ad-441d-819f-b90c047c2f7a)
+![Menu browser on the Radio category](images/menu-categories.png)
 
 ## Categorized menu browser
 
-The Fusion category screen shows the previous, current, and next category on the left. The right side shows how many items the highlighted category contains.
+The category screen shows the previous, current, and next category on the left. The right side shows how many items the highlighted category contains.
 
-| Category | Fusion items | Contents |
+Press `M` to enter the category. Each item then shows its name on the left, its current value on the right, and its number at the bottom:
+
+![The SetVol item in the Audio category](images/menu-item.png)
+
+Press `M` again to change the value, `UP` / `DOWN` to choose it, then `M` to save it or `EXIT` to cancel. The label at the top left gives the current category.
+
+| Category | Items | Contents |
 | --- | ---: | --- |
 | `Channels` | 21 | frequency step, power, tones, offset, bandwidth, channel and memory settings, plus `SetCfg` |
 | `Scan` | 6 | scan list, priority channels, resume mode and scan engine |
-| `Keys` | 10 in Fusion, 9 in Service | programmable shortcuts, keypad lock, PTT mode and call channel; Fusion also has RescueOps `SetKey` |
+| `Keys` | 10 | programmable shortcuts, keypad lock, PTT mode, call channel and RescueOps key |
 | `Power` | 4 | battery saver/display, inactivity timeout and screen saver |
-| `Display` | 12 | channel display, startup screen, backlight, UI, and font settings |
+| `Display` | 12 | channel display, startup screen, backlight, UI, system information and font settings |
 | `Timers` | 4 | TX timeout, EOT and RX/TX timer settings |
 | `Audio` | 6 | microphone, keypad beep, volume, RX audio profiles, and noise gate |
-| `Radio` | 6 | squelch, STE, roger beep, VOX and RX mode |
+| `Radio` | 11 | squelch, STE, roger beep, VOX, RX mode, callsign, APRS and RX/TX log |
 | `DTMF` | 5 | up/down codes, side tone, preload and live decoder |
 | `Service` | 6 | hidden startup menus; only visible after the hidden-menu boot gesture |
-| `All` | Fusion: 74/80; Service: 73/79 | normal/hidden totals in the original flat-menu order |
+| `All` | 79/85 | normal/hidden totals, in one numbered list |
 
 The item counter inside a filtered category is local to that category. Use `All`, or enter a number from the category screen, when you want the global numbers listed below.
 
@@ -47,13 +53,14 @@ The firmware remembers the last selected category and the last highlighted item 
 * in `All`, the first 13 items are the main live VFO/channel settings
 * `ScList`, `ScPri`, `PriCh1`, `PriCh2`, and `ScnRev` are the key scan-related items
 * `F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, and `M Long` control customizable shortcuts
+* a shortcut marked `N/A` needs an app that is not installed
 * the hidden menu is only available at startup with `PTT` + `SIDE BUTTON 1️⃣`
 
 ## Main menu
 
 The number in front of each menu item description is the **_menu item number_** that can be used for quick selection.
 1. `Step` - step of the frequency (in kHz), `UP` and `DOWN` buttons change frequency by this value, also you can only set a frequency that is multiple of half of this value.
-1. `Power` - radio output power (LOW 1 / LOW 2 / LOW 3 / LOW 4 / LOW 5 / MID / HIGH / USER). Note that USER power can be tuned via the `SetPower` menu.
+1. `Power` - radio output power (LOW 1 / LOW 2 / LOW 3 / LOW 4 / LOW 5 / MID / HIGH / USER). Note that USER power can be tuned via the `SetPwr` menu.
 1. `RxDCS` - receiver Digital-Coded Squelch. If you enable this, squelch will only unlock if this code is being received. You can start a DCS/CTCSS scan while you are in this menu option by pressing the `* SCAN` button.
 1. `RxCTCS` - receiver Continuous Tone-Coded Squelch System. Squelch will only unlock if this code is being received. You can start a DCS/CTCSS scan while you are in this menu option by pressing the `* SCAN` button.
 1. `TxDCS` - transmitter Digital-Coded Squelch, radio will send given code while transmitting
@@ -94,7 +101,7 @@ The number in front of each menu item description is the **_menu item number_** 
    * When "Sure?" pops up, press `M` button to save, or Exit to cancel
    * Short-press `EXIT` to move back one character; from the first character position, it exits name editing
    * Long-press `EXIT` to cancel the edit and return to the main menu.
-1. `ScList` - selects the scan list used for channel scanning: `01` to `24`, `ALL`, and, starting with `v6.1.0`, `MIX`.
+1. `ScList` - selects the scan list used for channel scanning: `01` to `24`, `ALL`, and `MIX`.
    * `MIX` combines a saved selection of numbered lists without changing the list assigned to each channel.
    * Select `MIX` and press `M` to open its editor.
    * Use the navigation keys or enter `01` to `24` to select a list, then press `M` to toggle it.
@@ -134,7 +141,7 @@ The number in front of each menu item description is the **_menu item number_** 
 1. `Roger` - roger beep at the end of transmission
 1. `STE` - squelch tail eliminator, eliminates noise at the end of a transmission
 1. `RP STE` - repeater squelch tail eliminator
-1. `1 Call` - one-key call channel; lets you quickly switch to that channel with the `9 Call` button
+1. `1 Call` - one-key call channel; lets you quickly switch to that channel with a long press on `9 Call`
 1. `UPCode` - DTMF code that is sent at the beginning of transmission
 1. `DWCode` - DTMF code that is sent at the end of a transmission
 1. `PTT ID` - sets if `UPCode` and/or `DWCode` should be transmitted
@@ -148,13 +155,18 @@ The number in front of each menu item description is the **_menu item number_** 
    * `BATTERY`: measured battery voltage, estimated battery percentage, and selected battery type/profile
    * `MEMORY`: FLASH and SRAM usage, when the memory page is enabled in the build
    * `CODE` / `WIKI`: QR codes for project links, when QR-code pages are enabled in the build
+
+   ![Identity page of SysInf](images/menu-sysinf.png)
+
+   On the identity page, `SLOT` is the running firmware slot and `CFG` the configuration bank. `M` means `Main`.
+
 1. `RxMode` - sets how the upper and lower frequency is used
    * MAIN ONLY - always transmits and listens on the main frequency (`MO`)
-   * DUAL RX RESPOND - listens to both frequencies, if signal is received on the secondary frequency it locks to it for a couple of seconds so you can respond to the call (`DWR`)
+   * DUAL RX RESPOND - listens to both frequencies, if signal is received on the secondary frequency it locks to it for a couple of seconds so you can respond to the call (`DR`)
    * CROSS BAND - always transmits on the primary and listens on the secondary frequency (`XB`)
    * MAIN TX DUAL RX - always transmits on the primary, listens to both (`DW`)
-   * FULL RX RESPOND - starting with `v6.1.0`, watches both displayed VFOs plus the valid channels configured in `PriCh1` and `PriCh2`. A received priority channel is promoted to the display so you can respond on it (`FR`)
-   * MAIN TX FULL RX - starting with `v6.1.0`, watches the same VFOs and priority channels, but transmission remains fixed on the selected main VFO (`FW`)
+   * FULL RX RESPOND - watches both displayed VFOs plus the valid channels configured in `PriCh1` and `PriCh2`. A received priority channel is promoted to the display so you can respond on it (`FR`)
+   * MAIN TX FULL RX - watches the same VFOs and priority channels, but transmission remains fixed on the selected main VFO (`FW`)
 
    The two Full Watch modes show `TRIPLE WATCH` with one usable priority channel or `QUAD WATCH` with two. A priority channel is ignored when it is unset, invalid, duplicated, or already displayed on a VFO. See [Full Watch: FR and FW](./Radio-operation#full-watch-fr-and-fw).
 1. `Sql` - squelch sensitivity level
@@ -218,7 +230,7 @@ The number in front of each menu item description is the **_menu item number_** 
 1. `SetOff` - sets the delay before the transceiver goes into deep sleep (OFF or 1 minute to 2 hours)
 1. `SetNFM` - sets Narrow FM to Narrow or Narrower
 1. `SetVol` - sets the audio volume gain to fine-tune speaker output
-1. `SetKey` - Fusion only; sets the key used to activate RescueOps mode upon startup of the transceiver
+1. `SetKey` - sets the key used to activate RescueOps mode: hold it together with `PTT` while turning on the radio. The choices are `KEY_MENU`, `KEY_UP`, `KEY_DOWN`, `KEY_EXIT`, and `KEY_STAR`
 1. `SetScn` - sets the [scan engine mode](./Scanning#scan-engine-mode-normal-vs-fast).
    * `NORMAL`: uses the standard scan path.
    * `FAST`: uses the newer fast scan path. The firmware pre-checks several frequencies/channels with RSSI before doing the full receive setup, skips quiet batches faster, refines close candidates on fine steps, and uses a small watchdog to resume if the scan loop stalls.
@@ -234,16 +246,25 @@ The number in front of each menu item description is the **_menu item number_** 
    * `CFG 1` to `CFG 4`: configuration banks associated with firmware slots 1 to 4
 
    Press `M`, then press `M` again at `SURE?` to confirm a different bank. Current builds stop any active scan, load the selected bank immediately, reconfigure the display and VFOs, and return to the main screen without restarting. The running firmware slot does not change. Confirming the bank already in use is a no-op. See [Multiboot and Multiconfig](./Multiboot-and-Multiconfig#using-setcfg).
-1. `SetFnt` - selects one of 12 font combinations. The text family can be `NORMAL`, `CAPS`, or `BLOCK`; the large-digit family can be `TERMINUS`, `ALT`, `7 SEGMENT`, or `ORIGINAL`. These fonts are supplied by the matching v7 [firmware asset pack](./UV-Studio#firmware-assets).
+1. `SetFnt` - selects one of 12 font combinations. The text family can be `NORMAL`, `CAPS`, or `BLOCK`; the large-digit family can be `TERMINUS`, `ALT`, `7 SEGMENT`, or `ORIGINAL`. These fonts are supplied by the matching [firmware asset pack](./UV-Studio#firmware-assets).
+1. `MyCall` - your station callsign, shared by the apps: up to 10 characters among `A` to `Z`, `0` to `9` and `/`. It is edited like `ChName`. APRS needs 1 to 6 letters or digits, without `/`
+
+   ![MyCall menu item](images/menu-mycall.png)
+
+1. `AprsRx` - `ON` listens for APRS frames in the background and logs them, even while the APRS app is closed. It keeps the radio out of battery save
+1. `AprsAk` - `ON` automatically acknowledges the numbered APRS messages addressed to your station. While the APRS app is closed, `AprsRx` must also be `ON`
+1. `AprsBn` - `ON` keeps sending your APRS beacon while the APRS app is closed, at the interval set on its TX screen. Nothing is sent when that interval is `OFF`
+
+   > [!CAUTION]
+   > `AprsAk` and `AprsBn` make the radio transmit on its own, on the frequency of the transmit VFO. The VFO must be in `FM` and the APRS app must be installed. Use a squelch level other than `0`, or the channel always looks busy and nothing is sent.
+1. `RfLog` - `ON` logs the receptions and transmissions. The RF Log app shows the log. `OFF` by default
 
 ## Hidden menu
 
 The hidden menu is activated by holding `PTT` + `SIDE BUTTON 1️⃣` while turning on the radio, then releasing all keys.
 
-The explicit numbers below are for Fusion. In Service, subtract one from each number because the preceding Fusion-only `SetKey` item is absent (`F Lock` is therefore `74`, and `Reset` is `79`).
-
-75. `F Lock` - sets the TX frequency band plan.
-    * DEFAULT+ (137-174, 400-470) - allows TX on default bands, plus options `Tx 200`, `Tx 350`, `Tx 500`
+80. `F Lock` - sets the TX frequency band plan.
+    * DEFAULT+ (137-174, 400-470) - allows TX on default bands
     * FCC HAM (144-148, 420-450)
     * CA HAM (144-148, 430-450)
     * CE HAM (144-146, 430-440)
@@ -254,15 +275,17 @@ The explicit numbers below are for Fusion. In Service, subtract one from each nu
     * GMRS FRS MURS
     * DISABLE ALL - disables TX on all frequencies
     * UNLOCK ALL - enables TX on all bands. It has an additional lock; see [how to turn that on](./Advanced-features#tx-on-all-bands).
-76. `350 En` - enables RX on `350 MHz`
-77. `BatCal` - battery voltage calibration. Compare the displayed voltage with a multimeter and adjust it until they match as closely as possible
-78. `BatTyp` - battery type / discharge curve used for the battery percentage calculation. It affects `%`, not the measured voltage itself
-79. `SetNav` - configures the navigation type (UP/DOWN for UV-K5, LEFT/RIGHT for UV-K1)
-80. `Reset` - resets radio configuration settings
-   * VFO - removes only channel settings
-   * ALL - resets all (channel and radio settings)
+81. `350 En` - enables RX on `350 MHz`
+82. `BatCal` - battery voltage calibration. Compare the displayed voltage with a multimeter and adjust it until they match as closely as possible
+83. `BatTyp` - battery type / discharge curve used for the battery percentage calculation. It affects `%`, not the measured voltage itself. See [the choices](./Radio-operation#battery-display-type-and-calibration)
+84. `SetNav` - direction of the navigation keys
+    * `LEFT RIGHT UV-K1` (default)
+    * `UP DOWN UV-K5(8)` for the UV-K5 V3
+85. `Reset` - resets radio configuration settings
+    * VFO - removes only channel settings
+    * ALL - resets all (channel and radio settings)
 
-On the categorized menu screen, these six entries appear in the category named `Service`. They are also appended to `All`, which ends at `80/80` in Fusion or `79/79` in the Service edition.
+On the category screen, these six items appear in the category named `Service`. They are also appended to `All`, which then ends at `85/85`.
 
 ## Related pages
 

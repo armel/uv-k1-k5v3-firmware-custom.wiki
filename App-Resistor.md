@@ -3,18 +3,20 @@
 
 # Resistor
 
-This page documents the `Resistor` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
+This page documents the `Resistor` overlay application for Fusion in firmware `v8.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 > [!NOTE]
-> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1. In the controls below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
+> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 V3 or `LEFT` / `RIGHT` on UV-K1.
 
 `Resistor` is an IEC 60062 colour-code calculator for 3-, 4-, 5-, and 6-band resistors. It shows the resistance with an SI prefix, the tolerance, the temperature coefficient for a 6-band resistor, and a drawing of the resistor with its selected colours. Beneath every band, the screen identifies the colour with a three-letter code and shows the contribution of digit and multiplier bands.
+
+![Resistor showing a 4.7 kilohm resistor](images/resistor.png)
 
 The application does not use the radio receiver or transmitter.
 
 | Key | Action |
 | --- | --- |
-| `UP/LEFT` or `DOWN/RIGHT` | Select the previous or next band; hold to repeat |
+| `UP` or `DOWN` | Select the previous or next band; hold to repeat |
 | `*` | Select the next valid colour for the current band; hold to repeat |
 | `F`, then `*` | Select the previous valid colour; hold `*` to repeat |
 | `F` | Arm the previous-colour action for the next `*`; press `F` again to cancel |

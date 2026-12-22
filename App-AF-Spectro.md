@@ -3,9 +3,11 @@
 
 # AF Spectro
 
-This page documents the `AF Spectro` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
+This page documents the `AF Spectro` overlay application for Fusion in firmware `v8.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 `AF Spectro` analyzes the demodulated audio produced by the BK4829 receiver. It shows an audio spectrum or scrolling sonogram, peak hold, the strongest tones, two-tone level difference, and Bell 202 twist. It is not an RF spectrum analyzer and does not replace [Spectrum3D](./App-Spectrum3D).
+
+![AF Spectro showing the two tones of a 1200 baud AFSK signal](images/afspectro.png)
 
 ## Views
 
@@ -19,7 +21,7 @@ The app can recognize the broad `1200 / 2200 Hz` energy pattern of Bell 202 suff
 ## Controls
 
 > [!NOTE]
-> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1.
+> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 V3 or `LEFT` / `RIGHT` on UV-K1.
 
 | Key | Action |
 | --- | --- |
@@ -36,14 +38,14 @@ At `9.6`, `19.2`, and `38.4 kHz`, the displayed spectrum covers approximately `0
 
 ## Practical use
 
-On a second receiver, AF Spectro can show the tone pair and twist of APRS TX or KISS TNC while their AFSK is transmitted. Use a lawful simplex test frequency, low power or a dummy load/attenuated connection, and adjust the transmitter only when authorized. The spectrum and sonogram are also useful for DTMF pairs, call tones, homing-beacon sweeps, voice, and unidentified data bursts.
+On a second receiver, AF Spectro can show the tone pair and twist of APRS or KISS TNC while their AFSK is transmitted. Use a lawful simplex test frequency, low power or a dummy load/attenuated connection, and adjust the transmitter only when authorized. The spectrum and sonogram are also useful for DTMF pairs, call tones, homing-beacon sweeps, voice, and unidentified data bursts.
 
 On the last view, `M` starts [AF Scope](./App-AF-Scope) and carries the audio path, speaker state, and accumulated twist data. The app has no transmitter, protocol decoder, calibrated level/deviation display, recording, or USB sample stream.
 
 ## Related pages
 
 * [AF Scope](./App-AF-Scope)
-* [APRS TX](./App-APRS-TX)
+* [APRS](./App-APRS)
 * [KISS TNC](./App-KISS-TNC)
 * [Spectrum3D](./App-Spectrum3D)
 * [Application catalog](./Overlay-applications)

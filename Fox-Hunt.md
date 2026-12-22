@@ -5,22 +5,24 @@
 
 FoxHunt is a receive-only signal-strength application for Amateur Radio Direction Finding (ARDF). It helps the operator approach a hidden transmitter by showing calibrated `dBm`, S-meter, peak, minimum, trend, and recent signal history.
 
-Since `v6.0.0`, FoxHunt and [Beacon](./Beacon) are separate applications and separate programmable actions. FoxHunt does not transmit and does not switch into Beacon.
+FoxHunt and [Beacon](./Beacon) are separate applications, each with its own programmable action. FoxHunt does not transmit and does not switch into Beacon.
 
-In v7, install the `FoxHunt` overlay app in Fusion with [UV Studio](./UV-Studio#apps). The `FOX HUNT` shortcut launches the matching installed app. FoxHunt is not included in Service.
+Install the `FoxHunt` overlay app with [UV Studio](./UV-Studio#apps). The `FOX HUNT` shortcut launches the installed app.
 
 ## Starting FoxHunt
 
-Assign `FOX HUNT` to `F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, or `M Long`, then trigger that shortcut on the VFO you want to monitor. You can also launch `FoxHunt` from Fusion's `F + 7` app selector.
+Assign `FOX HUNT` to `F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, or `M Long`, then trigger that shortcut on the VFO you want to monitor. You can also launch `FoxHunt` from the `F + 7` app launcher.
 
 > [!NOTE]
-> Navigation uses `UP` / `DOWN` on UV-K5 and `LEFT` / `RIGHT` on UV-K1. The active layout follows `SetNav`.
+> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 V3 or `LEFT` / `RIGHT` on UV-K1.
 
 ## Display and controls
 
 The signal scale runs from `S0` to `S9+40`. The main gauge can show either a 13-level staircase or an approximately 18-second scrolling history. The trend compares the current signal with the level measured roughly one second earlier.
 
-![FoxHunt signal-strength screen](https://github.com/user-attachments/assets/db9fab46-9296-4475-9112-d2fdb094c01e)
+![FoxHunt with the staircase gauge](images/foxhunt.png)
+
+![FoxHunt with the signal history](images/foxhunt-history.png)
 
 | Control | Action |
 | --- | --- |

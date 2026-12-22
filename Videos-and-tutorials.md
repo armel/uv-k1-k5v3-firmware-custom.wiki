@@ -7,6 +7,9 @@ This page points to the `F4HWN` YouTube channel as a companion to the written wi
 
 The wiki remains the best reference for menus, exact wording, and step-by-step checks. The videos are useful when you want to see the radio, the screen, and the workflow in real conditions.
 
+> [!NOTE]
+> Many of these videos were made before `v8.0.0`. When a menu, an edition, or an app differs, follow the written pages.
+
 ## F4HWN YouTube channel
 
 The main channel is:

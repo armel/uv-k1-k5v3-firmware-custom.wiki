@@ -3,9 +3,62 @@
 
 # Recent changes
 
-This page summarizes the `v7.0.0` release preparation and the main user-visible changes in earlier versions.
+This page summarizes the changes of `v8.0.0` and the main changes of earlier versions.
 
 For the official release archive, see the [GitHub releases page](https://github.com/armel/uv-k1-k5v3-firmware-custom/releases).
+
+## v8.0.0 highlights
+
+`v8.0.0` changes how apps are stored, turns several built-in functions into apps, and adds APRS in the background. It comes in a single edition.
+
+### One edition
+
+`Fusion` is now the only edition. `Service` is gone, and its functions moved:
+
+| Former Service function | In v8 |
+| --- | --- |
+| AirCopy and cable copy | the [AirCopy](./AirCopy) app |
+| External-Flash backup and restore, factory reset | [UV Studio](./UV-Studio), with the normal firmware |
+| Resident BEAM | the [Beam](./App-Beam) app |
+
+### A new store for apps
+
+Apps no longer use 64 fixed slots of `8 KiB`. They share a pool of `768 KiB`, and each app takes the pages it needs. You can install up to 96 apps, and an app can now be much larger than `4 KiB`. See [Overlay apps](./Overlay-apps#room-for-apps).
+
+> [!IMPORTANT]
+> Apps built for v7 do not run on v8. Install the v8 versions with UV Studio after the update.
+
+### Functions that became apps
+
+Install these apps to get the functions back:
+
+* the [spectrum analyzer](./Spectrum-analyzer) is now the `Spectrum` app
+* the RF log screen is now the [RF Log](./App-RF-Log) app; logging itself is controlled by the new `RfLog` menu, `OFF` by default
+* AirCopy is now an app
+
+### APRS in one app, and in the background
+
+The [APRS](./App-APRS) app replaces APRS RX, APRS TX, APRS Edit, and APRS DIGI. It adds messages with acknowledgement. With `AprsRx`, `AprsAk`, and `AprsBn`, the radio can receive frames, answer messages, and send your beacon while the app is closed.
+
+The new `MyCall` menu holds your callsign, shared by APRS, Beacon, CW Mem, and KISS TNC. It replaces the first welcome message line, which these apps used before.
+
+### New and improved apps
+
+* [Sonde](./App-Sonde) decodes four radiosonde families and finds the type by itself
+* [ACARS RX](./App-ACARS-RX) and [POCSAG RX](./App-POCSAG-RX) keep their messages after you switch the radio off
+
+### For app developers
+
+API level 5 adds paged apps, record logs, the shared callsign, and more. See [Writing an overlay app](./Writing-an-overlay-app#what-changed-since-v7).
+
+### Upgrade checklist
+
+1. Back up the calibration with [UV Studio](./UV-Studio#calibration).
+1. Save your channels with the CHIRP driver of the firmware currently installed.
+1. Flash `v8.0.0`, and keep the cable connected until UV Studio has installed the assets.
+1. Install the v8 apps you need.
+1. Set `MyCall` and `RfLog` to your taste.
+1. Load the v8 CHIRP driver and download a fresh image before you edit your channels.
 
 ## v7.0.0 highlights
 
@@ -272,7 +325,7 @@ The `v6.1.0` AirCopy protocol sends up to three `64-byte` blocks in one FSK fram
 
 The `Transfer` edition also adds `CABLE COPY` over UART and a cable-only `Flash 2M` selection for cloning external Flash while excluding the device-specific calibration sector. Sender and receiver selections are validated before data is written.
 
-This is a new protocol: both radios must run the same compatible firmware. See [AirCopy](./AirCopy#v610-improvements).
+This is a new protocol: both radios must run the same compatible firmware. See [AirCopy](./AirCopy#through-the-cable).
 
 ### MIX scan list
 
@@ -343,7 +396,7 @@ Air Copy now waits for an acknowledgement after every block. The receiver verifi
 
 A new `All (Mem+Set)` choice transfers all eight 128-channel banks and Settings in one continuous run. The screen reports `TX`/`RX` progress plus retry or error counts.
 
-See [AirCopy](./AirCopy#reliable-protocol-in-v600).
+See [AirCopy](./AirCopy#reading-the-progress-screen).
 
 ### Overlay apps in Labs
 

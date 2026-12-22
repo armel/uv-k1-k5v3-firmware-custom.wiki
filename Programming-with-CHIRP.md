@@ -12,21 +12,20 @@ This page explains how to use `CHIRP` with the dedicated driver included with ea
 
 ## Compatibility
 
-The dedicated `v7.0.0` driver supports both official `v7.0.0` editions on:
+The driver supports the `Fusion` firmware of the same version on:
 
 * `UV-K1`
 * `UV-K5 V3`
-* `Fusion` and `Service`
 
 It is not for:
 
+* `UV-K10 Pro`, which has its own driver
 * `UV-K5 V1 / V2`
 * other Quansheng models
+* the stock firmware
 * unrelated firmware families
 
-Because this firmware uses its own memory and settings layout, another driver can read or write the wrong data. Always match the driver version to the firmware version, even when moving between official editions.
-
-Do not assume that a driver from an earlier release is interchangeable with the `v7.0.0` driver.
+Because this firmware uses its own memory and settings layout, another driver can read or write the wrong data. Always match the driver version to the firmware version.
 
 ## Before you start
 
@@ -37,16 +36,16 @@ Do not assume that a driver from an earlier release is interchangeable with the 
 > [!NOTE]
 > `CHIRP` may show this driver as experimental. That is expected.
 
-## Upgrading to v7.0.0
+## Upgrading to v8.0.0
 
-Before updating from an earlier firmware generation:
+Before updating from an earlier version of this firmware:
 
 1. Download the radio with the driver matching the currently installed firmware.
 1. Save that image and optionally export the memory channels to CSV.
 1. Back up the radio calibration with [UV Studio](./UV-Studio#calibration).
-1. Flash the chosen `v7.0.0` edition with the current [UV Studio](./UV-Studio), and let it install the matching firmware assets after the radio restarts.
+1. Flash `v8.0.0` with [UV Studio](./UV-Studio), and let it install the matching firmware assets after the radio restarts.
 1. If required by the version you are migrating from, enter the hidden menu and perform `RESET ALL`.
-1. Load `f4hwn.chirp.v7.0.0.py` and download a fresh image from the updated radio.
+1. Load the driver of the new release and download a fresh image from the updated radio.
 1. Copy and paste the old channels into that fresh image, then upload it.
 
 > [!WARNING]
@@ -59,13 +58,13 @@ Before updating from an earlier firmware generation:
 
 <img width="406" height="307" alt="Capture d’écran 2026-04-06 à 18 41 46" src="https://github.com/user-attachments/assets/7a82cd02-5368-4b08-ac15-3f0ee210bc75" />
 
-3. Use `File > Load Module...` and select `f4hwn.chirp.v7.0.0.py` from the firmware release.
-4. Once the module is loaded, `CHIRP` should offer the `UV-K1 & UV-K5 V3 (F4HWN)` model entry. The same v7 module is shared by the Fusion and Service editions.
+3. Use `File > Load Module...` and select the driver from the firmware release, a file named `f4hwn.chirp.` followed by the firmware version.
+4. Once the module is loaded, `CHIRP` should offer the `UV-K1 & UV-K5 V3 (F4HWN)` model entry.
 
 ## Download from the radio
 
 1. Turn the radio on.
-1. Connect the radio with either a compatible `USB-C` cable or a compatible double-jack programming cable on the `mic/spkr` connector.
+1. Connect the radio with either a `USB-C` cable that carries data or a compatible double-jack programming cable on the `mic/spkr` connector.
 1. Make sure the connector is firmly inserted.
 1. In `CHIRP`, choose `Radio > Download From Radio...`
 1. Select the correct serial port.
@@ -97,7 +96,7 @@ Typical examples include:
 
 ## Edit and upload
 
-You can then edit memories, names, and the supported settings. The v7 driver includes the new global `Display Font (SetFnt)` and `RX Noise Gate (SetRxG)` settings as well as the existing firmware-specific controls.
+You can then edit memories, names, and the supported settings.
 
 When you are ready:
 
@@ -113,13 +112,11 @@ When you are ready:
 
 ## Callsign for APRS TX, APRS DIGI, and Beacon
 
-`APRS DIGI` and the independent Beacon application use the CHIRP `Message Line 1` setting as their callsign. `APRS TX` also uses it when the callsign in its [APRS Edit](./App-APRS-Edit) profile is left as `AUTO`. The dedicated driver accepts up to `12 characters` in this field. After changing it, upload the settings to the radio before starting one of these applications.
+In CHIRP, `Station Callsign (MyCall)` sets the radio's `MyCall`: the callsign that APRS, Beacon, CW Mem, and KISS TNC share. It accepts up to 10 characters: letters, digits, and `/`. You can also set it on the radio, with `MyCall` in the [Radio menu](./Menu#main-menu).
 
-For `APRS TX` or `APRS DIGI`, enter a plain callsign of one to six letters or digits. Spaces are ignored by the APRS TX fallback; `APRS DIGI` requires the value itself to contain no spaces. An empty, longer, or invalid callsign prevents transmission unless APRS TX has a valid callsign in its editable profile. APRS TX configures its SSID in APRS Edit; APRS DIGI always identifies with SSID `-3`. See [APRS TX](./App-APRS-TX), [APRS Edit](./App-APRS-Edit), and [APRS DIGI](./App-APRS-DIGI) for the corresponding setup and safety information.
+APRS accepts only a callsign of one to six letters or digits, without `/`. Set the SSID in the [APRS](./App-APRS#aprs-edit) app. With another value, the app shows `Set MyCall` and does not transmit.
 
-When Beacon transmits in `CALL` mode, the firmware converts letters to uppercase, keeps letters, digits, and `/`, removes unsupported characters, and appends ` MOE`. If the resulting callsign is empty, it transmits `MOE`.
-
-See [Beacon](./Beacon) for transmission behavior and safety information.
+The welcome message lines are no longer used as a callsign.
 
 ## Good practice
 
@@ -133,8 +130,8 @@ See [Beacon](./Beacon) for transmission behavior and safety information.
 Check these points:
 
 1. the radio is really a `UV-K1` or `UV-K5 V3`
-1. the radio runs the expected F4HWN version and edition
-1. `CHIRP` loaded the driver from that same release, not another `UV-K5` module
+1. the radio runs the expected F4HWN version
+1. `CHIRP` loaded the driver from that same release, not another `UV-K5` or the UV-K10 Pro module
 1. the cable is fully inserted
 1. the selected serial port is the correct one
 

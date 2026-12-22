@@ -3,13 +3,15 @@
 
 # CW Trainer
 
-This page documents the `CW Trainer` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
+This page documents the `CW Trainer` overlay application for Fusion in firmware `v8.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
-`CW Trainer` provides local Morse practice with a passive USB-C straight key or paddle. It generates sidetone and decoded text locally and does not request radio transmission. The v7 catalog package is version `0.6` and provides three practice modes:
+`CW Trainer` provides local Morse practice with a passive USB-C straight key or paddle. It generates sidetone and decoded text locally and does not request radio transmission. It provides three practice modes:
 
 * `TX FREE`: free keying with local sidetone and decoded letters, digits, punctuation, and prosigns
 * `RX TRAIN`: listen to a hidden random group drawn from the same complete sign set, optionally write it down, then reveal it
 * `RX>TX`: listen to a group, reproduce it, and compare the decoded response with the target
+
+![CW Trainer in free keying mode](images/cwtrainer.png)
 
 The punctuation set is `. , ? ' ! / ( ) & : ; = + - _ " $ @`. Common prosigns use their equivalent printable signs where possible (`AR` as `+`, `AS` as `&`, `BT` as `=`, and `KN` as `(`); the other supported prosigns include `CT/KA`, `SK/VA`, `VE/SN`, `HH`, `SOS`, `CL`, `BK`, `AA`, and `DO`. An unrecognized Morse sequence is displayed as `*`, so it cannot be confused with a real question mark.
 
@@ -20,7 +22,7 @@ RX and TX have independent speed and tone settings. Speed ranges from `5` to `60
 Where shown below, `F`, then a number runs that number's reverse adjustment. Number and side keys act once per press; only the navigation keys repeat while held.
 
 > [!NOTE]
-> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1.
+> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 V3 or `LEFT` / `RIGHT` on UV-K1.
 
 | Key | Action |
 | --- | --- |

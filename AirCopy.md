@@ -3,96 +3,98 @@
 
 # AirCopy
 
-AirCopy transfers memory channels and radio settings between compatible radios. It can use FSK over the air or a direct serial cable connection.
+AirCopy copies memory channels and settings from one radio to another, over the air or through a cable. With a cable, it can also clone the whole external Flash.
 
 > [!IMPORTANT]
-> In firmware `v7.0.0`, AirCopy is included in the `Service` edition. It is not part of `Fusion`. The old `Transfer` and `Labs` names apply only to archived v6 builds.
+> Since `v8.0.0`, AirCopy is an [overlay app](./Overlay-apps). Install it on both radios with [UV Studio](./UV-Studio#apps). It no longer opens with keys held at power-on, and there is no `Service` edition any more.
 
 > [!WARNING]
-> AirCopy is not intended to make unlike firmware layouts compatible. Both radios must run the same firmware version and select the same data section. The current wire format is not compatible with earlier AirCopy protocols.
+> Use the same firmware version and the same AirCopy version on both radios. This version cannot talk to the AirCopy of earlier firmware.
 
-## Starting AirCopy
+> [!NOTE]
+> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 V3 or `LEFT` / `RIGHT` on UV-K1.
 
-1. Switch the radio off.
-1. Hold `PTT` + `SIDE BUTTON 2️⃣` while switching it on.
-1. Release all keys when the AirCopy screen appears.
+## Copy channels or settings
 
-The default over-the-air frequency is `434.000 MHz` at very low power. You can enter another permitted frequency with the keypad before starting the transfer.
+1. Open `AirCopy` from `F + 7` on both radios.
+1. Press `1` to choose the direction: `RX` on the radio that receives, `TX` on the one that sends.
+1. Press `2` to choose the link: `AIR`, or `LINK` for the cable.
+1. Use the navigation keys to choose the same range on both radios.
+1. Press `M` on the receiving radio, then on the sending radio.
+1. Wait for the end of the copy on both screens.
 
-Use the navigation keys to select the same section on both radios:
+| Key | Action |
+| --- | --- |
+| `1` | receive or send |
+| `2` | air or cable |
+| `UP` / `DOWN` | range to copy |
+| `M` | start |
+| `EXIT` | cancel the copy; press it again to quit |
 
-* `MEM 001 - 128`
-* `MEM 129 - 256`
-* `MEM 257 - 384`
-* `MEM 385 - 512`
-* `MEM 513 - 640`
-* `MEM 641 - 768`
-* `MEM 769 - 896`
-* `MEM 897 - 1024`
+The bottom of the screen shows the direction, the link, the range, and the frequency or the cable speed. Here, the radio is ready to send channels 1 to 128 through the cable:
+
+![AirCopy ready to send through the cable](images/aircopy-link.png)
+
+The ranges are:
+
+* the 1024 memory channels, in eight banks of 128, with their names and attributes
 * `Settings`
-* `All (Mem+Set)`
+* everything: all the channels and the settings
+* `FLASH 2M`, the whole external Flash, with the cable only
 
-Then start the target before the source:
+After a copy that includes the settings, the receiving radio asks you to switch it off and on. Its own calibration, including the battery calibration, is not changed.
 
-1. On the receiving radio, press `EXIT`.
-1. On the sending radio, press `M`.
-1. Wait for `AIR COPY OK` on both radios.
+### Over the air
 
-Each memory selection transfers `128` channels, including channel names and attributes. `Settings` includes compatible radio settings, scan-list names, the VFO area used by `ScnRng`, and the `MIX` scan-list selection. Fusion app settings are separate and are not part of this Service-edition transfer. `All (Mem+Set)` transfers all eight memory banks and Settings in one run.
+AirCopy always uses `434.50000 MHz`, narrow, at the lowest power (`LOW1`). It does not use or change your VFO. Keep the radios close together.
 
-![AirCopy transfer screen](https://github.com/user-attachments/assets/93307d28-c2e2-4fe3-8bae-fad7f6e817ad)
+> [!NOTE]
+> Both radios transmit: the receiver answers each block. Make sure that you may use this frequency where you are.
 
-## Reliable protocol in v6.0.0
+### Through the cable
 
-`v6.0.0` introduced an acknowledged transfer protocol:
+Connect the K-plug serial ports of the two radios, `3.3 V` levels, at 460800 baud: `TX` of one to `RX` of the other in both directions, and ground to ground.
 
-* the receiver validates framing, offset, and CRC before storing data
-* the receiver acknowledges valid data and rejects damaged or unexpected data
-* the sender retries an unacknowledged or rejected block up to three times
-* duplicate data is acknowledged without being written twice, recovering safely from a lost acknowledgement
-* the screen reports progress, retry count (`RT`), and receive-error count (`ER`)
+## Reading the progress screen
 
-A memory bank contains `68` AirCopy blocks of `64 bytes`; `Settings` contains `12` blocks. Because the receiver sends acknowledgements, both radios transmit briefly on the selected frequency.
+![AirCopy during a transfer](images/aircopy.png)
 
-## v6.1.0 improvements
+| Part of the gauge | Meaning |
+| --- | --- |
+| empty | not processed yet |
+| hatched | already identical on both radios, not sent |
+| solid | copied |
 
-### Faster radio transfers
+The two radios first compare their data, then send only what differs. Copying again after a small change is therefore quick. Each block is checked and sent again up to three times if necessary. The `ER` / `RT` counter appears only after a first error or retry.
 
-The new protocol carries up to three `64-byte` blocks in one FSK data frame. This reduces the fixed turnaround and acknowledgement overhead and makes a full transfer approximately twice as fast under similar radio conditions.
+## External-Flash cloning
 
-Before sending data, the source provides CRC32 hashes for groups of up to `24` blocks. The target compares those hashes with its local data and requests only the blocks that differ. Repeating a backup or synchronizing two nearly identical radios can therefore be much faster than copying every block again.
+`FLASH 2M` copies the external Flash of one radio to the other, through the cable: channels, settings, firmware slots, apps, logs, and logo.
 
-The progress gauge distinguishes data that was already identical from data that was actually copied. The protocol also validates that sender and receiver selected the same logical data section; a mismatch fails instead of writing a different map by mistake.
-
-### Cable Copy
-
-The `Service` edition provides `CABLE COPY` over UART. On the ready screen, press `* SCAN` to switch between radio and cable transport. Cable mode uses the same comparison, acknowledgement, retry, and selection checks as radio mode, but does not use an RF frequency.
-
-The implementation raises the serial rate for the transfer and restores the normal rate afterward. Both radios must run matching cable-copy firmware and use a compatible direct serial connection.
-
-### External-Flash cloning
-
-When `CABLE COPY` is active in the `Service` edition, an additional `Flash 2M` selection can clone the radio's external Flash. It compares `4 KiB` sectors by CRC32 and writes only different sectors. The device-specific calibration sector is deliberately excluded.
+![AirCopy with the FLASH 2M range](images/aircopy-flash.png)
 
 > [!WARNING]
-> External-Flash cloning can replace firmware slots, configuration banks, apps, logs, logos, and other shared external-Flash data on the receiving radio. Back up important data first, verify the direction carefully, and do not disconnect or power off either radio during the operation.
+> Cloning replaces almost everything on the receiving radio. Make a backup with [UV Studio](./UV-Studio#external-flash-backup-and-restore-v160) first, check the direction carefully, and do not switch off or disconnect either radio.
 
-## Troubleshooting
+1. Select `LINK`, then `FLASH 2M`, on both radios.
+1. Press `M` on the receiver, read the warning, and press `M` again to confirm.
+1. Press `M` on the sender.
+1. At the end, press `EXIT` on the receiver. It restarts with the copied data.
 
-If a transfer fails:
+The receiver keeps its own calibration and battery calibration. If the copy stops before the end, start it again before you use the radio. Radios with a different Flash size, such as a UV-K10 Pro, are refused before anything is erased.
 
-* confirm that both radios use the same compatible firmware version
-* confirm that both radios show the same selection and transport
-* start reception with `EXIT` before starting transmission with `M`
-* for radio transfer, reduce the distance or move away from interference
-* for cable transfer, check the direct serial connection and reconnect both radios
-* retry without changing the selection
+## If a transfer fails
+
+* check that both radios run the same firmware and AirCopy versions
+* check that they show the same link and range, and opposite directions
+* start the receiver before the sender
+* over the air, change the distance or move away from interference
+* with the cable, check that `TX` and `RX` are crossed and that ground is connected
 
 ## Related pages
 
-* [Recent changes](./Recent-changes)
-* [Advanced features](./Advanced-features)
-* [Scanning](./Scanning)
-* [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
+* [Overlay apps](./Overlay-apps)
 * [UV Studio](./UV-Studio)
+* [Beam](./App-Beam)
+* [Multiboot and Multiconfig](./Multiboot-and-Multiconfig)
 * [Troubleshooting](./Troubleshooting)

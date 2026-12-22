@@ -3,13 +3,15 @@
 
 # ChannelBook
 
-This page documents the `ChannelBook` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
+This page documents the `ChannelBook` overlay application for Fusion in firmware `v8.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 `ChannelBook` is a visual browser for the active Multiconfig bank. It organizes memories into three directories and selects a channel on the current VFO without writing external Flash while the app is running:
 
 * `Scan lists` shows named or populated scan lists and their live channel counts.
 * `Alphanum index` groups named memories by their first character; unnamed memories appear under `NO NAME`.
 * `Mem num index` groups memories into ranges such as `0001-0100` through `1001-1024`.
+
+![ChannelBook listing memory channels](images/channelbook.png)
 
 Empty groups are hidden. A channel list shows five rows with the memory name and frequency, in memory-bank order. Selecting a memory and leaving the app makes it the active memory on the current VFO.
 

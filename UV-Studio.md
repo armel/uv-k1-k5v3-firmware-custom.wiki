@@ -3,7 +3,7 @@
 
 # UV Studio
 
-UV Studio is the browser-based companion for compatible F4HWN firmware on the UV-K1 and UV-K5 V3. It combines live display and remote keypad functions, firmware and asset installation, radio maintenance, Multiboot management, and Fusion app management in one interface.
+UV Studio is the browser-based companion for F4HWN firmware on the UV-K1 and UV-K5 V3. It shows the radio screen, flashes the firmware, installs apps, and backs up or restores the radio. It also supports the UV-K10 Pro and detects the connected radio by itself; this page describes its use with the UV-K1 and UV-K5 V3.
 
 Open it here:
 
@@ -12,28 +12,23 @@ Open it here:
 UV Studio communicates directly with the radio through the `Web Serial` API. Radio data is handled locally in the browser; no application installation, server account, or cloud upload is required.
 
 > [!IMPORTANT]
-> UV Studio is not limited to the Fusion edition. Its general tools work with both v7 editions, while some views require a specific firmware capability. Overlay-app management requires `Fusion`; external-Flash maintenance and factory restoration require `Service`.
+> UV Studio refuses a firmware image made for the other radio family. Do not try to work around this check: a UV-K10 Pro image cannot run on a UV-K1 or UV-K5 V3.
 
 ## Version status
 
-UV Studio `v2.6.0` supports firmware `v7.0.0`, its firmware assets, and its versioned app catalog. Important v7 capabilities include:
+UV Studio `v3.x` supports firmware `v8.0.0`. Compared with the versions made for firmware v7:
 
-* separate `Installed` and `Catalog` app views with automatic compatible-catalog selection
-* an installed-app counter and capacity gauge for the `64` slots in Fusion
-* app search, category filters, richer metadata, and clearer compatibility reporting
-* direct install and update actions with inline progress
-* app reordering and slot renumbering without reinstalling every app
-* individual or bulk app removal
-* one-click updates for installed apps and Multiboot firmware slots
-* automatic installation of the matching firmware asset pack after a v7 firmware flash
-* continued support for local `.app` files, complete external-Flash backup/restore, and guided factory-software recovery
+* the radio is detected automatically, and the firmware and app catalogs match it
+* external-Flash backup, restore, and factory reset work with the normal `Fusion` firmware; there is no `Service` edition to install first
+* apps share a pool of pages instead of 64 fixed slots
+* all the official apps can be installed at once, and a `Community` tab lists apps written by other users
 
 ## Requirements
 
 You need:
 
-* a compatible Quansheng UV-K1 or UV-K5 V3 with the PY32F071 MCU
-* a data-capable `USB-C` connection or compatible Baofeng/Kenwood-style double-jack USB-to-Serial cable
+* a Quansheng UV-K1 or UV-K5 V3
+* a `USB-C` cable that carries data, not only power, or a compatible Baofeng/Kenwood-style double-jack USB-to-Serial cable
 * a desktop browser with `Web Serial` support, such as Chrome, Brave, Edge, Opera, or Firefox 151+
 
 A downloaded copy of the complete UV Studio source tree can also be opened locally. It is a static HTML/CSS/JavaScript application and does not require a build step or local web server.
@@ -43,12 +38,12 @@ A downloaded copy of the complete UV Studio source tree can also be opened local
 | Tool | Required radio state | Firmware requirement |
 | --- | --- | --- |
 | Live Viewer and live RF Log | normal startup | compatible Viewer/RF Log support |
-| Flash Firmware | `DFU` / flash mode | UV-K1 or UV-K5 V3 bootloader |
+| Flash Firmware | `DFU` / flash mode | none |
 | Calibration, Boot Logo, RF Log export | normal startup | compatible F4HWN firmware |
-| Firmware Slots | normal startup | Multiboot-capable firmware; v7 assets require a running v7 firmware |
-| Apps | normal startup | v7 `Fusion` |
-| External Flash backup/restore | normal startup | v7 `Service` |
-| Factory software restoration | normal Service startup, then DFU when prompted | v7 `Service` for the first stage |
+| Firmware Slots | normal startup | `v8.0.0` or newer |
+| Apps | normal startup | `v8.0.0` or newer |
+| External Flash backup/restore | normal startup | `v8.0.0` or newer |
+| Factory software restoration | normal startup, then DFU when prompted | `v8.0.0` or newer for the first stage |
 
 To enter `DFU` mode, switch the radio off, hold `PTT`, and switch it on while continuing to hold `PTT`. Release `PTT`, then connect or reconnect the data cable. No side key is required.
 
@@ -65,21 +60,21 @@ UV Studio provides:
 * firmware installation from the official stable catalog or a local `.bin` file
 * direct download of the matching CHIRP driver for stable versioned F4HWN firmware
 * installation, validation, naming, updating, erasure, and configuration reset of Multiboot firmware slots
-* installation, updating, and removal of Fusion overlay apps from a versioned official catalog or local `.app` files
+* installation, updating, and removal of overlay apps from the official catalog, the community, or local `.app` files
 * calibration backup and restore
 * custom boot-logo download, preview, conversion, and upload
-* external-Flash backup, restore, and guided factory-software recovery in `v1.6.0`
+* external-Flash backup, restore, and guided factory-software recovery
 * light and dark themes and translations in ten languages
 
 UV Studio owns the serial connection globally. It prevents two operations from using the port at the same time and keeps or re-establishes the connection when switching between compatible normal-mode tools.
 
 ## Live Viewer
 
-The Live Viewer mirrors the radio display and provides matching UV-K1 and UV-K5 virtual keypads.
+The Live Viewer mirrors the radio display and provides a virtual keypad.
 
 1. Start the radio normally.
 1. Connect the radio to the computer.
-1. Open `Live Viewer`, select the appropriate keypad, and click `Connect`.
+1. Open `Live Viewer`, select the UV-K1 or UV-K5 keypad, and click `Connect`.
 1. Choose the radio serial port.
 1. Use the virtual keypad or computer keyboard.
 1. Click `Disconnect` before unplugging the cable.
@@ -91,7 +86,7 @@ The toolbar can restart the connected radio, capture a screenshot, change the si
 
 ## RF Log
 
-When the running firmware supports RF Log and the Viewer bridge, UV Studio displays live RX and TX sessions with:
+Set `RfLog` to `ON` in the radio menu first. UV Studio then displays live RX and TX sessions with:
 
 * direction, frequency, and channel information
 * session duration
@@ -107,7 +102,7 @@ The separate `Export RF Log` tool reads up to the latest `512` stored activities
 > [!WARNING]
 > Flashing an incompatible or corrupted image can leave the radio unusable. Confirm the model and bootloader compatibility, make a calibration backup, and keep the cable connected until the operation finishes.
 
-The v7 firmware catalog contains the two official editions: `Fusion` and `Service`. It does not offer development builds or stock Quansheng firmware; stock firmware is installed only by the guided [factory software restoration](#factory-software-restoration-v160). A local `.bin` file remains available when the catalog cannot be loaded or when using a custom build.
+The firmware catalog contains the official `Fusion` edition for the detected radio. It does not offer development builds or stock Quansheng firmware; stock firmware is installed only by the guided [factory software restoration](#factory-software-restoration-v160). A local `.bin` file remains available when the catalog cannot be loaded or when using a custom build.
 
 1. Start the radio in `DFU` mode.
 1. Open `Flash Firmware`.
@@ -119,28 +114,23 @@ The v7 firmware catalog contains the two official editions: `Fusion` and `Servic
 
 ### Firmware assets
 
-A v7 `.bin` package contains the executable firmware plus an asset pack and a small trailer that identifies both. Fonts, menu text, QR codes, and other read-only resources are stored in a `16 KiB` asset zone associated with the Main firmware or the selected Multiboot slot. UV Studio checks the build identifier, size, and CRC before installing them.
+The firmware `.bin` package contains the executable firmware plus an asset pack and a small trailer that identifies both. Fonts, menu text, QR codes, and other read-only resources are stored in a `16 KiB` asset zone associated with the Main firmware or the selected Multiboot slot. UV Studio checks the build identifier, size, and CRC before installing them.
 
 Firmware and assets must match. Do not disconnect the cable after the DFU write simply because the radio has restarted; wait for UV Studio to complete the normal-mode asset stage. A radio can boot without the pack, but text or screens that depend on those resources will be unavailable or incorrect.
 
-When a stable versioned F4HWN build is selected, UV Studio offers the shared CHIRP driver published for that firmware version. Local development, beta, SA818, and stock images do not use that automatic driver link.
+When a stable versioned F4HWN build is selected, UV Studio offers the shared CHIRP driver published for that firmware version. Local development and stock images do not use that automatic driver link.
 
 ## Firmware Slots
 
-Both official v7 editions support Multiboot. UV Studio manages user slots `1` to `4` in external Flash. The protected `Main` backup is maintained by the firmware and is intentionally not exposed as a writable slot. Each firmware location also has its own matching `16 KiB` asset zone.
+UV Studio manages user slots `1` to `4` in external Flash. The protected `Main` backup is maintained by the firmware and is intentionally not exposed as a writable slot. Each firmware location also has its own matching `16 KiB` asset zone.
 
-To install another edition:
+To install another firmware:
 
-1. Start a v7 Multiboot-capable radio normally.
+1. Start the radio normally.
 1. Open `Firmware Slots` and refresh the table.
-1. Select a compatible stable v7 F4HWN image from the catalog or load a local `.bin` package.
+1. Select an image from the catalog or load a local `.bin` package.
 1. Choose slot `1` to `4` and enter a display name or modify the pre-filled display name, up to `15` characters.
 1. Select `Write to slot`, confirm, and wait for the firmware and its matching assets to be written and verified.
-
-> [!IMPORTANT]
-> Install a v7 image into a Multiboot slot while a v7 firmware is running. Older firmware does not provide the commands needed to write the v7 asset zone.
-
-The slot catalog intentionally excludes v5 firmware because those images are not guaranteed to return to the Multiboot selector.
 
 Each populated slot has two independent maintenance actions:
 
@@ -153,17 +143,19 @@ See [Multiboot and Multiconfig](./Multiboot-and-Multiconfig) for `Main`, slot se
 
 ## Apps
 
-The `Apps` view manages the `64` overlay-app slots in v7 Fusion. The number of catalog applications can differ from the slot capacity and can grow without changing the firmware layout.
+The `Apps` view manages the overlay apps. They share `768 KiB` of external Flash, cut into pages of `4 KiB`; up to 96 apps can be installed as long as pages are left.
 
-1. Start Fusion normally and open `Apps`.
+1. Start the radio normally and open `Apps`.
 1. Let UV Studio refresh the installed-app inventory and detect the compatible catalog.
 1. Open `Catalog`, then search or filter by `Radio & signals`, `Tools`, `Games`, `Demos`, or `Other`.
-1. Select `Install` on an app; alternatively, load a local `.app` file.
+1. Select `Install` on an app, or install all the official apps at once; alternatively, load a local `.app` file.
 1. On the radio, use `F + 7`, select the app, and press `M`.
 
 The `Installed` view shows app names, versions, sizes, validation state, installed count, and remaining capacity. UV Studio compares each app with the detected firmware's catalog and offers a direct update when a newer compatible build exists. An app built for another firmware ABI/API is reported as incompatible instead of being presented as current.
 
-You can reorder apps or renumber their slots to change the radio launcher's order, remove one app, or remove all apps. These operations refresh the radio and browser inventories when complete. Deleting an app erases only its app slot; firmware slots and the rest of external Flash are not touched.
+The `Community` tab lists apps written and maintained by other users. They are not reviewed by F4HWN: install them only if you trust their author.
+
+You can reorder or renumber apps to change the radio launcher's order, remove one app, or remove all apps. These operations refresh the radio and browser inventories when complete. Deleting an app frees only its own pages; firmware slots and the rest of external Flash are not touched.
 
 > [!IMPORTANT]
 > Overlay apps are tied to the firmware ABI, API level, RAM address, and capabilities. Select the app catalog version matching the installed firmware. Reinstall compatible apps after a firmware update when required.
@@ -180,19 +172,19 @@ These operations protect or copy different parts of the radio and are not interc
 | CHIRP radio image | channels plus settings understood by that driver version | editing and migrating memories/settings | not a replacement for a calibration backup |
 | UV Studio `External Flash` | raw `2 MiB` external-Flash image, including configurations, slots, apps, logs, logo, and calibration data in the backup file | complete file backup and recovery | restoration deliberately preserves the calibration already present on the target radio |
 | AirCopy memory or `Settings` | selected memory banks and/or compatible radio settings | synchronizing selected data between two radios | does not copy hardware calibration |
-| AirCopy `Flash 2M` | external Flash cloned directly over a cable | making another radio's shared external-Flash state match the source | excludes and preserves the target radio's calibration sector |
+| AirCopy `FLASH 2M` | external Flash cloned directly over a cable | making another radio's shared external-Flash state match the source | excludes and preserves the target radio's calibration sector |
 
 For routine upgrades, make at least a calibration backup and a CHIRP image. Use the full external-Flash backup before experimenting with Multiboot, app slots, factory recovery, or low-level storage.
 
 ## External Flash backup and restore (v1.6.0)
 
-In v7, this tool requires the external-Flash commands provided by the `Service` edition.
+This tool works with the normal `Fusion` firmware.
 
-The `External Flash` view reads or restores the complete `2 MiB` PY25Q16 external SPI Flash by physical address. This includes configuration banks, firmware slots, app slots, the RF log, Multiboot state, boot logo, and other shared data.
+The `External Flash` view reads or restores the complete `2 MiB` external Flash. This includes configuration banks, firmware slots, apps, the RF log, Multiboot state, boot logo, and other shared data.
 
 ### Back up
 
-1. Start the Service edition normally.
+1. Start the radio normally.
 1. Open `External Flash` and select `Back up`.
 1. Click `Read external flash` and choose the serial port.
 1. Wait for the complete chip to be read; this can take several minutes.
@@ -202,7 +194,7 @@ The backup is exactly `2 MiB`. Store it safely: it contains radio configuration 
 
 ### Restore
 
-1. Start the Service edition normally.
+1. Start the radio normally.
 1. Open `External Flash` and select `Restore`.
 1. Choose a complete `2 MiB` backup created by this tool.
 1. Click `Restore external flash` and confirm the destructive operation.
@@ -213,20 +205,20 @@ UV Studio refuses files that are not exactly `2 MiB`. It works sector by sector 
 > [!WARNING]
 > Restoration replaces almost all external-Flash content, including settings, logs, logo, apps, firmware slots, and Multiboot state. The calibration sector of the receiving radio is preserved, so a full backup from one radio is not a method for copying that radio's calibration to another.
 
-For a direct radio-to-radio copy of external Flash, see the separate cable-only `Flash 2M` function in [AirCopy](./AirCopy#external-flash-cloning).
+For a direct radio-to-radio copy of external Flash, see the separate cable-only `FLASH 2M` function in [AirCopy](./AirCopy#external-flash-cloning).
 
 ## Factory software restoration (v1.6.0)
 
-The `Factory reset` view is a guided two-stage recovery for returning a UV-K1 or UV-K5 V3 to matching Quansheng software:
+The `Factory reset` view is a guided two-stage recovery for returning a UV-K1 or UV-K5 V3 to the original Quansheng software:
 
-1. Start the v7 Service edition normally.
+1. Start the radio normally.
 1. Open `Factory reset` and select the exact model: `UV-K1` or `UV-K5 V3`.
 1. Confirm the warning. UV Studio loads the matching reconstructed factory external-Flash image and stock firmware, then verifies their size and SHA-256 before writing anything.
 1. UV Studio restores and verifies the external Flash while preserving the device-specific calibration sector.
 1. When prompted, switch the radio off and enter `DFU` mode. Do not start it normally between the two stages.
 1. Select `Continue in DFU`; UV Studio installs the matching stock firmware automatically.
 
-The bundled stock targets are UV-K1 `v7.03.01` and UV-K5 V3 `v7.00.11`.
+The stock versions are `v7.03.01` for the UV-K1 and `v7.00.11` for the UV-K5 V3.
 
 > [!WARNING]
 > This is a destructive software restoration. It removes F4HWN settings, Multiboot state, firmware slots, overlay apps, RF logs, and the custom logo. The external image is a reconstructed factory state, not an untouched physical dump. Select the correct model and do not interrupt either stage.
@@ -275,8 +267,7 @@ If UV Studio cannot communicate with the radio:
 * disconnect the cable, restart the radio in that mode, reconnect it, and select the serial port again
 * close other programs or browser tabs that may own the serial port
 * verify that the cable carries data and is fully inserted
-* use a firmware edition and version that exposes the required capability
-* for Apps, check that Fusion is running; for external-Flash or factory tools, check that Service is running
+* check that the radio runs `v8.0.0` or newer
 
 The expandable `Console` records protocol and operation details that can help identify an unsupported command, timeout, validation failure, or wrong file.
 

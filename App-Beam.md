@@ -3,16 +3,18 @@
 
 # Beam
 
-This page documents the `Beam` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
+This page documents the `Beam` overlay application for Fusion in firmware `v8.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 > [!NOTE]
-> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1. In the controls below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
+> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 V3 or `LEFT` / `RIGHT` on UV-K1.
 
 `Beam` transfers the selected VFO or memory-channel configuration between compatible radios. The sending radio transmits the channel data over the air; the receiving radio stores a valid packet in the first free memory.
 
+![Beam ready to send a memory channel](images/beam.png)
+
 | Key | Action |
 | --- | --- |
-| `UP/LEFT` or `DOWN/RIGHT` | Toggle between transmit (`BEAM TX`) and receive (`BEAM RX`) modes; also stop an active receive operation |
+| `UP` or `DOWN` | Toggle between transmit (`BEAM TX`) and receive (`BEAM RX`) modes; also stop an active receive operation |
 | `M` in TX mode | Send the selected channel configuration |
 | `M` in RX mode | Start waiting for a Beam packet |
 | `EXIT` | Stop receiving or exit the application |

@@ -3,16 +3,18 @@
 
 # Spectrum3D
 
-This page documents the `Spectrum3D` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
+This page documents the `Spectrum3D` overlay application for Fusion in firmware `v8.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 > [!NOTE]
-> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1. In the controls below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
+> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 V3 or `LEFT` / `RIGHT` on UV-K1.
 
 `Spectrum3D` turns the live spectrum around the selected receive VFO into a scrolling 3D ridge-line landscape. Each 64-point sweep adds a new line, with signal peaks appearing as mountains. Four spans are available, from `±200 kHz` to `±1.6 MHz`, and the frequency and viewing angle can be adjusted while the display runs.
 
+![Spectrum3D showing signals as a landscape](images/spectrum3d.png)
+
 | Key | Action |
 | --- | --- |
-| `UP/LEFT` or `DOWN/RIGHT` | Move the center frequency up/down by one spectrum point; hold to repeat |
+| `UP` or `DOWN` | Move the center frequency up/down by one spectrum point; hold to repeat |
 | `1` / `F`, then `1` | Move the center frequency up/down by `6.25 kHz` |
 | `3` / `F`, then `3` | Select a wider/narrower span |
 | `4` / `6` | Rotate the landscape left/right |

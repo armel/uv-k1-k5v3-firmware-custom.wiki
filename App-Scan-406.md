@@ -3,9 +3,11 @@
 
 # Scan 406
 
-This page documents the `Scan 406` receive-only overlay application for Fusion in firmware `v7.0.0`. Install it with compatible `EPIRB 406` and `Sig Finder` apps using [UV Studio](./UV-Studio#apps).
+This page documents the `Scan 406` receive-only overlay application for Fusion in firmware `v8.0.0`. Install it with compatible `EPIRB 406` and `Sig Finder` apps using [UV Studio](./UV-Studio#apps).
 
 `Scan 406` watches the assigned Cospas-Sarsat channels from `406.025` to `406.076 MHz`. This includes the newer `406.076 MHz` channel, which is outside the wide receive window used when EPIRB 406 listens on a single centre frequency. Each channel has its own adaptive noise floor and activity bar.
+
+![Scan 406 waiting for a beacon](images/scan406.png)
 
 When a burst is detected, the app sounds an alarm, blinks the flashlight and green LED, and inverts the display. In `AUTO`, a detected first-generation burst stages the correct channel and opens [EPIRB 406](./App-EPIRB-406) for the next transmission. In `WATCH`, scanning resumes after acknowledgement. Second-generation bursts are counted but are not decoded by EPIRB 406.
 

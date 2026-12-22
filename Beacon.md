@@ -5,20 +5,22 @@
 
 Beacon is a transmitting ARDF-style Morse application. It repeatedly sends a selected identifier on the active TX VFO, alternating between a configurable transmit window and silent interval.
 
-Since `v6.0.0`, Beacon and [FoxHunt](./Fox-Hunt) are separate applications and separate programmable actions. Beacon does not open through FoxHunt.
+Beacon and [FoxHunt](./Fox-Hunt) are separate applications, each with its own programmable action.
 
-In v7, install the `Beacon` overlay app in Fusion with [UV Studio](./UV-Studio#apps). The `BEACON` shortcut launches the matching installed app. Beacon is not included in Service.
+Install the `Beacon` overlay app with [UV Studio](./UV-Studio#apps). The `BEACON` shortcut launches the installed app.
 
 > [!WARNING]
 > Beacon transmits when you press `M` on its `READY` screen. `PTT` is ignored deliberately. Before starting it, verify the active TX VFO, frequency, power, antenna, `F Lock`, `TXLock`, callsign and identification requirements, duty cycle, and local regulations. Do not leave an unattended beacon transmitting where autonomous or periodic transmissions are prohibited.
 
 ## Starting Beacon
 
-Assign `BEACON` to `F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, or `M Long`, then trigger that shortcut. You can also launch `Beacon` from Fusion's `F + 7` app selector.
+Assign `BEACON` to `F1Shrt`, `F1Long`, `F2Shrt`, `F2Long`, or `M Long`, then trigger that shortcut. You can also launch `Beacon` from the `F + 7` app launcher.
 
 Beacon never transmits at launch: it opens on a `READY` screen where every setting can be checked and changed. Press `M` to start the cycle with its first `TX` window.
 
-![Beacon transmit-cycle screen](https://github.com/user-attachments/assets/e195c706-f887-4016-abe5-83978cccf870)
+![Beacon on its READY screen](images/beacon-ready.png)
+
+During the cycle, the screen shows the current window, `TX` or `IDLE`, and the time left.
 
 
 ## Identifiers
@@ -30,7 +32,7 @@ Beacon never transmits at launch: it opens on a `READY` screen where every setti
 | `CALL` | configured callsign alone | station identification |
 | `CALL MOE` | configured callsign followed by `MOE` | identified amateur-band fox beacon |
 
-The callsign comes from CHIRP `Message Line 1`, the same setting used by `APRS TX` and `APRS DIGI`. Letters are converted to uppercase; letters, digits, and `/` are supported. After changing it in CHIRP, upload the settings to the radio before starting Beacon. See [Programming with CHIRP](./Programming-with-CHIRP#callsign-for-aprs-tx-aprs-digi-and-beacon).
+The callsign is the radio's `MyCall`, shared with APRS and the other apps that send one. Set it in the [Radio menu](./Menu#main-menu) or with CHIRP. Letters, digits, and `/` are supported. See [Programming with CHIRP](./Programming-with-CHIRP#callsign-for-aprs-tx-aprs-digi-and-beacon).
 
 The identifier uses a `1000 Hz` tone at approximately `12 WPM`.
 
@@ -78,7 +80,7 @@ Before every burst, Beacon checks the normal TX-frequency restrictions, per-chan
 
 ## Saved settings
 
-Beacon saves its identifier, `TX` duration, `IDLE` duration, `F2A` / `A1A` mode, TX power, and crystal correction. Fusion keeps them in tagged per-app configuration, which UV Studio preserves across an in-place app update. The temporary application lock is not saved.
+Beacon saves its identifier, `TX` duration, `IDLE` duration, `F2A` / `A1A` mode, TX power, and crystal correction. They are kept when you update the app with UV Studio. The temporary application lock is not saved.
 
 ## Related pages
 

@@ -3,34 +3,45 @@
 
 # Spectrum analyzer
 
+Since `v8.0.0`, the spectrum analyzer is an [overlay app](./Overlay-apps) named `Spectrum`. Install it with [UV Studio](./UV-Studio#apps) before you use its shortcuts. The screens and the controls are the same as before. The first time it runs, it takes over the settings of the former built-in analyzer.
+
 ## Spectrum Sweep screen
 
-Press `F` + `5 NOAA` to turn on the **Spectrum analyzer**.
+Open the analyzer with:
+
+* `F` + `5 NOAA`
+* the app launcher, `F + 7`
+
 The current VFO or memory frequency will be the **_center frequency_** of the spectrum sweep.
 
-![Spectrum Analyzer 1](https://github.com/user-attachments/assets/a445dca8-f7e9-4053-bbc9-9d373b03ed2c)
+![Spectrum in MANUAL mode with the trigger line](images/spectrum-manual.png)
 
-![Spectrum Analyzer 2](https://github.com/user-attachments/assets/01504dbf-e67b-45d3-9c56-b8ebb6b06e05)
+![Spectrum in AUTO mode](images/spectrum-auto.png)
 
-The spectrum analyzer can also be used with [**ScnRng** mode](./Scanning#scan-frequency-range-function).
+| Position | Content |
+| --- | --- |
+| top left | the trigger mode; in `MANUAL`, the measured level and the trigger level |
+| under it | the number of bars, then the step between two bars |
+| top centre | the frequency of the strongest signal in the sweep |
+| top right | the modulation and the receiver bandwidth |
+| dotted line | the trigger level |
+| bottom | the lower limit, the scrolling step, and the upper limit |
+
+The spectrum analyzer can also be used with [**ScnRng** mode](./Scanning#scan-frequency-range-function). It then sweeps the range between the two limits, and the width of the range replaces the scrolling step at the bottom of the screen:
+
+![Spectrum on a ScnRng range from 145 to 146 MHz](images/spectrum-scnrng.png)
+
+In this mode, the keys that change the window (`4`, `5`, `UP`, and `DOWN`) do not move it.
 
 > [!NOTE]
-> Navigation uses `UP` / `DOWN` on UV-K5, or `LEFT` / `RIGHT` on UV-K1. The active layout follows `SetNav`.
+> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 V3 or `LEFT` / `RIGHT` on UV-K1.
 
 > [!NOTE]
-> - `PTT` opens detail monitoring for the last received frequency
+> - `PTT` opens detail monitoring for the frequency shown at the top of the screen, and does not transmit
 > - with `ScnRng`, the blacklist is limited to 15 frequencies
 
-> [!IMPORTANT]
-> **The spectrum analyzer does not behave identically across radio hardware.**
-> The **V1 / V2** radios are built around the **BK4819** receiver, while the
-> **V3 (K5v3)** uses the **BK4829**. These are different receiver chips, with a
-> different front-end, LNA/PGA gain stages, AGC behaviour and RSSI scaling.
->
-> As a result:
-> - the **noise floor**, the absolute **dBm / S-meter** readings and the **`LNAs` / `LNA` / `PGA`** values are **not directly comparable** between a V1/V2 and a V3 — a level or gain setting that looks "right" on a V2 has no reason to mean the same thing on a V3;
-> - the spectrum analyzer was **substantially reworked** to support both platforms, so do not expect a V3 to reproduce, value for value, what you observed on an older V1/V2;
-> - a high or unstable noise floor is largely driven by the receiver front-end and the local RF environment, not by a bug in the analyzer. When **AUTO** cannot settle on your local floor, switch to **MANUAL** and set the trigger yourself — that is exactly what MANUAL mode is for.
+> [!NOTE]
+> The UV-K1 and the UV-K5 V3 use the `BK4829` receiver. Levels and gain values are not comparable with those of the UV-K5 V1 / V2, built around the `BK4819`. If `AUTO` cannot settle on your local noise floor, use `MANUAL` and set the trigger yourself.
 
 ### Trigger modes: AUTO vs MANUAL
 
@@ -62,11 +73,9 @@ When you leave the **Spectrum Sweep** screen with `EXIT`, the spectrum analyzer 
 - AUTO sensitivity profile, **WEAK** / **NORM** / **STRG** (`3` / `9` in AUTO mode)
 - squelch trigger level (`*` / `F`) — restored in **MANUAL** mode; in **AUTO** the trigger is recomputed from the noise floor each time you open the analyzer
 
-This persistence was expanded after `v5.4.0`: older builds saved only the scan step, bar count, and receiver bandwidth. In current builds, starting the spectrum analyzer from `ScnRng` mode no longer overwrites the saved scan step or bar-count preference; the active scan range still defines the sweep span.
+Starting the spectrum analyzer from `ScnRng` mode does not overwrite the saved scan step or bar-count preference; the active scan range still defines the sweep span.
 
 The vertical scale (`dbMax`, `3` / `9` in MANUAL) is **not** persisted: it is reset to the default display window every time the analyzer is opened. The current sweep frequency/window, the `UP` / `DOWN` scrolling step, modulation type, backlight toggle, temporary blacklist, and detail-monitor register adjustments (`LNAs`, `LNA`, `PGA`) are also not saved by this `EXIT` action. If you are on the **Detail Monitor** screen, `EXIT` first returns to the sweep screen; press `EXIT` again from there to save and leave the analyzer.
-
-Current builds also improve `8.33 kHz` frequency rounding in bandscope / spectrum workflows, so displayed and tuned frequencies stay aligned more predictably on aviation-style steps.
 
 ### Button functions
 
@@ -82,10 +91,10 @@ Current builds also improve `8.33 kHz` frequency rounding in bandscope / spectru
 | `*` / `F` | Increase / decrease squelch trigger level in `1 dB` steps — takes effect in **MANUAL**; in **AUTO** the auto-tracker overrides it on the next sweep |
 | `M` short | Toggle AUTO / MANUAL trigger mode |
 | `M` long | Reset spectrum analyzer to defaults |
-| `UP` / `DOWN` on UV-K5, or `LEFT` / `RIGHT` on UV-K1 | Shift the sweep window up / down in frequency · **During RX**: stop reception and resume the sweep in the chosen direction |
+| `UP` / `DOWN` | Shift the sweep window up / down in frequency · **During RX**: stop reception and resume the sweep in the chosen direction |
 | `Side button 1️⃣` | Exclude the current frequency from the spectrum scan |
 | `Side button 2️⃣` | Toggle backlight |
-| `PTT` | Switch to **detail monitoring** of the last received frequency |
+| `PTT` | Switch to **detail monitoring** of the frequency shown at the top of the screen |
 | `EXIT` | Save persistent spectrum settings, then return to the previous screen / function |
 
 > [!TIP]
@@ -95,7 +104,16 @@ Current builds also improve `8.33 kHz` frequency rounding in bandscope / spectru
 > In MANUAL mode, the spectrum curve is drawn without cosmetic smoothing. This makes narrow peaks line up more closely with the raw RSSI used by the squelch detector.
 
 ## Detail Monitor screen
-![LNA](https://github.com/user-attachments/assets/635b7049-4f80-42ba-99e8-ea5295708fab)
+
+This screen stays on one frequency and measures its level continuously.
+
+![Detail Monitor on 145.075 MHz](images/spectrum-detail.png)
+
+| Element | Meaning |
+| --- | --- |
+| gauge | the current level; the taller vertical mark is the trigger level |
+| `S: 6  -88 dBm` | the level in S units and in `dBm` |
+| `LNAs`, `LNA`, `PGA` | the gain of each receiver stage, in `dB` |
 
 ### Button functions
 * `M` - scrolls through the parameters displayed at the bottom of the screen, which can be adjusted with the `UP` and `DOWN` buttons
@@ -106,7 +124,7 @@ Current builds also improve `8.33 kHz` frequency rounding in bandscope / spectru
 * `EXIT` - exits to the previous screen of the spectrum analyzer
 
 > [!NOTE]
-> `LNAs` / `LNA` / `PGA` are **live diagnostic values**, not saved settings. They are driven by the receiver's AGC and are not persisted on exit. Their available steps and their meaning differ between the **BK4819** (V1/V2) and the **BK4829** (V3), so they cannot be compared value for value across platforms.
+> `LNAs` / `LNA` / `PGA` are **live diagnostic values**, not saved settings. They are driven by the receiver's AGC and are not persisted on exit.
 
 ## Related pages
 

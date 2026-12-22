@@ -3,12 +3,14 @@
 
 # Sokoban
 
-This page documents the `Sokoban` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
+This page documents the `Sokoban` overlay application for Fusion in firmware `v8.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 > [!NOTE]
-> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 or `LEFT` / `RIGHT` on UV-K1. In the controls below, `UP/LEFT` and `DOWN/RIGHT` refer to these equivalent keys.
+> Navigation follows `SetNav`: use `UP` / `DOWN` on UV-K5 V3 or `LEFT` / `RIGHT` on UV-K1.
 
 `Sokoban` is a push-box puzzle with 24 levels on a `10 × 6` board. Push every box onto a goal; boxes cannot be pulled or pushed through one another. The current level is saved, but the board position, move count, and undo history are not retained after exit.
+
+![Sokoban game](images/sokoban.png)
 
 | Key | Action |
 | --- | --- |

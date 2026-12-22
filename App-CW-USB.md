@@ -3,9 +3,11 @@
 
 # CW USB
 
-This page documents the `CW USB` overlay application for Fusion in firmware `v7.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
+This page documents the `CW USB` overlay application for Fusion in firmware `v8.0.0`. Install the app version matching the running firmware with [UV Studio](./UV-Studio#apps), then launch it from `F + 7`.
 
 `CW USB` is the passive USB-C straight-key and paddle variant of [CW Keyer](./App-CW-Keyer). It sends manually keyed A1A-style carrier Morse on the selected transmit VFO. `PTT` remains a straight key; USB-C D+ and D− read the external key contacts. The VFO must use FM even though the emitted signal is an unmodulated carrier that a CW/SSB receiver hears as a tone. Since version `1.4`, the red TX LED lights for each mark that is actually transmitted and goes out between marks.
+
+![CW USB main screen](images/cwusb.png)
 
 ## Transmitter arming
 
@@ -56,7 +58,7 @@ Contacts close to ground and the app supplies pull-ups. The adapter works in bot
 > [!WARNING]
 > After arming, CW USB transmits as soon as PTT or a valid contact is closed. Verify the selected VFO, frequency, power, antenna, crystal correction, and applicable regulations. A known hardware timing behavior can delay the first USB contact after a long idle period by roughly `200 ms`; practice with a dummy load or monitor before relying on the first element.
 
-CW USB and CW Keyer keep separate tagged settings. On first installation, copy the desired values manually—especially `XTAL`—even if CW USB replaces an old CW Keyer slot.
+CW USB and CW Keyer keep separate tagged settings. On first installation, copy the desired values manually—especially `XTAL`.
 
 ## Related pages
 
