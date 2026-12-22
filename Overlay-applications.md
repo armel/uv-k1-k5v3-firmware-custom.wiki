@@ -25,6 +25,7 @@ Applications are grouped by their primary purpose below. Availability depends on
 | Application | Purpose |
 | --- | --- |
 | [`Broadcast FM`](./FM-broadcast-radio-receiver) | Full-featured broadcast FM receiver with VFO, memories, and station scanning |
+| [`PMR446`](./App-PMR446) | Scan, listen, and talk on the 16 analogue PMR446 channels, with CTCSS/DCS codes and an emergency channel |
 | [`FoxHunt`](./Fox-Hunt) | Signal-strength and direction-finding aid with history, attenuation, and audio guidance |
 | [`Beacon`](./Beacon) | Repeating ARDF-style Morse beacon using the selected transmit VFO |
 | [`Sig Finder`](./App-Sig-Finder) | Direction-finding aid with relative signal feedback and distress-homer detection |

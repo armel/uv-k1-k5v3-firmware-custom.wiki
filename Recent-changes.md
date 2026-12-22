@@ -38,13 +38,14 @@ Install these apps to get the functions back:
 
 ### APRS in one app, and in the background
 
-The [APRS](./App-APRS) app replaces APRS RX, APRS TX, APRS Edit, and APRS DIGI. It adds messages with acknowledgement. With `AprsRx`, `AprsAk`, and `AprsBn`, the radio can receive frames, answer messages, and send your beacon while the app is closed.
+The [APRS](./App-APRS) app replaces APRS RX, APRS TX, APRS Edit, and APRS DIGI. It adds messages with acknowledgement. With `AprsRx`, `AprsAk`, and `AprsBn`, the radio can receive frames, answer messages, and send your beacon while the app is closed. The app also acknowledges messages by itself while its RX or MSG screen is open.
 
 The new `MyCall` menu holds your callsign, shared by APRS, Beacon, CW Mem, and KISS TNC. It replaces the first welcome message line, which these apps used before.
 
 ### New and improved apps
 
 * [Sonde](./App-Sonde) decodes four radiosonde families and finds the type by itself
+* [PMR446](./App-PMR446) scans and uses the 16 analogue PMR446 channels
 * [ACARS RX](./App-ACARS-RX) and [POCSAG RX](./App-POCSAG-RX) keep their messages after you switch the radio off
 
 ### For app developers

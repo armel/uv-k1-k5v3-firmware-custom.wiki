@@ -32,7 +32,7 @@ During the cycle, the screen shows the current window, `TX` or `IDLE`, and the t
 | `CALL` | configured callsign alone | station identification |
 | `CALL MOE` | configured callsign followed by `MOE` | identified amateur-band fox beacon |
 
-The callsign is the radio's `MyCall`, shared with APRS and the other apps that send one. Set it in the [Radio menu](./Menu#main-menu) or with CHIRP. Letters, digits, and `/` are supported. See [Programming with CHIRP](./Programming-with-CHIRP#callsign-for-aprs-tx-aprs-digi-and-beacon).
+The callsign is the radio's `MyCall`, shared with APRS and the other apps that send one. Set it in the [Radio menu](./Menu#main-menu) or with CHIRP. Letters, digits, and `/` are supported. See [Programming with CHIRP](./Programming-with-CHIRP#callsign-for-aprs-beacon-cw-mem-and-kiss-tnc).
 
 The identifier uses a `1000 Hz` tone at approximately `12 WPM`.
 
@@ -86,7 +86,7 @@ Beacon saves its identifier, `TX` duration, `IDLE` duration, `F2A` / `A1A` mode,
 
 * [FoxHunt](./Fox-Hunt)
 * [Button functions](./Button-functions#beacon-action)
-* [Programming with CHIRP](./Programming-with-CHIRP#callsign-for-aprs-tx-aprs-digi-and-beacon)
+* [Programming with CHIRP](./Programming-with-CHIRP#callsign-for-aprs-beacon-cw-mem-and-kiss-tnc)
 * [Overlay apps](./Overlay-apps)
 * [Application catalog](./Overlay-applications)
 * [AirCopy](./AirCopy)

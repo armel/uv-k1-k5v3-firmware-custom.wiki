@@ -39,7 +39,7 @@ These items of the [Radio menu](./Menu#main-menu) work together with the app:
 Opening the RX screen starts the decoder even when `AprsRx` is off. After you close the app, reception continues only when `AprsRx` is on.
 
 > [!NOTE]
-> The firmware itself only decodes frames and keeps the time. When a beacon or an acknowledgement is due, it runs the APRS app silently for the time of the transmission. `AprsAk` and `AprsBn` therefore need the APRS app to be installed.
+> The firmware itself only decodes frames and keeps the time. When a beacon or an acknowledgement is due and no app is open, it runs the APRS app silently for the time of the transmission. `AprsAk` and `AprsBn` therefore need the APRS app to be installed.
 
 ## Screens
 
@@ -89,32 +89,63 @@ You can check the level and twist on a second radio with [AF Spectro](./App-AF-S
 
 ## APRS MSG
 
-This screen sends a message to another station.
+This screen sends a message to another station. It works like the editor: a list of three entries on the left, `To`, `Text`, and `Send`, and the content of the selected one on the right.
 
-![APRS MSG with an empty message](images/aprsmsg.png)
+![APRS MSG ready to send a message](images/aprsmsg.png)
 
 | Key | Action |
 | --- | --- |
-| `UP` (`LEFT` on UV-K1) | select the destination, up to 9 characters, for example `F4HWN-7` |
-| `DOWN` (`RIGHT` on UV-K1) | select the text, up to 67 characters |
-| `0` to `9` | type a letter by repeated presses, or a digit in `123` mode |
-| `*` | input mode: `ABC` or `123` for the destination; `ABC`, `abc`, or `123` for the text |
-| `F` | erase the last character |
-| `M` | send |
+| `UP` / `DOWN` | select `To`, `Text`, or `Send` |
+| `M` on `To` or `Text` | open the field |
+| `M` on `Send` | send the message |
+| `EXIT` | close APRS |
 
-The message is sent up to three times, 30 seconds apart, and stops as soon as the acknowledgement arrives. The capsule shows the state:
+`Send` shows the destination, the transmit frequency, the message number (`ID`), and the attempts already made (`TRY`). If something is missing, it shows `Set To` or `Set Text`.
+
+### Writing the message
+
+The destination holds up to 9 characters, for example `F4HWN-7`, and the text up to 67.
+
+![APRS MSG with the text field open](images/aprsmsg-edit.png)
+
+| Key | Action |
+| --- | --- |
+| `0` to `9` | type a letter by repeated presses; hold the key to type its digit |
+| `UP` / `DOWN` | move the cursor |
+| `*` | input mode: `ABC` or `123` for the destination; `ABC`, `abc`, or `123` for the text |
+| `F` | erase the character before the cursor |
+| `M` | confirm the field |
+| `EXIT` | cancel the changes |
+
+In the destination, `1` types the dash. `Invalid value` means that the destination is not a valid callsign.
+
+The destination and the text are kept after you close the app or switch the radio off. Updating the app erases them.
+
+### Sending and acknowledgement
+
+The message is sent up to three times, 30 seconds apart, and stops as soon as the acknowledgement arrives. A capsule at the top of the screen shows the state:
 
 | State | Meaning |
 | --- | --- |
+| `TRANSMIT` | transmitting |
 | `WAIT ACK` | sent, waiting for the acknowledgement |
 | `ACK` | the other station acknowledged the message |
 | `NO ACK` | no answer 30 seconds after the third transmission |
-| `BAD DEST` | the destination is not a valid callsign |
-| `EMPTY` | there is no text |
 | `Set MyCall` | `MyCall` is empty, or is not usable for APRS |
 | `NOT SENT` | the transmission was refused |
 
-Changing the draft or leaving the screen cancels the remaining attempts.
+Opening a field, sending again, or leaving the screen cancels the remaining attempts. Moving through the list does not.
+
+### Automatic acknowledgements
+
+With `AprsAk` on, the radio answers the numbered messages addressed to you, whether the app is open or closed:
+
+* on the RX and MSG screens, the app sends the acknowledgement itself, as soon as the channel is clear and no key is pressed. It takes less than a second, and you do not lose the message you are writing
+* with the app closed, the firmware runs the app silently. `AprsRx` must be on
+* on the TX screen and in the editor, the receiver is off, so messages are not received
+* the digipeater does not acknowledge messages. The acknowledgement leaves only if you close the app within 30 seconds
+
+An acknowledgement that could not be sent within 30 seconds is dropped. The other station gets it when it repeats its message.
 
 ## APRS DIGI
 
@@ -154,8 +185,8 @@ The editor has seven fields. Select one with `UP` / `DOWN` and press `M` to open
 ## Testing messages between two radios
 
 1. Give each radio its own `MyCall` and SSID, on the same simplex frequency, with low power.
-1. On radio B, set `AprsRx` and `AprsAk` to `ON`, and close the APRS app.
-1. On radio A, open the MSG screen, enter the callsign and SSID of B, type a text, and press `M`.
+1. On radio B, set `AprsAk` to `ON` and open the RX screen. To test with the app closed, also set `AprsRx` to `ON`.
+1. On radio A, open the MSG screen, enter the callsign and SSID of B in `To`, type a `Text`, then select `Send` and press `M`.
 1. Radio A shows `WAIT ACK`, then `ACK`.
 
 ## Related pages

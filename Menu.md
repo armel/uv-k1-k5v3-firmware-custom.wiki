@@ -252,7 +252,7 @@ The number in front of each menu item description is the **_menu item number_** 
    ![MyCall menu item](images/menu-mycall.png)
 
 1. `AprsRx` - `ON` listens for APRS frames in the background and logs them, even while the APRS app is closed. It keeps the radio out of battery save
-1. `AprsAk` - `ON` automatically acknowledges the numbered APRS messages addressed to your station. While the APRS app is closed, `AprsRx` must also be `ON`
+1. `AprsAk` - `ON` automatically acknowledges the numbered APRS messages addressed to your station. The [APRS app](./App-APRS#automatic-acknowledgements) answers on its RX and MSG screens; while it is closed, `AprsRx` must also be `ON`
 1. `AprsBn` - `ON` keeps sending your APRS beacon while the APRS app is closed, at the interval set on its TX screen. Nothing is sent when that interval is `OFF`
 
    > [!CAUTION]

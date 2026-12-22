@@ -41,6 +41,7 @@ If you are upgrading from an earlier build, see [Recent changes](./Recent-change
 * Want to scan all assigned 406 MHz beacon channels: [Scan 406](./App-Scan-406)
 * Want to receive pager, AIS, marine DSC, inland-waterway ATIS, or radiosonde data: [POCSAG RX](./App-POCSAG-RX), [AIS RX](./App-AIS-RX), [DSC RX](./App-ATIS-DSC-RX), [ATIS RX](./App-ATIS-RX), or [Sonde](./App-Sonde)
 * Want to receive or send APRS: [APRS](./App-APRS)
+* Want to use the PMR446 channels: [PMR446](./App-PMR446)
 * Want to keep a log of the radio activity: [RF Log](./App-RF-Log)
 * Want to use APRSdroid or another KISS client through USB-C: [KISS TNC](./App-KISS-TNC)
 * Want to inspect demodulated receive audio: [AF Scope](./App-AF-Scope) and [AF Spectro](./App-AF-Spectro)
