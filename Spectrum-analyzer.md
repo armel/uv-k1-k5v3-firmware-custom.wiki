@@ -77,7 +77,7 @@ Starting the spectrum analyzer from `ScnRng` mode does not overwrite the saved s
 
 The vertical scale (`dbMax`, `3` / `9` in MANUAL) is **not** persisted: it is reset to the default display window every time the analyzer is opened. The current sweep frequency/window, the `UP` / `DOWN` scrolling step, modulation type, backlight toggle, temporary blacklist, and detail-monitor register adjustments (`LNAs`, `LNA`, `PGA`) are also not saved by this `EXIT` action. If you are on the **Detail Monitor** screen, `EXIT` first returns to the sweep screen; press `EXIT` again from there to save and leave the analyzer.
 
-### Button functions
+### Spectrum Sweep controls
 
 | Key | Function |
 | --- | --- |
@@ -115,7 +115,7 @@ This screen stays on one frequency and measures its level continuously.
 | `S: 6  -88 dBm` | the level in S units and in `dBm` |
 | `LNAs`, `LNA`, `PGA` | the gain of each receiver stage, in `dB` |
 
-### Button functions
+### Detail Monitor controls
 * `M` - scrolls through the parameters displayed at the bottom of the screen, which can be adjusted with the `UP` and `DOWN` buttons
    * LNAs - Short Low Noise Amplifier
    * LNA - Low Noise Amplifier

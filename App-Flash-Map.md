@@ -40,7 +40,7 @@ A firmware card shows the stored name, the version, and the space used out of th
 
 ![Flash Map on the first pages of the app pool](images/flashmap-apps.png)
 
-### Map controls
+## Map controls
 
 | Key | Action |
 | --- | --- |

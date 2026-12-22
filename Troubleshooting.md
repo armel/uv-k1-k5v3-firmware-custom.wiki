@@ -140,7 +140,7 @@ Some aeronautical documents, websites, or apps publish the `channel designator`,
 
 For **Paris-Orly (LFPO)**, the **SIA documentation** does indeed publish **ATIS ORLY 126.505 (FR)**, with **131.355 (EN)** for the English-language service.
 
-The **[ICAO correspondence table](https://www.icao.int/sites/default/files/FSMP/Doc.9718-Vol-II_Supplement_30June2017.pdf?utm_source=chatgpt.com)** shows that the published 8.33 channel designator **126.505** corresponds to the operating frequency **126.5000 MHz**. In other words:
+The **[ICAO correspondence table](https://www.icao.int/sites/default/files/FSMP/Doc.9718-Vol-II_Supplement_30June2017.pdf)** shows that the published 8.33 channel designator **126.505** corresponds to the operating frequency **126.5000 MHz**. In other words:
 
 * **Service:** ATIS ORLY (FR)
 * **Channel designator:** 126.505
@@ -155,7 +155,7 @@ Important difference:
 
 For **Brussels-National (EBBR)**, the published 8.33 channel designator for **Brussels Ground (South)** is **121.880** in the consulted listings.
 
-The **[ICAO correspondence table](https://www.icao.int/sites/default/files/FSMP/Doc.9718-Vol-II_Supplement_30June2017.pdf?utm_source=chatgpt.com)** shows that the published 8.33 channel designator **121.880** corresponds to the operating frequency **121.8750 MHz**. In other words:
+The **[ICAO correspondence table](https://www.icao.int/sites/default/files/FSMP/Doc.9718-Vol-II_Supplement_30June2017.pdf)** shows that the published 8.33 channel designator **121.880** corresponds to the operating frequency **121.8750 MHz**. In other words:
 
 * **Service:** Brussels Ground (South)
 * **Channel designator:** 121.880
@@ -170,11 +170,11 @@ In short, if the frequency entered in `CHIRP` is the **channel designator** rath
 
 If a service programmed from a channel designator only becomes audible when you open monitor in `AM 8.33 kHz`, try the corresponding operating frequency first, especially when the published value ends with `...005`, `...010`, `...255`, `...505`, `...755`, or similar 8.33-style channel designators.
 
-See also: 
+See also:
 
 [Ofcom: understanding 8.33 kHz frequencies and channel numbers](https://www.ofcom.org.uk/siteassets/resources/documents/manage-your-licence/aeronautical/guidance/understanding-8.33khz-frequencies-and-their-specific-channel-number.pdf?v=323879).
 
-Stop blaming your radio or firmware. Watch this video on my Youtube channel:
+Stop blaming your radio or firmware. Watch this video on my YouTube channel:
 [Aviation Frequencies and MONITOR ✈️: Channel ≠ Frequency (the mistake that changes everything)!](https://www.youtube.com/watch?v=Dpf3QzkDdaQ).
 
 ## Battery percentage or voltage looks wrong

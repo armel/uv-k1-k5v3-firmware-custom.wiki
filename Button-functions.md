@@ -134,7 +134,7 @@ The picker also closes automatically after approximately five seconds, when rece
 The picker lists the same compiled actions documented below, except `NONE`. Normal action restrictions still apply: an action that is unavailable in the current radio state is refused with the usual error beep.
 
 ## External microphone
-### `PTT`
+### External microphone `PTT`
 * Push-To-Talk button.
 * The `PTT on the external microphone` works differently than the internal side `PTT` button.
 

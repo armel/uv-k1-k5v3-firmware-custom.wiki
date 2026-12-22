@@ -124,7 +124,7 @@ The number in front of each menu item description is the **_menu item number_** 
 1. `BatSav` - battery save option, a rate between active time and sleep time (OFF, 1:1 to 1:5)
 1. `BatTxt` - additional battery value on the status bar (`NONE`, `VOLTAGE`, or `PERCENT`)
 1. `Mic` - microphone sensitivity
-1. `MicBar` - microphone bar that appears while transmitting 
+1. `MicBar` - microphone bar that appears while transmitting
 1. `ChDisp` - channel display style
 1. `POnMsg` - startup display mode
    * `ALL`: show the configured welcome message, voltage, and firmware/version information

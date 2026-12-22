@@ -110,7 +110,7 @@ When you are ready:
 
 <a id="callsign-for-aprs-tx-and-beacon"></a>
 
-## Callsign for APRS TX, APRS DIGI, and Beacon
+## Callsign for APRS, Beacon, CW Mem, and KISS TNC
 
 In CHIRP, `Station Callsign (MyCall)` sets the radio's `MyCall`: the callsign that APRS, Beacon, CW Mem, and KISS TNC share. It accepts up to 10 characters: letters, digits, and `/`. You can also set it on the radio, with `MyCall` in the [Radio menu](./Menu#main-menu).
 
