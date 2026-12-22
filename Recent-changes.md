@@ -118,7 +118,7 @@ The v7 collection adds or promotes several applications that were not covered by
 
 * [`ChannelBook`](./App-ChannelBook) browses the active memory bank by scan list, alphabetical group, or memory-number range, then loads the selected channel into the current VFO.
 * [`CW Mem`](./App-CW-Mem) sends reusable contest/contact messages from CW Keyer or CW USB; [`CW Mem Edit`](./App-CW-Mem-Edit) edits its callsign and custom messages.
-* [`CW QSO Auto`](./App-CW-QSO-Auto) provides 16 offline-customizable Morse messages with one-shot or repeating transmission.
+* `CW QSO Auto` provides 16 offline-customizable Morse messages with one-shot or repeating transmission.
 * [`Scan 406`](./App-Scan-406) scans the Cospas-Sarsat 406 MHz channels, can watch 121.500/121.375 MHz homing sirens, and hands a detected first-generation burst to EPIRB 406.
 
 See the [application catalog](./Overlay-applications) for the full set. The 64-slot figure is the installed capacity, not a promise that every slot is occupied by the official catalog.

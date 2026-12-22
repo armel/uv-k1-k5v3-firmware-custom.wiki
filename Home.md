@@ -35,7 +35,7 @@ If you are upgrading from an earlier build, see [Recent changes](./Recent-change
 * Want to decode keyed-carrier Morse: [CW Decode](./App-CW-Decode)
 * Want to send manually keyed carrier Morse: [CW Keyer](./App-CW-Keyer)
 * Want to connect a passive USB-C straight key or paddle: [CW USB](./App-CW-USB)
-* Want reusable or automatic Morse messages: [CW Mem](./App-CW-Mem), [CW Mem Edit](./App-CW-Mem-Edit), or [CW QSO Auto](./App-CW-QSO-Auto)
+* Want reusable Morse messages: [CW Mem](./App-CW-Mem) and [CW Mem Edit](./App-CW-Mem-Edit)
 * Want to send a ZVEI or CCIR sequential call: [ToneCall](./App-ToneCall)
 * Want to browse the active memory bank by scan list or index: [ChannelBook](./App-ChannelBook)
 * Want to scan all assigned 406 MHz beacon channels: [Scan 406](./App-Scan-406)

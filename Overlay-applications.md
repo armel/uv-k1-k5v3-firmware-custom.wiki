@@ -35,7 +35,6 @@ Applications are grouped by their primary purpose below. Availability depends on
 | [`CW Trainer`](./App-CW-Trainer) | Practise Morse locally with free keying, receive exercises, and listen-then-repeat scoring |
 | [`CW Mem`](./App-CW-Mem) | Send nine stored Morse messages from CW Keyer or CW USB |
 | [`CW Mem Edit`](./App-CW-Mem-Edit) | Edit the callsign and custom messages used by CW Mem |
-| [`CW QSO Auto`](./App-CW-QSO-Auto) | Send and repeat up to 16 personalized Morse messages |
 | [`SSTV`](./App-SSTV) | Send the boot logo and receive monochrome SSTV pictures in 14 modes |
 | [`Spectrum`](./Spectrum-analyzer) | Spectrum analyzer with adjustable step, bandwidth, trigger, and blacklist |
 | [`Spectrum3D`](./App-Spectrum3D) | Live radio spectrum displayed as a scrolling 3D ridge-line landscape |
