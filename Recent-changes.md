@@ -60,7 +60,7 @@ API level 5 adds paged apps, record logs, the shared callsign, and more. See [Wr
 1. Flash `v8.0.0`, and keep the cable connected until UV Studio has installed the assets.
 1. Install the v8 apps you need.
 1. Set `MyCall` and `RfLog` to your taste.
-1. Load the v8 CHIRP driver and download a fresh image before you edit your channels.
+1. Load `f4hwn.chirp.k1-k5v3.v8.0.0.py` in CHIRP and download a fresh image before you edit your channels.
 
 ## v7.0.0 highlights
 

@@ -19,7 +19,7 @@ The driver supports the `Fusion` firmware of the same version on:
 
 It is not for:
 
-* `UV-K10 Pro`, which has its own driver
+* `UV-K10 Pro`, which has its own driver; this one refuses it
 * `UV-K5 V1 / V2`
 * other Quansheng models
 * the stock firmware
@@ -58,7 +58,7 @@ Before updating from an earlier version of this firmware:
 
 <img width="406" height="307" alt="Capture d’écran 2026-04-06 à 18 41 46" src="https://github.com/user-attachments/assets/7a82cd02-5368-4b08-ac15-3f0ee210bc75" />
 
-3. Use `File > Load Module...` and select the driver from the firmware release, a file named `f4hwn.chirp.` followed by the firmware version.
+3. Use `File > Load Module...` and select the driver from the firmware release, a file whose name starts with `f4hwn.chirp.k1-k5v3`.
 4. Once the module is loaded, `CHIRP` should offer the `UV-K1 & UV-K5 V3 (F4HWN)` model entry.
 
 ## Download from the radio
